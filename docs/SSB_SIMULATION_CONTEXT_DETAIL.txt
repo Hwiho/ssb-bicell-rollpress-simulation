@@ -1,0 +1,74 @@
+Rollpress SSB bicell simulation: compact local handoff | 2026-12-01 | schema 1.2
+
+Current confirmed objective and workpiece
+- User wants to pre-simulate BICELL rolling, prioritizing layer densification and MD/TD elongation; three-stage rolling is the current process and belt pressing is a later extension.
+- Confirmed functional stack, TOP -> BOTTOM: positive electrode / solid electrolyte / negative electrode / Ni-Cu-Ni foil / negative electrode / solid electrolyte / positive electrode.
+- Central foil constituent order is Ni / Cu / Ni. Keep its constituents separately identifiable; thickness, grade/temper, properties, anisotropy and intermetal contact/bonding are not supplied.
+- The supplied electrode components are already coated and partly compacted. This does NOT establish that the complete bicell was previously pressed or bonded.
+- Outer positive-electrode Al foil inclusion and the actual roll-contact surfaces remain unanswered. Do not insert outer Al foils, assume their absence, or assume a finalized outer geometry.
+- Similar top/bottom role labels do not establish equal thickness/properties, isotropy, perfect bonding or mechanical symmetry.
+- Global strain reference is this bicell at entry to the requested additional rolling; retain prior plastic/hardening/residual-state uncertainty. Layer and overall gauge strains can differ.
+- Whether three-stage means three consecutive nips, three repeated passes, or a three-roll arrangement remains unconfirmed.
+- Initial route: calibrate layer compaction/recovery and deformable metal/explicit interface behavior from received components and actual assembly tests. Powder feeding and initial film formation are outside this initial model; detailed DEM is optional.
+- The earlier cloud-hosted literature-library direction is superseded by physics-simulation research; a static website is not a solver.
+
+Preserved assets and evidence status
+- Task: existing local literature workspace (not bundled)
+- Library: 138 catalog entries, 74 local PDFs. Existing analysis/extraction files remain unchanged.
+- GITHUB_IMPLEMENTATIONS.json contains 22 previously reviewed repositories; those checks were static, no solver installation or numerical reproduction.
+- Existing generated report references roadmap v3, G0–G5, AX-1 data, AX-2 defects/images, AX-3 cell metrics, AX-4 models, AX-5 evidence/SOP. Actual roadmap source file was NOT located within this task or task directory names in the limited audit.
+- Existing generated report assumes sulfide NCM+SE cathode and Si-Gr+SE anode; current user message confirms SSB only. Exact chemistry, composition, binder and equipment remain unverified user inputs.
+
+Most useful local papers
+- P017 / 10.1002/aenm.202506443: sulfide NCM85/LPSCl/C65/PTFE 82/15.5/2/0.5 wt%, force-mode differential-speed forming followed by equal-speed lamination. pp.3–4: seven-condition design and flow stability; p.13: process and composition; pp.5,13: SEM after 800 MPa post-pressing; p.14: separate 12/24 MPa measurement/operating pressures. Useful SSB material/measurement reference, but its powder-fed initial film forming is not the current assembled-bicell rolling route.
+- P041 / 10.1016/j.powtec.2024.119891: rotating-roll DEM, NMC811/CB/PVDF. p.4: 20 cm rolls and experimental geometry; p.6: one-sided roll–collector gap 50–75 µm and 0.5/1/2/5 m/min, 28 simulated conditions; pp.7/9: springback, elongation and anisotropic contacts; p.11: scale/speed extension unvalidated. No SE or particle fracture.
+- P060 / 10.1016/j.procir.2021.11.016: EEPA + parallel bonds, loading and unloading integral errors separately; 78 model parameters narrowed to 9, NOT nine machine controls. pp.2–4/6. Useful calibration design.
+- P067 / 10.1016/j.powtec.2019.03.020: single-particle tests require elastoplastic contact; p.3–5 calibration; p.6 recovery definition ER=(hC−hB)/hA and high-compaction mismatch; p.8 bonds may break but not reform.
+- P055 / 10.1016/j.powtec.2022.117828: EEPA, plate-RVE approximation. pp.4–8 contact/calibration; pp.10–12 exponential compaction baseline and uncertainty. Excludes collector deformation force in load integration.
+- P010 / 10.1016/j.jmatprotec.2017.05.031 and P011 / 10.1016/j.est.2018.05.018; pp.3–5/8 separate force/width, load/porosity fit and material/loading domain. Fit user data, do not copy wet-electrode constants.
+- P027 / 10.1016/j.ijmecsci.2025.110525: continuum DPC and web corrugation; pp.3–4 require DIC/compliance correction, p.6 confined-compression fit error <8%, p.9 corrugation deviation <50%. Shows macro-FEM role and limited dimensional accuracy.
+- P040 / 10.1016/j.apenergy.2024.123900: p.12 DEM–FEM RVE to Al collector, small-angle compression approximation; pp.13/16 mechanical failure/property measurements. Wet LIB, not SE model.
+- P061 / 10.1016/j.jpowsour.2020.229320: GH+SJKR, xy-periodic plate compression; pp.3–4 force/porosity calibration, pp.7/11 electrochemical numerical parameter modifications, p.10 ~20–40 h per reported DEM condition. Do not promise instantaneous full DEM.
+- P065 / 10.1016/j.jpowsour.2020.229103: 54 experimental electrodes/14 conditions -> 4,400 generated structures averaged to 440 ML samples, another 440 synthetic validation points. pp.3–4. Synthetic random validation is not independent manufacturing validation.
+- P049 / 10.1002/batt.202300371 (particle fracture) and P056 / 10.1002/ente.202200442 (NMC622 actual-roll simulation): local PDFs available but current packet observations are empty; high-priority deeper extraction candidates.
+
+Prior GitHub findings to preserve
+- P061: public preservation copy ravinsingh166/Manufacturing-Model-Codes; original ARTISTIC-ERC/Manufacturing-Model-Codes was 404 in prior 2026-12-01 check. Plate compression, NMC/PVDF/CBD, README CC BY-NC-SA 4.0; research reference, not direct production reuse.
+- P065: MarcDuquesnoy/Battery_Combining_In_Silico and Battery_Combining_Learning; MATLAB/R/Python/SISSO. First README CC BY-NC-SA 4.0; second conflicting root/subfolder license claims. Reference methods and calibrate independently; no SE contact/fracture.
+- Heet0910/LFP-DEM-Calendering: dry LFP/CB/PTFE plate DEM/BPM thesis example, no SE and no independent experimental validation found previously. Not turnkey SSB rolling.
+
+Required model separation
+0. Primary outputs are relative density/porosity of each electrode/SE layer and observed whole-bicell plus layer MD/TD strain. Whole-bicell thickness reduction is separate: it can include metal deformation and interface-gap closure. Global reference is the inlet of this additional-rolling case; local references retain the same layer/gauge.
+1. Machine response: set gap -> actual loaded gap/force, compliance/thermal expansion, true rotating-roll geometry, speed ratio and web tension.
+1b. Three-stage history: transfer full stage state, including density field, particle positions/bonds/damage/residual strain/stress and temperature; include unloading and springback plus inter-stage elapsed time, tension and temperature. Do not reset each stage to fresh material.
+2. Material response: calibrated layer-specific compaction/recovery and metal elastoplastic/anisotropic laws. Retain distinct upper/lower electrodes, SE layers and Ni/Cu/Ni foil constituents; DEM contact/particle detail is optional and must use actual component states.
+3. Functional response: connected SE ionic network, electronic network, AM–SE contact/interface resistance, anisotropy and damage. Liquid-filled pore tortuosity alone is insufficient for SSB.
+4. Cell evaluation: assembly pressing, stack pressure, formation and test protocols as separate stages.
+4b. Belt extension: represent belt geometry/contact length, pressure profile, speed and dwell-time/temperature history as another loading path; a roll-gap parameter alone cannot describe it.
+5. Fast what-if: surrogate trained on calibrated experiments/solvers, with uncertainty and out-of-domain warnings; real-time full-resolution DEM is not the initial goal.
+
+Unknown user data
+- Exact three-stage machine topology (three nips / three repeated passes / three-roll stack / other), and later belt geometry/loading/dwell.
+- Target is now the confirmed bicell stack. Still unknown: constituent chemistry/grades, every layer/sublayer thickness, initial density/porosity/hardening/residual state, and actual top/bottom differences.
+- Outer positive-electrode Al foil inclusion and actual top/bottom roll-contact surfaces.
+- Whole-bicell prior pressing/bonding and each electrode/SE/metal and Ni/Cu interface state; do not infer these from component precompaction.
+- Roll diameter/width/crown, gap or force control, load calibration/compliance, force width denominator, temperature, velocity ratio/tension, passes.
+- Loading/unloading curves, delayed thickness, SEM/CT segmentation, ionic/electronic impedance under stated pressure, independent batch validation.
+- Available compute environment and whether only screening or quantitative prediction is required.
+
+Companion files
+- local_calibration_evidence.json: selected existing evidence with DOI and PDF page links.
+- simulation_input_schema.json: proposed structured input schema; no literature parameter is a user-equipment default.
+
+Schema self-review 2026-12-01
+- Only confirmed three-consecutive-nip / three-repeated-pass layouts require exactly three loading events; unknown / three-roll-stack layouts must establish actual nip count first.
+- Primary outputs require densification plus elongation; global and local references, material MD/TD axes, fractional units, coating-side basis and skeletal-density-change correction are explicit.
+- JSON parsed and structural/required-field/cardinality/formula sanity checks passed with Python stdlib. No solver was installed or executed; this is not a full standards meta-schema validation.
+
+Schema 1.2 bicell update
+- incoming_workpiece permits bicell_assembly and separates component history, actual assembly prepress/bond status and unresolved roll-contact surfaces.
+- layer_stack records actual order, positive/negative/solid-electrolyte/collector roles, and independent nested foil constituents; no material numbers or solver defaults have been populated.
+- interfaces separates observed initial_contact_state from model_type, including an explicit tied_assumption.
+- states.layer_measurements tracks each layer/sublayer thickness, density/porosity, material ROI, strain/reference, recovery timing and provenance; optional interface_states separates gaps/slip from porous-layer compaction.
+- Whole-bicell gauge strain and thickness reduction remain distinct from layer densification; legacy top-level density fields are omitted/null for bicell cases.
+- Two owned files only were edited. Python stdlib JSON/required-key/cardinality checks passed; no solver installation/execution or full standards meta-schema validation.

@@ -1,0 +1,3493 @@
+{
+  "audited_on": "2026-12-01",
+  "papers": [
+    {
+      "paper_id": "P010",
+      "bibliography": {
+        "title": "Characterization of the calendering process for compaction of electrodes for lithium-ion batteries",
+        "doi": "10.1016/j.jmatprotec.2017.05.031",
+        "year": 2017,
+        "source": "기존 catalog.json 서지정보"
+      },
+      "local_sources": [
+        {
+          "source_id": "P010-PDF",
+          "paper_id": "P010",
+          "kind": "pdf",
+          "file": null,
+          "sha256": "f7865155c2be76bbbefc1cdf5d45c456bb2837a54ad024d7141a168eb1f3543a",
+          "page_count": 7,
+          "version": "사용자 제공 출판사 PDF",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0924013617302054",
+          "original_library_relative_path": "../pdfs/P010_10.1016_j.jmatprotec.2017.05.031.pdf",
+          "bundled_in_this_repository": false,
+          "source_library_repository": "https://github.com/Hwiho/battery-electrode-calendering-papers"
+        }
+      ],
+      "material_systems": [
+        {
+          "material_id": "P010-M001",
+          "description": "습식 NCM 양극·흑연 음극, 양면코팅",
+          "composition_basis": null,
+          "parent_lot": null
+        }
+      ],
+      "observations": [
+        {
+          "observation_id": "P010-D001",
+          "field_id": "roll_geometry",
+          "claim_ko": "롤 직경 450 mm, 폭 470 mm의 파일럿 2롤 설비를 사용했다.",
+          "source": {
+            "source_id": "P010-PDF",
+            "pdf_page": 2,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.jmatprotec.2017.05.031",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 습식 액계 전극의 경험식이며 조성·형상이 양음극 사이에 함께 달라 단일 소재 인과효과로 해석할 수 없다. 2~5 m/min 결과를 고속·건식·SE 복합전극에 외삽하지 않는다."
+        },
+        {
+          "observation_id": "P010-D002",
+          "field_id": "control_mode",
+          "claim_ko": "설정 갭을 변화시켜 하중을 유발하고, 주 실린더의 하중 완화량으로 실제 압연력을 얻었다.",
+          "source": {
+            "source_id": "P010-PDF",
+            "pdf_page": 2,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.jmatprotec.2017.05.031",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 습식 액계 전극의 경험식이며 조성·형상이 양음극 사이에 함께 달라 단일 소재 인과효과로 해석할 수 없다. 2~5 m/min 결과를 고속·건식·SE 복합전극에 외삽하지 않는다."
+        },
+        {
+          "observation_id": "P010-D003",
+          "field_id": "line_load",
+          "claim_ko": "선하중은 압연력 FN을 코팅 폭 wC로 나눈 qL=FN/wC이며 접촉면적 평균압력이 아니다.",
+          "source": {
+            "source_id": "P010-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.jmatprotec.2017.05.031",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 습식 액계 전극의 경험식이며 조성·형상이 양음극 사이에 함께 달라 단일 소재 인과효과로 해석할 수 없다. 2~5 m/min 결과를 고속·건식·SE 복합전극에 외삽하지 않는다."
+        },
+        {
+          "observation_id": "P010-D004",
+          "field_id": "load_width_basis",
+          "claim_ko": "압연한 전극의 코팅 폭은 200 mm였다.",
+          "source": {
+            "source_id": "P010-PDF",
+            "pdf_page": 2,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.jmatprotec.2017.05.031",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 습식 액계 전극의 경험식이며 조성·형상이 양음극 사이에 함께 달라 단일 소재 인과효과로 해석할 수 없다. 2~5 m/min 결과를 고속·건식·SE 복합전극에 외삽하지 않는다."
+        },
+        {
+          "observation_id": "P010-D005",
+          "field_id": "line_speed",
+          "claim_ko": "2와 5 m/min에서 속도의 밀도·압밀저항 영향은 통계적으로 유의하지 않았다.",
+          "source": {
+            "source_id": "P010-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.jmatprotec.2017.05.031",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 습식 액계 전극의 경험식이며 조성·형상이 양음극 사이에 함께 달라 단일 소재 인과효과로 해석할 수 없다. 2~5 m/min 결과를 고속·건식·SE 복합전극에 외삽하지 않는다."
+        },
+        {
+          "observation_id": "P010-D006",
+          "field_id": "thickness_method",
+          "claim_ko": "1 μm 분해능 접촉식 게이지로 두께를 측정하고 600 cm² 대표영역의 측정 패턴을 사용했다.",
+          "source": {
+            "source_id": "P010-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.jmatprotec.2017.05.031",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 습식 액계 전극의 경험식이며 조성·형상이 양음극 사이에 함께 달라 단일 소재 인과효과로 해석할 수 없다. 2~5 m/min 결과를 고속·건식·SE 복합전극에 외삽하지 않는다."
+        },
+        {
+          "observation_id": "P010-D007",
+          "field_id": "replicate_structure",
+          "claim_ko": "모든 측정 및 수은 공극률 측정을 2회 실시했다. 독립 제조배치 수로 보고된 값은 아니다.",
+          "source": {
+            "source_id": "P010-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.jmatprotec.2017.05.031",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 습식 액계 전극의 경험식이며 조성·형상이 양음극 사이에 함께 달라 단일 소재 인과효과로 해석할 수 없다. 2~5 m/min 결과를 고속·건식·SE 복합전극에 외삽하지 않는다."
+        },
+        {
+          "observation_id": "P010-D008",
+          "field_id": "porosity_method",
+          "claim_ko": "기하학적 밀도·진밀도로 계산한 공극률과 수은 압입 공극률을 따로 비교했다.",
+          "source": {
+            "source_id": "P010-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.jmatprotec.2017.05.031",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 습식 액계 전극의 경험식이며 조성·형상이 양음극 사이에 함께 달라 단일 소재 인과효과로 해석할 수 없다. 2~5 m/min 결과를 고속·건식·SE 복합전극에 외삽하지 않는다."
+        },
+        {
+          "observation_id": "P010-D009",
+          "field_id": "model_equation",
+          "claim_ko": "밀도는 최대밀도에 지수적으로 접근하는 식으로 표현하며 γC는 압밀저항이다.",
+          "source": {
+            "source_id": "P010-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.jmatprotec.2017.05.031",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 습식 액계 전극의 경험식이며 조성·형상이 양음극 사이에 함께 달라 단일 소재 인과효과로 해석할 수 없다. 2~5 m/min 결과를 고속·건식·SE 복합전극에 외삽하지 않는다."
+        },
+        {
+          "observation_id": "P010-D010",
+          "field_id": "model_parameters",
+          "claim_ko": "2/5 m/min의 NCM γC는 292±9/309±45 N/mm, 흑연은 126±26/144±24 N/mm였다.",
+          "source": {
+            "source_id": "P010-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": "Table 2",
+            "url": "https://doi.org/10.1016/j.jmatprotec.2017.05.031",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 습식 액계 전극의 경험식이며 조성·형상이 양음극 사이에 함께 달라 단일 소재 인과효과로 해석할 수 없다. 2~5 m/min 결과를 고속·건식·SE 복합전극에 외삽하지 않는다."
+        },
+        {
+          "observation_id": "P010-D011",
+          "field_id": "porosity_result",
+          "claim_ko": "NCM 수은 공극률은 밀도 기반 공극률보다 약 8% 낮았고, 저자는 닫힌 입자내 기공으로 설명했다.",
+          "source": {
+            "source_id": "P010-PDF",
+            "pdf_page": 5,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.jmatprotec.2017.05.031",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 습식 액계 전극의 경험식이며 조성·형상이 양음극 사이에 함께 달라 단일 소재 인과효과로 해석할 수 없다. 2~5 m/min 결과를 고속·건식·SE 복합전극에 외삽하지 않는다."
+        },
+        {
+          "observation_id": "P010-D012",
+          "field_id": "pore_size_tortuosity",
+          "claim_ko": "압밀하면 공극은 작은 크기로 이동하며 흑연의 큰 입자간 공극이 도전재 공극보다 빨리 줄었다.",
+          "source": {
+            "source_id": "P010-PDF",
+            "pdf_page": 5,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.jmatprotec.2017.05.031",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 습식 액계 전극의 경험식이며 조성·형상이 양음극 사이에 함께 달라 단일 소재 인과효과로 해석할 수 없다. 2~5 m/min 결과를 고속·건식·SE 복합전극에 외삽하지 않는다."
+        },
+        {
+          "observation_id": "P010-D013",
+          "field_id": "density_result",
+          "claim_ko": "흑연을 추가 압밀해 약 1.77 g/cm³에 도달했고 기존 외삽 최대밀도와 측정오차 내에서 일치했다.",
+          "source": {
+            "source_id": "P010-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.jmatprotec.2017.05.031",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 습식 액계 전극의 경험식이며 조성·형상이 양음극 사이에 함께 달라 단일 소재 인과효과로 해석할 수 없다. 2~5 m/min 결과를 고속·건식·SE 복합전극에 외삽하지 않는다."
+        },
+        {
+          "observation_id": "P010-D014",
+          "field_id": "confounding",
+          "claim_ko": "NCM과 흑연 전극의 조성이 달라 양음극 직접 비교는 불가능하다고 명시한다.",
+          "source": {
+            "source_id": "P010-PDF",
+            "pdf_page": 2,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.jmatprotec.2017.05.031",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 습식 액계 전극의 경험식이며 조성·형상이 양음극 사이에 함께 달라 단일 소재 인과효과로 해석할 수 없다. 2~5 m/min 결과를 고속·건식·SE 복합전극에 외삽하지 않는다."
+        }
+      ],
+      "note": "Existing local extraction; original PDF and SI not freshly re-reviewed in this audit. No observations means not yet extracted, not no information in paper."
+    },
+    {
+      "paper_id": "P011",
+      "bibliography": {
+        "title": "Process modeling of the electrode calendering of lithium-ion batteries regarding variation of cathode active materials and mass loadings",
+        "doi": "10.1016/j.est.2018.05.018",
+        "year": 2018,
+        "source": "기존 catalog.json 서지정보"
+      },
+      "local_sources": [
+        {
+          "source_id": "P011-PDF",
+          "paper_id": "P011",
+          "kind": "pdf",
+          "file": null,
+          "sha256": "d4b32e4f4fb4e87c00d9382b685d644badaf5af4a872787243899b59c41c8d01",
+          "page_count": 9,
+          "version": "사용자 제공 출판사 PDF",
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/S2352152X1830224X",
+          "original_library_relative_path": "../pdfs/P011_10.1016_j.est.2018.05.018.pdf",
+          "bundled_in_this_repository": false,
+          "source_library_repository": "https://github.com/Hwiho/battery-electrode-calendering-papers"
+        }
+      ],
+      "material_systems": [
+        {
+          "material_id": "P011-M001",
+          "description": "NCA·NCM111/622/811 양극과 비교용 LMO·흑연",
+          "composition_basis": null,
+          "parent_lot": null
+        }
+      ],
+      "observations": [
+        {
+          "observation_id": "P011-D001",
+          "field_id": "roll_geometry",
+          "claim_ko": "GKL400 롤의 직경은 430 mm, 폭은 465 mm였다.",
+          "source": {
+            "source_id": "P011-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.est.2018.05.018",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형 활물질·첨가제 10 wt% 이하와 해당 로딩 범위에 한정한 모델이다. 공급사·제조법이 달라 Ni 함량만으로 입자강도를 일반화할 수 없다."
+        },
+        {
+          "observation_id": "P011-D002",
+          "field_id": "control_mode",
+          "claim_ko": "롤 갭으로 선하중을 변화시키며 장비 최대 선하중은 1500 N/mm였다.",
+          "source": {
+            "source_id": "P011-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.est.2018.05.018",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형 활물질·첨가제 10 wt% 이하와 해당 로딩 범위에 한정한 모델이다. 공급사·제조법이 달라 Ni 함량만으로 입자강도를 일반화할 수 없다."
+        },
+        {
+          "observation_id": "P011-D003",
+          "field_id": "replicate_structure",
+          "claim_ko": "대부분 약 300 mm 길이 시트를 불연속 압연했고 각 압밀조건에서 2장을 처리했다.",
+          "source": {
+            "source_id": "P011-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.est.2018.05.018",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형 활물질·첨가제 10 wt% 이하와 해당 로딩 범위에 한정한 모델이다. 공급사·제조법이 달라 Ni 함량만으로 입자강도를 일반화할 수 없다."
+        },
+        {
+          "observation_id": "P011-D004",
+          "field_id": "areal_loading",
+          "claim_ko": "로딩 변화군은 80~285 g/m² 범위이며 실제 표에는 80,120,161,179,198,242,284 g/m²를 보고한다.",
+          "source": {
+            "source_id": "P011-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.est.2018.05.018",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형 활물질·첨가제 10 wt% 이하와 해당 로딩 범위에 한정한 모델이다. 공급사·제조법이 달라 Ni 함량만으로 입자강도를 일반화할 수 없다."
+        },
+        {
+          "observation_id": "P011-D005",
+          "field_id": "set_gap",
+          "claim_ko": "실험에서 도달한 최소 설정 갭은 25 μm였다. 얇은 전극에서는 이 장비 하한이 압밀 한계를 만든다.",
+          "source": {
+            "source_id": "P011-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.est.2018.05.018",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형 활물질·첨가제 10 wt% 이하와 해당 로딩 범위에 한정한 모델이다. 공급사·제조법이 달라 Ni 함량만으로 입자강도를 일반화할 수 없다."
+        },
+        {
+          "observation_id": "P011-D006",
+          "field_id": "model_equation",
+          "claim_ko": "최소 공극률을 εmin=p ε0로 두고 일부 구형 양극에 p=0.4를 제안했다.",
+          "source": {
+            "source_id": "P011-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.est.2018.05.018",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형 활물질·첨가제 10 wt% 이하와 해당 로딩 범위에 한정한 모델이다. 공급사·제조법이 달라 Ni 함량만으로 입자강도를 일반화할 수 없다."
+        },
+        {
+          "observation_id": "P011-D007",
+          "field_id": "model_domain",
+          "claim_ko": "LMO와 흑연에는 p=0.4가 맞지 않았으며 LMO는 0.60, 흑연은 0.29가 필요한 예로 제시된다.",
+          "source": {
+            "source_id": "P011-PDF",
+            "pdf_page": 5,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.est.2018.05.018",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형 활물질·첨가제 10 wt% 이하와 해당 로딩 범위에 한정한 모델이다. 공급사·제조법이 달라 Ni 함량만으로 입자강도를 일반화할 수 없다."
+        },
+        {
+          "observation_id": "P011-D008",
+          "field_id": "model_parameters",
+          "claim_ko": "로딩 계열의 γC=μMC 회귀에서 μ=1.31±0.03 kN·m/g와 R²=0.996을 보고했다.",
+          "source": {
+            "source_id": "P011-PDF",
+            "pdf_page": 8,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": "Figure 10 / Table 3",
+            "url": "https://doi.org/10.1016/j.est.2018.05.018",
+            "extraction_method": "table_read",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형 활물질·첨가제 10 wt% 이하와 해당 로딩 범위에 한정한 모델이다. 공급사·제조법이 달라 Ni 함량만으로 입자강도를 일반화할 수 없다."
+        },
+        {
+          "observation_id": "P011-D009",
+          "field_id": "model_domain",
+          "claim_ko": "저자는 MC>80 g/m²의 실용 로딩 범위에서 모델이 유효하다고 하며 단층에 가까운 극박층에서는 선형성이 깨질 것으로 본다.",
+          "source": {
+            "source_id": "P011-PDF",
+            "pdf_page": 8,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.est.2018.05.018",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형 활물질·첨가제 10 wt% 이하와 해당 로딩 범위에 한정한 모델이다. 공급사·제조법이 달라 Ni 함량만으로 입자강도를 일반화할 수 없다."
+        },
+        {
+          "observation_id": "P011-D010",
+          "field_id": "particle_cracking",
+          "claim_ko": "측정한 입자에서는 Ni 함량이 높을수록 파괴강도가 낮았으나 공급사·합성차이 때문에 일반 법칙은 아니라고 명시했다.",
+          "source": {
+            "source_id": "P011-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.est.2018.05.018",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형 활물질·첨가제 10 wt% 이하와 해당 로딩 범위에 한정한 모델이다. 공급사·제조법이 달라 Ni 함량만으로 입자강도를 일반화할 수 없다."
+        },
+        {
+          "observation_id": "P011-D011",
+          "field_id": "interaction_effect",
+          "claim_ko": "초기 압밀의 입자 재배열·마찰 및 입도분포가 압밀저항에 중요하며 파괴강도 단독으로 설명되지 않았다.",
+          "source": {
+            "source_id": "P011-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.est.2018.05.018",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형 활물질·첨가제 10 wt% 이하와 해당 로딩 범위에 한정한 모델이다. 공급사·제조법이 달라 Ni 함량만으로 입자강도를 일반화할 수 없다."
+        },
+        {
+          "observation_id": "P011-D012",
+          "field_id": "prediction_error",
+          "claim_ko": "최대 12%는 피팅 파라미터 표준오차의 상대값이며 외부 검증 예측오차가 아니다.",
+          "source": {
+            "source_id": "P011-PDF",
+            "pdf_page": 8,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.est.2018.05.018",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형 활물질·첨가제 10 wt% 이하와 해당 로딩 범위에 한정한 모델이다. 공급사·제조법이 달라 Ni 함량만으로 입자강도를 일반화할 수 없다."
+        },
+        {
+          "observation_id": "P011-D013",
+          "field_id": "thickness_method",
+          "claim_ko": "두께는 1 μm 분해능 게이지의 24개 위치 패턴으로 측정했다.",
+          "source": {
+            "source_id": "P011-PDF",
+            "pdf_page": 2,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.est.2018.05.018",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형 활물질·첨가제 10 wt% 이하와 해당 로딩 범위에 한정한 모델이다. 공급사·제조법이 달라 Ni 함량만으로 입자강도를 일반화할 수 없다."
+        },
+        {
+          "observation_id": "P011-D014",
+          "field_id": "unresolved_question",
+          "claim_ko": "본문은 선하중을 N/mm²로 적고 그림 캡션은 로딩을 g/cm²로 적는 단위 불일치가 있어 표·정의와 분리 보존해야 한다.",
+          "source": {
+            "source_id": "P011-PDF",
+            "pdf_page": 5,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.est.2018.05.018",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 해당 원문 표기 오류 의심. 자동 단위변환과 학습 투입을 보류한다."
+        }
+      ],
+      "note": "Existing local extraction; original PDF and SI not freshly re-reviewed in this audit. No observations means not yet extracted, not no information in paper."
+    },
+    {
+      "paper_id": "P017",
+      "bibliography": {
+        "title": "Impact of Extrusion and Direct Calendering on Dry-Coated Cathodes for Sulfidic All-Solid-State Batteries",
+        "doi": "10.1002/aenm.202506443",
+        "year": 2026,
+        "source": "기존 catalog.json 서지정보"
+      },
+      "local_sources": [
+        {
+          "source_id": "P017-PDF",
+          "paper_id": "P017",
+          "kind": "pdf",
+          "file": null,
+          "sha256": "15cf808c47bd6fef526aa4ed5bf56300e93ca6ae6dadb8c06c53fd487a4edb0b",
+          "page_count": 18,
+          "version": "사용자 제공 출판사 PDF",
+          "url": "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/aenm.202506443",
+          "original_library_relative_path": "../pdfs/P017_10.1002_aenm.202506443.pdf",
+          "bundled_in_this_repository": false,
+          "source_library_repository": "https://github.com/Hwiho/battery-electrode-calendering-papers"
+        }
+      ],
+      "material_systems": [
+        {
+          "material_id": "P017-M001",
+          "description": "황화물 ASSB; 다결정 NCM85/LPSCl/C65/PTFE 건식 양극; PIB 습식 대조군",
+          "composition_basis": null,
+          "parent_lot": null
+        },
+        {
+          "material_id": "P017-M002",
+          "description": "황화물 ASSB NCM85/LPSCl/C65/PTFE 건식 양극",
+          "composition_basis": null,
+          "parent_lot": null
+        }
+      ],
+      "observations": [
+        {
+          "observation_id": "P017-D001",
+          "field_id": "composition_fractions",
+          "claim_ko": "건식 양극 NCM85/LPSCl/C65/PTFE는 82.00/15.50/2.00/0.50wt%이다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 13,
+            "printed_page": null,
+            "section": "4.2",
+            "figure_table": null,
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 주본문 기반 부분 추출. SI 및 독립 원자료 미검토. 논문 조건을 자체 공정의 최적값으로 직접 전이하지 않음."
+        },
+        {
+          "observation_id": "P017-D002",
+          "field_id": "baseline_controls",
+          "claim_ko": "습식 PIB 4.0wt%와 건식 PTFE 0.5wt%를 비교하며 PIB 0.5–3.0wt% 대조군은 취급성 부족으로 제작하지 못했다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 2,
+            "printed_page": null,
+            "section": "2",
+            "figure_table": null,
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 용매 유무와 바인더 종류·함량이 함께 바뀌는 비교다."
+        },
+        {
+          "observation_id": "P017-D003",
+          "field_id": "factor_levels",
+          "claim_ko": "7조건은 baseline(압출 100°C, 선하중 100N/mm, 롤 60°C)에서 압출 40·60°C, 선하중 50·188N/mm, 롤 40·100°C를 한 축씩 변경한 설계다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "2.1",
+            "figure_table": "Table1",
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "table_read",
+            "visual_check": "verified"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 전요인이 아니므로 교호작용의 독립 추정은 불가하다."
+        },
+        {
+          "observation_id": "P017-D004",
+          "field_id": "fibrillation_history",
+          "claim_ko": "압출 공급률 0.3kg h−1, 양축 합계 토크 약 1.2Nm를 유지했다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 13,
+            "printed_page": null,
+            "section": "4.2",
+            "figure_table": null,
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 주본문 기반 부분 추출. SI 및 독립 원자료 미검토. 논문 조건을 자체 공정의 최적값으로 직접 전이하지 않음."
+        },
+        {
+          "observation_id": "P017-D005",
+          "field_id": "confounding",
+          "claim_ko": "토크 유지 때문에 압출 40°C에서 220rpm, 100°C에서 170rpm으로 스크루 속도도 달라졌다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "2.1",
+            "figure_table": null,
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 온도와 기계적 에너지·체류 효과를 완전히 분리하지 못한다."
+        },
+        {
+          "observation_id": "P017-D006",
+          "field_id": "control_mode",
+          "claim_ko": "직접 성형은 일정 선하중을 유지하는 force-mode이며 필름은 빠른 롤에 붙는다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 13,
+            "printed_page": null,
+            "section": "4.2",
+            "figure_table": null,
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 사용자의 set-gap 독립 조작과 다르므로 논문 선하중을 곧바로 추천 입력으로 쓰지 않는다."
+        },
+        {
+          "observation_id": "P017-D007",
+          "field_id": "pass_sequence",
+          "claim_ko": "성형 후 두 번째 run에서 동일 롤 속도와 50N mm−1로 집전체에 라미네이션한다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 13,
+            "printed_page": null,
+            "section": "4.2",
+            "figure_table": null,
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 주본문 기반 부분 추출. SI 및 독립 원자료 미검토. 논문 조건을 자체 공정의 최적값으로 직접 전이하지 않음."
+        },
+        {
+          "observation_id": "P017-D008",
+          "field_id": "exposure_time",
+          "claim_ko": "총 드라이룸 노출은 1시간 미만이며 시트를 60°C 진공 24시간 건조 후 glovebox에 보관한다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 13,
+            "printed_page": null,
+            "section": "4.2",
+            "figure_table": null,
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 주본문 기반 부분 추출. SI 및 독립 원자료 미검토. 논문 조건을 자체 공정의 최적값으로 직접 전이하지 않음."
+        },
+        {
+          "observation_id": "P017-D009",
+          "field_id": "transition_state",
+          "claim_ko": "분말 투입 후 약 5초에 안정 유동이 시작되며 갭 시간 변동을 성형 안정성 지표로 비교했다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "2.1",
+            "figure_table": "Figure1g–i",
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 관찰 길이가 롤 둘레로 제한되어 장시간 연속 안정성 검증은 아니다."
+        },
+        {
+          "observation_id": "P017-D010",
+          "field_id": "measurement_uncertainty",
+          "claim_ko": "공극률 전파 오차 1.5–2.5%는 두께 약 2µm 불확실성과 면적 중량 불균일을 포함하며 표준편차와 별개다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "2.1",
+            "figure_table": null,
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 주본문 기반 부분 추출. SI 및 독립 원자료 미검토. 논문 조건을 자체 공정의 최적값으로 직접 전이하지 않음."
+        },
+        {
+          "observation_id": "P017-D011",
+          "field_id": "microscopy_preparation",
+          "claim_ko": "대표 SEM/EDX 단면은 압연 직후가 아니라 800MPa 일축 압축 후 상태다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 5,
+            "printed_page": null,
+            "section": "2.1",
+            "figure_table": "Figure2",
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 후가압 후 접촉 지표를 압연 단독 효과로 해석하지 않는다."
+        },
+        {
+          "observation_id": "P017-D012",
+          "field_id": "ionic_transport",
+          "claim_ko": "건식 이온전도도는 최대 3.4e−2mS cm−1, 습식은 3.5e−3mS cm−1였다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 7,
+            "printed_page": null,
+            "section": "2.2",
+            "figure_table": "Figure5",
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 12MPa·25°C 측정이며 이온 측정 시편은 사전 683MPa 및 조립 525MPa 이력이 있다."
+        },
+        {
+          "observation_id": "P017-D013",
+          "field_id": "electronic_transport",
+          "claim_ko": "건식은 탄소 분포가 균일하고 바인더가 적어도 습식보다 전자전도도가 낮았다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "2.2",
+            "figure_table": "Figure4",
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 영상상의 균일성이 좋은 전자 percolation을 보장하지 않는다."
+        },
+        {
+          "observation_id": "P017-D014",
+          "field_id": "se_degradation",
+          "claim_ko": "XPS에서 Li2S 증가가 Extr60<Extr100≤Cal40<Cal100 경향이며 온도·노출에 의한 LPSCl 열화로 해석했다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 9,
+            "printed_page": null,
+            "section": "2.3",
+            "figure_table": "Figure6",
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. Li2S가 초기 충전용량을 높일 가능성은 장기 안정성이 좋다는 증거가 아니다."
+        },
+        {
+          "observation_id": "P017-D015",
+          "field_id": "rate_test",
+          "claim_ko": "1C 방전용량은 188/100/50N mm−1에서 각각 60/94/116mAh g−1NCM이었다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 12,
+            "printed_page": null,
+            "section": "2.4",
+            "figure_table": "Figure7h",
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 25°C, 12MPa, InLi 상대전극 및 동일 후가압 조건 비교다."
+        },
+        {
+          "observation_id": "P017-D016",
+          "field_id": "negative_results",
+          "claim_ko": "Extr40은 1C에서 24mAh g−1NCM으로 해당 문단 습식 34보다 낮아 모든 건식 조건이 우수하지 않았다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 11,
+            "printed_page": null,
+            "section": "2.4",
+            "figure_table": "Figure7g",
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 같은 페이지 다른 문단은 습식 39를 보고한다. 패널·비교군별로 보존해야 한다."
+        },
+        {
+          "observation_id": "P017-D017",
+          "field_id": "negative_results",
+          "claim_ko": "롤 100°C의 1C 용량 76은 60°C의 94보다 낮았다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 12,
+            "printed_page": null,
+            "section": "2.4",
+            "figure_table": "Figure7i",
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 높은 온도는 파쇄 억제와 SE 열화 사이의 절충이다."
+        },
+        {
+          "observation_id": "P017-D018",
+          "field_id": "post_press",
+          "claim_ko": "셀용 cathode 800MPa 5분, separator 300MPa 5분 후 두 층을 6t 5분 압축한다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 13,
+            "printed_page": null,
+            "section": "4.4.1",
+            "figure_table": null,
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 6t는 원단위로 유지하고 롤 선하중과 같은 pressure 컬럼으로 합치지 않는다."
+        },
+        {
+          "observation_id": "P017-D019",
+          "field_id": "stack_pressure",
+          "claim_ko": "전자전도도는 24MPa, 이온전도도와 pouch 시험은 12MPa로 측정 압력이 다르다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 14,
+            "printed_page": null,
+            "section": "4.4",
+            "figure_table": null,
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 주본문 기반 부분 추출. SI 및 독립 원자료 미검토. 논문 조건을 자체 공정의 최적값으로 직접 전이하지 않음."
+        },
+        {
+          "observation_id": "P017-D020",
+          "field_id": "impedance_model",
+          "claim_ko": "PEIS 7MHz–10mHz, 10mV이며 Kramers–Kronig 상대 편차 5% 초과 지점을 피팅에서 제외했다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 14,
+            "printed_page": null,
+            "section": "4.4.2",
+            "figure_table": null,
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 주본문 기반 부분 추출. SI 및 독립 원자료 미검토. 논문 조건을 자체 공정의 최적값으로 직접 전이하지 않음."
+        },
+        {
+          "observation_id": "P017-D021",
+          "field_id": "solid_electrolyte",
+          "claim_ko": "습식 separator는 LPSCl 95/PIB 5wt%, 300MPa 5분 후 200µm·10% 공극률·1.1mS cm−1이다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 13,
+            "printed_page": null,
+            "section": "4.3–4.4.1",
+            "figure_table": null,
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 사용자 습식 건조 SE막과 경로는 유사하나 SE 등급과 후가압이 다르다."
+        },
+        {
+          "observation_id": "P017-D022",
+          "field_id": "author_limitations",
+          "claim_ko": "장기 cycling 안정성은 후속 연구에서 평가할 예정이라고 명시했다.",
+          "source": {
+            "source_id": "P017-PDF",
+            "pdf_page": 12,
+            "printed_page": null,
+            "section": "3",
+            "figure_table": null,
+            "url": "https://doi.org/10.1002/aenm.202506443",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 주본문 기반 부분 추출. SI 및 독립 원자료 미검토. 논문 조건을 자체 공정의 최적값으로 직접 전이하지 않음."
+        }
+      ],
+      "note": "Existing local extraction; original PDF and SI not freshly re-reviewed in this audit. No observations means not yet extracted, not no information in paper."
+    },
+    {
+      "paper_id": "P027",
+      "bibliography": {
+        "title": "Elimination of electrode corrugations via a two-step calendering process",
+        "doi": "10.1016/j.ijmecsci.2025.110525",
+        "year": 2025,
+        "source": "기존 catalog.json 서지정보"
+      },
+      "local_sources": [
+        {
+          "source_id": "P027-PDF",
+          "paper_id": "P027",
+          "kind": "pdf",
+          "file": null,
+          "sha256": "83fec87e30342904879d5914aa3a28a824e3825ea428705d346914696383975a",
+          "page_count": 13,
+          "version": "사용자 제공 출판사 PDF",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0020740325006095",
+          "original_library_relative_path": "../pdfs/P027_10.1016_j.ijmecsci.2025.110525.pdf",
+          "bundled_in_this_repository": false,
+          "source_library_repository": "https://github.com/Hwiho/battery-electrode-calendering-papers"
+        }
+      ],
+      "material_systems": [
+        {
+          "material_id": "P027-M001",
+          "description": "NCM523:carbonblack:PVDF=95.5:2.5:2 wt% 습식 양극·알루미늄 집전체",
+          "composition_basis": null,
+          "parent_lot": null
+        }
+      ],
+      "observations": [
+        {
+          "observation_id": "P027-D001",
+          "field_id": "model_family",
+          "claim_ko": "DPC 보정에 단축압축·인장·구속압축을 사용하고 DIC로 실제 변위를 측정했다.",
+          "source": {
+            "source_id": "P027-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.ijmecsci.2025.110525",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 소형 실험과 DPC 연속체 모델로 얻은 결과다. 0.8 mm급 재료시험편을 얇은 전극에 대표시켰고 양산 호환성과 롤형상 최적화는 후속 과제다."
+        },
+        {
+          "observation_id": "P027-D002",
+          "field_id": "machine_compliance",
+          "claim_ko": "최대 하중에서 프레임 변형이0.16 mm에 달해 장비변위와 DIC변위가 달랐다.",
+          "source": {
+            "source_id": "P027-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.ijmecsci.2025.110525",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 소형 실험과 DPC 연속체 모델로 얻은 결과다. 0.8 mm급 재료시험편을 얇은 전극에 대표시켰고 양산 호환성과 롤형상 최적화는 후속 과제다."
+        },
+        {
+          "observation_id": "P027-D003",
+          "field_id": "factor_levels",
+          "claim_ko": "초기 두께120/160/200 μm와 선하중100/200/300 N/mm의 조합을 실험했다.",
+          "source": {
+            "source_id": "P027-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.ijmecsci.2025.110525",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 소형 실험과 DPC 연속체 모델로 얻은 결과다. 0.8 mm급 재료시험편을 얇은 전극에 대표시켰고 양산 호환성과 롤형상 최적화는 후속 과제다."
+        },
+        {
+          "observation_id": "P027-D004",
+          "field_id": "roll_geometry",
+          "claim_ko": "MSK2300E에서 롤 직경200 mm,보고된 압연속도1 m/s를 사용했다.",
+          "source": {
+            "source_id": "P027-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.ijmecsci.2025.110525",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 소형 실험과 DPC 연속체 모델로 얻은 결과다. 0.8 mm급 재료시험편을 얇은 전극에 대표시켰고 양산 호환성과 롤형상 최적화는 후속 과제다."
+        },
+        {
+          "observation_id": "P027-D005",
+          "field_id": "imaging_resolution",
+          "claim_ko": "레이저 프로파일러 Keyence LJ-X8020으로 압연 전후 형상을 측정했다.",
+          "source": {
+            "source_id": "P027-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.ijmecsci.2025.110525",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 소형 실험과 DPC 연속체 모델로 얻은 결과다. 0.8 mm급 재료시험편을 얇은 전극에 대표시켰고 양산 호환성과 롤형상 최적화는 후속 과제다."
+        },
+        {
+          "observation_id": "P027-D006",
+          "field_id": "model_parameters",
+          "claim_ko": "DPC 파라미터는 응집력d0.53 MPa,마찰각β54.7°,cap편심R0.2였다.",
+          "source": {
+            "source_id": "P027-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": "Table1",
+            "url": "https://doi.org/10.1016/j.ijmecsci.2025.110525",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 소형 실험과 DPC 연속체 모델로 얻은 결과다. 0.8 mm급 재료시험편을 얇은 전극에 대표시켰고 양산 호환성과 롤형상 최적화는 후속 과제다."
+        },
+        {
+          "observation_id": "P027-D007",
+          "field_id": "prediction_error",
+          "claim_ko": "구속압축 모델의 하중 편차는8% 미만으로 보고했다. 이는 물결 예측오차와 다르다.",
+          "source": {
+            "source_id": "P027-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.ijmecsci.2025.110525",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 소형 실험과 DPC 연속체 모델로 얻은 결과다. 0.8 mm급 재료시험편을 얇은 전극에 대표시켰고 양산 호환성과 롤형상 최적화는 후속 과제다."
+        },
+        {
+          "observation_id": "P027-D008",
+          "field_id": "elongation_result",
+          "claim_ko": "MD 연신0.2~1%는 초기두께와 선하중에 양의 상관을 보였고 TD 연신은 미미했다.",
+          "source": {
+            "source_id": "P027-PDF",
+            "pdf_page": 8,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.ijmecsci.2025.110525",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 소형 실험과 DPC 연속체 모델로 얻은 결과다. 0.8 mm급 재료시험편을 얇은 전극에 대표시켰고 양산 호환성과 롤형상 최적화는 후속 과제다."
+        },
+        {
+          "observation_id": "P027-D009",
+          "field_id": "prediction_error",
+          "claim_ko": "물결 반파장·진폭의 시뮬레이션 편차는50% 미만으로 보고해 정밀 치수예측으로 보기 어렵다.",
+          "source": {
+            "source_id": "P027-PDF",
+            "pdf_page": 9,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.ijmecsci.2025.110525",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 소형 실험과 DPC 연속체 모델로 얻은 결과다. 0.8 mm급 재료시험편을 얇은 전극에 대표시켰고 양산 호환성과 롤형상 최적화는 후속 과제다."
+        },
+        {
+          "observation_id": "P027-D010",
+          "field_id": "pass_sequence",
+          "claim_ko": "1단 사다리꼴 롤로 미도포 집전체를 선연신하고2단 원통롤로 코팅을 압밀했다.",
+          "source": {
+            "source_id": "P027-PDF",
+            "pdf_page": 9,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.ijmecsci.2025.110525",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 소형 실험과 DPC 연속체 모델로 얻은 결과다. 0.8 mm급 재료시험편을 얇은 전극에 대표시켰고 양산 호환성과 롤형상 최적화는 후속 과제다."
+        },
+        {
+          "observation_id": "P027-D011",
+          "field_id": "elongation_result",
+          "claim_ko": "포일 선연신은 모델0.75%,실험 약0.6%였고 차이는 롤 탄성변형에 기인한다고 해석했다.",
+          "source": {
+            "source_id": "P027-PDF",
+            "pdf_page": 10,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.ijmecsci.2025.110525",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 소형 실험과 DPC 연속체 모델로 얻은 결과다. 0.8 mm급 재료시험편을 얇은 전극에 대표시켰고 양산 호환성과 롤형상 최적화는 후속 과제다."
+        },
+        {
+          "observation_id": "P027-D012",
+          "field_id": "line_load",
+          "claim_ko": "실험1단 선하중은1200 N/mm로 적혀 있으나 같은 페이지 모델 설명은1200 N을 선하중이라 불러 단위를 혼용한다.",
+          "source": {
+            "source_id": "P027-PDF",
+            "pdf_page": 10,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.ijmecsci.2025.110525",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 원문 하중 단위 불일치. 동일 값으로 자동 통합하지 않으며 그림·폭·보충자료 추가 확인 필요."
+        },
+        {
+          "observation_id": "P027-D013",
+          "field_id": "web_tension",
+          "claim_ko": "2단 실험의 앞뒤 장력은 각10 N, 비교용 큰 장력차 조건은20 N이며 적어도3회 반복했다.",
+          "source": {
+            "source_id": "P027-PDF",
+            "pdf_page": 10,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.ijmecsci.2025.110525",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 소형 실험과 DPC 연속체 모델로 얻은 결과다. 0.8 mm급 재료시험편을 얇은 전극에 대표시켰고 양산 호환성과 롤형상 최적화는 후속 과제다."
+        },
+        {
+          "observation_id": "P027-D014",
+          "field_id": "wrinkle_corrugation",
+          "claim_ko": "진폭/반파장 비와 형상 길이의 tortuosity=(L−L0)/L0가 모두60% 넘게 감소했다. 여기 tortuosity는 전극 거시 형상이며 공극 굴곡도가 아니다.",
+          "source": {
+            "source_id": "P027-PDF",
+            "pdf_page": 10,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.ijmecsci.2025.110525",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 소형 실험과 DPC 연속체 모델로 얻은 결과다. 0.8 mm급 재료시험편을 얇은 전극에 대표시켰고 양산 호환성과 롤형상 최적화는 후속 과제다."
+        },
+        {
+          "observation_id": "P027-D015",
+          "field_id": "negative_results",
+          "claim_ko": "큰 장력차는 코팅 물결을 줄였지만 집전체 주름을 발생시켰다.",
+          "source": {
+            "source_id": "P027-PDF",
+            "pdf_page": 10,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.ijmecsci.2025.110525",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 소형 실험과 DPC 연속체 모델로 얻은 결과다. 0.8 mm급 재료시험편을 얇은 전극에 대표시켰고 양산 호환성과 롤형상 최적화는 후속 과제다."
+        },
+        {
+          "observation_id": "P027-D016",
+          "field_id": "model_domain",
+          "claim_ko": "저자는 전극종별 사다리꼴 롤형상 최적화와 산업규모 검증이 필요하다고 명시한다.",
+          "source": {
+            "source_id": "P027-PDF",
+            "pdf_page": 11,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.ijmecsci.2025.110525",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 소형 실험과 DPC 연속체 모델로 얻은 결과다. 0.8 mm급 재료시험편을 얇은 전극에 대표시켰고 양산 호환성과 롤형상 최적화는 후속 과제다."
+        },
+        {
+          "observation_id": "P027-D017",
+          "field_id": "composition_fractions",
+          "claim_ko": "NCM523·Super P·PVDF를95.5:2.5:2 질량비로 NMP에 혼합하고110°C에서10시간 이상 건조한 시험편을 사용했다.",
+          "source": {
+            "source_id": "P027-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.ijmecsci.2025.110525",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 소형 실험과 DPC 연속체 모델로 얻은 결과다. 0.8 mm급 재료시험편을 얇은 전극에 대표시켰고 양산 호환성과 롤형상 최적화는 후속 과제다."
+        }
+      ],
+      "note": "Existing local extraction; original PDF and SI not freshly re-reviewed in this audit. No observations means not yet extracted, not no information in paper."
+    },
+    {
+      "paper_id": "P040",
+      "bibliography": {
+        "title": "Deformation and fracture mechanisms in the calendering process of lithium-ion battery electrodes",
+        "doi": "10.1016/j.apenergy.2024.123900",
+        "year": 2024,
+        "source": "기존 catalog.json 서지정보"
+      },
+      "local_sources": [
+        {
+          "source_id": "P040-PDF",
+          "paper_id": "P040",
+          "kind": "pdf",
+          "file": null,
+          "sha256": "c2cb949d5f62dc41dd99eda3cf44b25bf27db89c9ad306b51e474567992376ec",
+          "page_count": 18,
+          "version": "사용자 제공 출판사 PDF",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0306261924012832",
+          "original_library_relative_path": "../pdfs/P040_10.1016_j.apenergy.2024.123900.pdf",
+          "bundled_in_this_repository": false,
+          "source_library_repository": "https://github.com/Hwiho/battery-electrode-calendering-papers"
+        }
+      ],
+      "material_systems": [
+        {
+          "material_id": "P040-M001",
+          "description": "습식 NMC622/PVDF 양극·Al15 μm;흑연 음극·Cu",
+          "composition_basis": null,
+          "parent_lot": null
+        }
+      ],
+      "observations": [
+        {
+          "observation_id": "P040-D001",
+          "field_id": "roll_geometry",
+          "claim_ko": "롤직경900 mm,폭1300 mm,속도5 m/min의 생산규모 설비를 실온에서 사용했다.",
+          "source": {
+            "source_id": "P040-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.apenergy.2024.123900",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 특정 액계 양음극의 고하중 결과이며980 N/mm를 다른조성·폭·설비의 최적값으로 전이할 수 없다. 두께가 포화되어도 손상이 계속 증가할 수 있다."
+        },
+        {
+          "observation_id": "P040-D002",
+          "field_id": "web_tension",
+          "claim_ko": "입구장력300 N·출구장력420 N을 사용했다.",
+          "source": {
+            "source_id": "P040-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.apenergy.2024.123900",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 특정 액계 양음극의 고하중 결과이며980 N/mm를 다른조성·폭·설비의 최적값으로 전이할 수 없다. 두께가 포화되어도 손상이 계속 증가할 수 있다."
+        },
+        {
+          "observation_id": "P040-D003",
+          "field_id": "factor_levels",
+          "claim_ko": "양극 하중0/980/1960/2941/3922/5882 N/mm에서 총두께165/123/119/116/112/112 μm였다.",
+          "source": {
+            "source_id": "P040-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": "Table1",
+            "url": "https://doi.org/10.1016/j.apenergy.2024.123900",
+            "extraction_method": "table_read",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 특정 액계 양음극의 고하중 결과이며980 N/mm를 다른조성·폭·설비의 최적값으로 전이할 수 없다. 두께가 포화되어도 손상이 계속 증가할 수 있다."
+        },
+        {
+          "observation_id": "P040-D004",
+          "field_id": "thickness_uniformity",
+          "claim_ko": "장비비전으로 두께오차±2 μm를 유지하고 출구 회복률을2.5% 이내로 제어했다고 보고했다.",
+          "source": {
+            "source_id": "P040-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.apenergy.2024.123900",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 특정 액계 양음극의 고하중 결과이며980 N/mm를 다른조성·폭·설비의 최적값으로 전이할 수 없다. 두께가 포화되어도 손상이 계속 증가할 수 있다."
+        },
+        {
+          "observation_id": "P040-D005",
+          "field_id": "resistance_test",
+          "claim_ko": "직경14 mm Cu프로브·4선법을 사용하며 측정 저항에 프로브접촉·코팅·집전체계면·포일 저항이 포함된다.",
+          "source": {
+            "source_id": "P040-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.apenergy.2024.123900",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 특정 액계 양음극의 고하중 결과이며980 N/mm를 다른조성·폭·설비의 최적값으로 전이할 수 없다. 두께가 포화되어도 손상이 계속 증가할 수 있다."
+        },
+        {
+          "observation_id": "P040-D006",
+          "field_id": "adhesion_test",
+          "claim_ko": "박리속도0.01 m/min,7회반복;인장은100×20 mm시편3회와DIC를 사용했다.",
+          "source": {
+            "source_id": "P040-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.apenergy.2024.123900",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 특정 액계 양음극의 고하중 결과이며980 N/mm를 다른조성·폭·설비의 최적값으로 전이할 수 없다. 두께가 포화되어도 손상이 계속 증가할 수 있다."
+        },
+        {
+          "observation_id": "P040-D007",
+          "field_id": "collector_indentation",
+          "claim_ko": "980 N/mm에서는 코팅이 조밀해지고1960 N/mm에서 파쇄가 늘었으며5882 N/mm에서 입자가Al표면에 박혀 크레이터를 만들었다.",
+          "source": {
+            "source_id": "P040-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.apenergy.2024.123900",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 특정 액계 양음극의 고하중 결과이며980 N/mm를 다른조성·폭·설비의 최적값으로 전이할 수 없다. 두께가 포화되어도 손상이 계속 증가할 수 있다."
+        },
+        {
+          "observation_id": "P040-D008",
+          "field_id": "electronic_transport",
+          "claim_ko": "NMC저항은 압밀에 따라 감소했으나 흑연은 층상정렬 때문에 두께방향 저항이 먼저 증가한 뒤 감소했다.",
+          "source": {
+            "source_id": "P040-PDF",
+            "pdf_page": 17,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.apenergy.2024.123900",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 특정 액계 양음극의 고하중 결과이며980 N/mm를 다른조성·폭·설비의 최적값으로 전이할 수 없다. 두께가 포화되어도 손상이 계속 증가할 수 있다."
+        },
+        {
+          "observation_id": "P040-D009",
+          "field_id": "collector_indentation",
+          "claim_ko": "흑연/Cu는 표면 기복650 nm이내로 유지되고EBSD결정구조·평균입도약0.92 μm가 거의 변하지 않았다.",
+          "source": {
+            "source_id": "P040-PDF",
+            "pdf_page": 8,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.apenergy.2024.123900",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 특정 액계 양음극의 고하중 결과이며980 N/mm를 다른조성·폭·설비의 최적값으로 전이할 수 없다. 두께가 포화되어도 손상이 계속 증가할 수 있다."
+        },
+        {
+          "observation_id": "P040-D010",
+          "field_id": "cohesion_tensile",
+          "claim_ko": "NMC압밀은 인장강도를 높였으나 연신을 낮추고 이방성을 줄였다.",
+          "source": {
+            "source_id": "P040-PDF",
+            "pdf_page": 17,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.apenergy.2024.123900",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 특정 액계 양음극의 고하중 결과이며980 N/mm를 다른조성·폭·설비의 최적값으로 전이할 수 없다. 두께가 포화되어도 손상이 계속 증가할 수 있다."
+        },
+        {
+          "observation_id": "P040-D011",
+          "field_id": "adhesion_result",
+          "claim_ko": "박리각45°에서 가장 큰 박리강도를 보여 측정각도에 따라 결합강도 비교가 달라진다.",
+          "source": {
+            "source_id": "P040-PDF",
+            "pdf_page": 17,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.apenergy.2024.123900",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 특정 액계 양음극의 고하중 결과이며980 N/mm를 다른조성·폭·설비의 최적값으로 전이할 수 없다. 두께가 포화되어도 손상이 계속 증가할 수 있다."
+        },
+        {
+          "observation_id": "P040-D012",
+          "field_id": "crack_delamination",
+          "claim_ko": "선하중 증가에 따라 파괴에너지가 지수적으로 낮아졌고 5882 N/mm 조건은 무압연 대비 약 한 자릿수 차이를 보였다.",
+          "source": {
+            "source_id": "P040-PDF",
+            "pdf_page": 13,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.apenergy.2024.123900",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 특정 액계 양음극의 고하중 결과이며980 N/mm를 다른조성·폭·설비의 최적값으로 전이할 수 없다. 두께가 포화되어도 손상이 계속 증가할 수 있다."
+        },
+        {
+          "observation_id": "P040-D013",
+          "field_id": "model_equation",
+          "claim_ko": "파괴에너지는 인장 힘-변위 적분을시편폭×전체단면두께로 나누어 정의했다.",
+          "source": {
+            "source_id": "P040-PDF",
+            "pdf_page": 13,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.apenergy.2024.123900",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 특정 액계 양음극의 고하중 결과이며980 N/mm를 다른조성·폭·설비의 최적값으로 전이할 수 없다. 두께가 포화되어도 손상이 계속 증가할 수 있다."
+        },
+        {
+          "observation_id": "P040-D014",
+          "field_id": "modulus_yield",
+          "claim_ko": "0→980 N/mm에서 계산 코팅 탄성계수54.2→524.5 MPa,파괴강도0.68→3.24 MPa였다.",
+          "source": {
+            "source_id": "P040-PDF",
+            "pdf_page": 16,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.apenergy.2024.123900",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 특정 액계 양음극의 고하중 결과이며980 N/mm를 다른조성·폭·설비의 최적값으로 전이할 수 없다. 두께가 포화되어도 손상이 계속 증가할 수 있다."
+        },
+        {
+          "observation_id": "P040-D015",
+          "field_id": "model_domain",
+          "claim_ko": "DEM-FEM는200×200×75 μm코팅 RVE의 압력을Al 정적구조로 전달했으며 작은 롤접촉각(<1°)을 압축 근사에 사용했다.",
+          "source": {
+            "source_id": "P040-PDF",
+            "pdf_page": 12,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.apenergy.2024.123900",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 특정 액계 양음극의 고하중 결과이며980 N/mm를 다른조성·폭·설비의 최적값으로 전이할 수 없다. 두께가 포화되어도 손상이 계속 증가할 수 있다."
+        }
+      ],
+      "note": "Existing local extraction; original PDF and SI not freshly re-reviewed in this audit. No observations means not yet extracted, not no information in paper."
+    },
+    {
+      "paper_id": "P041",
+      "bibliography": {
+        "title": "Discrete modeling of the calendering process for positive electrodes of Li-ion batteries",
+        "doi": "10.1016/j.powtec.2024.119891",
+        "year": 2024,
+        "source": "기존 catalog.json 서지정보"
+      },
+      "local_sources": [
+        {
+          "source_id": "P041-PDF",
+          "paper_id": "P041",
+          "kind": "pdf",
+          "file": null,
+          "sha256": "65e4bb69a4fd618a613fedf50ca4abc6b2381b8933fc04c0b2bb35f752b97eee",
+          "page_count": 13,
+          "version": "사용자 제공 출판사 PDF",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0032591024005345",
+          "original_library_relative_path": "../pdfs/P041_10.1016_j.powtec.2024.119891.pdf",
+          "bundled_in_this_repository": false,
+          "source_library_repository": "https://github.com/Hwiho/battery-electrode-calendering-papers"
+        }
+      ],
+      "material_systems": [
+        {
+          "material_id": "P041-M001",
+          "description": "NMC811:CB:PVDF=96:2:2 wt% 습식 양면양극",
+          "composition_basis": null,
+          "parent_lot": null
+        }
+      ],
+      "observations": [
+        {
+          "observation_id": "P041-D001",
+          "field_id": "composition_fractions",
+          "claim_ko": "NMC811/CB/PVDF의질량비96/2/2,초기공극률44.5%,총두께194 μm(각87+Al20)를사용했다.",
+          "source": {
+            "source_id": "P041-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2024.119891",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형입자·균일 CBD박막·강체집전체·입자파쇄 미포함이다. 액계 공극의 이온전도 결론을 황화물 SE 고체전도망에 그대로 쓰지 않는다."
+        },
+        {
+          "observation_id": "P041-D002",
+          "field_id": "particle_size",
+          "claim_ko": "입도d10/d50/d90는6.1/12.1/21.8 μm이고로그정규분포를사용했다.",
+          "source": {
+            "source_id": "P041-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2024.119891",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형입자·균일 CBD박막·강체집전체·입자파쇄 미포함이다. 액계 공극의 이온전도 결론을 황화물 SE 고체전도망에 그대로 쓰지 않는다."
+        },
+        {
+          "observation_id": "P041-D003",
+          "field_id": "roll_geometry",
+          "claim_ko": "실험롤직경은20 cm이며모델도회전롤접촉을명시했다.",
+          "source": {
+            "source_id": "P041-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2024.119891",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형입자·균일 CBD박막·강체집전체·입자파쇄 미포함이다. 액계 공극의 이온전도 결론을 황화물 SE 고체전도망에 그대로 쓰지 않는다."
+        },
+        {
+          "observation_id": "P041-D004",
+          "field_id": "factor_levels",
+          "claim_ko": "실험한면목표두께65/62.5/60 μm와속도1/1.5/2 m/min을교차했다.",
+          "source": {
+            "source_id": "P041-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": "Table1",
+            "url": "https://doi.org/10.1016/j.powtec.2024.119891",
+            "extraction_method": "table_read",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형입자·균일 CBD박막·강체집전체·입자파쇄 미포함이다. 액계 공극의 이온전도 결론을 황화물 SE 고체전도망에 그대로 쓰지 않는다."
+        },
+        {
+          "observation_id": "P041-D005",
+          "field_id": "post_thickness",
+          "claim_ko": "목표65 μm·1 m/min에서실측66.5 μm·공극률27.5%·연신1.11%였다. 목표두께를실측갭으로취급하면안된다.",
+          "source": {
+            "source_id": "P041-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": "Table1",
+            "url": "https://doi.org/10.1016/j.powtec.2024.119891",
+            "extraction_method": "table_read",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형입자·균일 CBD박막·강체집전체·입자파쇄 미포함이다. 액계 공극의 이온전도 결론을 황화물 SE 고체전도망에 그대로 쓰지 않는다."
+        },
+        {
+          "observation_id": "P041-D006",
+          "field_id": "set_gap",
+          "claim_ko": "시뮬레이션hg는롤-집전체사이한면갭이며50~75 μm의7값과0.5/1/2/5 m/min을조합한28조건이다.",
+          "source": {
+            "source_id": "P041-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2024.119891",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형입자·균일 CBD박막·강체집전체·입자파쇄 미포함이다. 액계 공극의 이온전도 결론을 황화물 SE 고체전도망에 그대로 쓰지 않는다."
+        },
+        {
+          "observation_id": "P041-D007",
+          "field_id": "springback_result",
+          "claim_ko": "설정감육률과최종감육률의차이약2.5%를탄성회복으로설명했다. 다른분모의회복률과통합하지않는다.",
+          "source": {
+            "source_id": "P041-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2024.119891",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형입자·균일 CBD박막·강체집전체·입자파쇄 미포함이다. 액계 공극의 이온전도 결론을 황화물 SE 고체전도망에 그대로 쓰지 않는다."
+        },
+        {
+          "observation_id": "P041-D008",
+          "field_id": "elongation_result",
+          "claim_ko": "최종두께·공극률의속도의존성은작았지만MD연신은속도가높을수록줄었고실험도같은방향이었다.",
+          "source": {
+            "source_id": "P041-PDF",
+            "pdf_page": 7,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2024.119891",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형입자·균일 CBD박막·강체집전체·입자파쇄 미포함이다. 액계 공극의 이온전도 결론을 황화물 SE 고체전도망에 그대로 쓰지 않는다."
+        },
+        {
+          "observation_id": "P041-D009",
+          "field_id": "phase_distribution",
+          "claim_ko": "압연후수직인장접촉과수평압축접촉이우세해져전체공극률하나로접촉망을설명할수없었다.",
+          "source": {
+            "source_id": "P041-PDF",
+            "pdf_page": 9,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2024.119891",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형입자·균일 CBD박막·강체집전체·입자파쇄 미포함이다. 액계 공극의 이온전도 결론을 황화물 SE 고체전도망에 그대로 쓰지 않는다."
+        },
+        {
+          "observation_id": "P041-D010",
+          "field_id": "electronic_transport",
+          "claim_ko": "FFT전자전도도는압밀에따라약30%증가했고속도영향은작았다. 이는수치계산결과다.",
+          "source": {
+            "source_id": "P041-PDF",
+            "pdf_page": 10,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2024.119891",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형입자·균일 CBD박막·강체집전체·입자파쇄 미포함이다. 액계 공극의 이온전도 결론을 황화물 SE 고체전도망에 그대로 쓰지 않는다."
+        },
+        {
+          "observation_id": "P041-D011",
+          "field_id": "ionic_transport",
+          "claim_ko": "액계모델의이온전도도는감육률이높아질수록감소하고속도에는거의의존하지않았다.",
+          "source": {
+            "source_id": "P041-PDF",
+            "pdf_page": 11,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2024.119891",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형입자·균일 CBD박막·강체집전체·입자파쇄 미포함이다. 액계 공극의 이온전도 결론을 황화물 SE 고체전도망에 그대로 쓰지 않는다."
+        },
+        {
+          "observation_id": "P041-D012",
+          "field_id": "model_parameters",
+          "claim_ko": "FFT수렴을위해일부매우작은상전도도를조정하고10^-7~10^-3 mS/cm범위감도검토를했다.",
+          "source": {
+            "source_id": "P041-PDF",
+            "pdf_page": 10,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2024.119891",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형입자·균일 CBD박막·강체집전체·입자파쇄 미포함이다. 액계 공극의 이온전도 결론을 황화물 SE 고체전도망에 그대로 쓰지 않는다."
+        },
+        {
+          "observation_id": "P041-D013",
+          "field_id": "model_domain",
+          "claim_ko": "강압밀에서실험공극률은모델보다빨리줄며불균일바인더분포·입자변형/파쇄미포함을원인으로논의한다.",
+          "source": {
+            "source_id": "P041-PDF",
+            "pdf_page": 7,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2024.119891",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형입자·균일 CBD박막·강체집전체·입자파쇄 미포함이다. 액계 공극의 이온전도 결론을 황화물 SE 고체전도망에 그대로 쓰지 않는다."
+        },
+        {
+          "observation_id": "P041-D014",
+          "field_id": "model_domain",
+          "claim_ko": "50 cm초과롤·100 m/min급속도는향후확장대상이며현검증영역이아니다.",
+          "source": {
+            "source_id": "P041-PDF",
+            "pdf_page": 11,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2024.119891",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 구형입자·균일 CBD박막·강체집전체·입자파쇄 미포함이다. 액계 공극의 이온전도 결론을 황화물 SE 고체전도망에 그대로 쓰지 않는다."
+        }
+      ],
+      "note": "Existing local extraction; original PDF and SI not freshly re-reviewed in this audit. No observations means not yet extracted, not no information in paper."
+    },
+    {
+      "paper_id": "P049",
+      "bibliography": {
+        "title": "Computational Model for Predicting Particle Fracture During Electrode Calendering",
+        "doi": "10.1002/batt.202300371",
+        "year": 2023,
+        "source": "기존 catalog.json 서지정보"
+      },
+      "local_sources": [
+        {
+          "source_id": "P049-PDF",
+          "paper_id": "P049",
+          "kind": "pdf",
+          "file": null,
+          "sha256": "4f4287bbad0d34c7cdef994522368af109499015bd1f2fc3d9c2d6db56fe1451",
+          "page_count": 11,
+          "version": "출판본 또는 기관 공개 원고",
+          "url": "https://d-nb.info/1307258913/34",
+          "original_library_relative_path": "../pdfs/2023_Computational_Model_for_Predicting_Particle_Fracture_During_Electrode_Calendering_batt_202300371.pdf",
+          "bundled_in_this_repository": false,
+          "source_library_repository": "https://github.com/Hwiho/battery-electrode-calendering-papers"
+        }
+      ],
+      "material_systems": [],
+      "observations": [],
+      "note": "Existing local extraction; original PDF and SI not freshly re-reviewed in this audit. No observations means not yet extracted, not no information in paper."
+    },
+    {
+      "paper_id": "P055",
+      "bibliography": {
+        "title": "Investigation on mechanical and microstructural evolution of lithium-ion battery electrode during the calendering process",
+        "doi": "10.1016/j.powtec.2022.117828",
+        "year": 2022,
+        "source": "기존 catalog.json 서지정보"
+      },
+      "local_sources": [
+        {
+          "source_id": "P055-PDF",
+          "paper_id": "P055",
+          "kind": "pdf",
+          "file": null,
+          "sha256": "d5bb044b531de0d14485c25cf9ed3b1f5fd65ef0b6c618e824634aff8928f98a",
+          "page_count": 14,
+          "version": "사용자 제공 출판사 PDF",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0032591022007136",
+          "original_library_relative_path": "../pdfs/P055_10.1016_j.powtec.2022.117828.pdf",
+          "bundled_in_this_repository": false,
+          "source_library_repository": "https://github.com/Hwiho/battery-electrode-calendering-papers"
+        }
+      ],
+      "material_systems": [
+        {
+          "material_id": "P055-M001",
+          "description": "습식 NMC 양극·흑연 음극;PVDF/CBD",
+          "composition_basis": null,
+          "parent_lot": null
+        }
+      ],
+      "observations": [
+        {
+          "observation_id": "P055-D001",
+          "field_id": "roll_geometry",
+          "claim_ko": "생산규모 롤직경900 mm,폭1300 mm,속도5 m/min 조건을 사용했다.",
+          "source": {
+            "source_id": "P055-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2022.117828",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 평판 RVE 압축으로 롤접촉을 근사하고 집전체 변형력을 하중합산에서 제외한다. 피팅과 보정에 쓴 실험을 별도 독립검증으로 과대해석하지 않는다."
+        },
+        {
+          "observation_id": "P055-D002",
+          "field_id": "control_mode",
+          "claim_ko": "단일실린더가 갭과 벤딩력을 제어하며 비전으로 두께오차±2 μm를 유지했다.",
+          "source": {
+            "source_id": "P055-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2022.117828",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 평판 RVE 압축으로 롤접촉을 근사하고 집전체 변형력을 하중합산에서 제외한다. 피팅과 보정에 쓴 실험을 별도 독립검증으로 과대해석하지 않는다."
+        },
+        {
+          "observation_id": "P055-D003",
+          "field_id": "model_family",
+          "claim_ko": "입자접촉은 EEPA로 나타내고 비선형 지수1.5를 사용해 Hertz형 하중변위를 반영했다.",
+          "source": {
+            "source_id": "P055-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2022.117828",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 평판 RVE 압축으로 롤접촉을 근사하고 집전체 변형력을 하중합산에서 제외한다. 피팅과 보정에 쓴 실험을 별도 독립검증으로 과대해석하지 않는다."
+        },
+        {
+          "observation_id": "P055-D004",
+          "field_id": "boundary_conditions",
+          "claim_ko": "RVE영역150×150×200 μm와평면방향 주기경계·상하압축을 사용했다.",
+          "source": {
+            "source_id": "P055-PDF",
+            "pdf_page": 5,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2022.117828",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 평판 RVE 압축으로 롤접촉을 근사하고 집전체 변형력을 하중합산에서 제외한다. 피팅과 보정에 쓴 실험을 별도 독립검증으로 과대해석하지 않는다."
+        },
+        {
+          "observation_id": "P055-D005",
+          "field_id": "model_parameters",
+          "claim_ko": "표의 입자 E는 음극0.76 GPa·양극75 GPa,접촉소성비는0.8·0.96이다. 보정된 모델값이다.",
+          "source": {
+            "source_id": "P055-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": "Table2",
+            "url": "https://doi.org/10.1016/j.powtec.2022.117828",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 평판 RVE 압축으로 롤접촉을 근사하고 집전체 변형력을 하중합산에서 제외한다. 피팅과 보정에 쓴 실험을 별도 독립검증으로 과대해석하지 않는다."
+        },
+        {
+          "observation_id": "P055-D006",
+          "field_id": "replicate_structure",
+          "claim_ko": "A1/C1 전극의 서로 다른 위치에서 나노인덴테이션20회를 실시했다. 제조배치20회가 아니다.",
+          "source": {
+            "source_id": "P055-PDF",
+            "pdf_page": 7,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2022.117828",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 평판 RVE 압축으로 롤접촉을 근사하고 집전체 변형력을 하중합산에서 제외한다. 피팅과 보정에 쓴 실험을 별도 독립검증으로 과대해석하지 않는다."
+        },
+        {
+          "observation_id": "P055-D007",
+          "field_id": "model_parameters",
+          "claim_ko": "표면에너지는 로딩곡선 기울기,입자 E는 최대하중,접촉소성비는 언로딩곡선을 주로 좌우했다.",
+          "source": {
+            "source_id": "P055-PDF",
+            "pdf_page": 7,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2022.117828",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 평판 RVE 압축으로 롤접촉을 근사하고 집전체 변형력을 하중합산에서 제외한다. 피팅과 보정에 쓴 실험을 별도 독립검증으로 과대해석하지 않는다."
+        },
+        {
+          "observation_id": "P055-D008",
+          "field_id": "dwell_contact_time",
+          "claim_ko": "롤반경450 mm와전극두께 차이로 접촉각1°미만이어서 국소 수직압축속도로근사했다.",
+          "source": {
+            "source_id": "P055-PDF",
+            "pdf_page": 8,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2022.117828",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 평판 RVE 압축으로 롤접촉을 근사하고 집전체 변형력을 하중합산에서 제외한다. 피팅과 보정에 쓴 실험을 별도 독립검증으로 과대해석하지 않는다."
+        },
+        {
+          "observation_id": "P055-D009",
+          "field_id": "electronic_transport",
+          "claim_ko": "저항은 압력30 MPa 이후 약0.31 Ω로거의변하지않았다. 이는저항측정압이며롤선하중과구별한다.",
+          "source": {
+            "source_id": "P055-PDF",
+            "pdf_page": 10,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2022.117828",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 평판 RVE 압축으로 롤접촉을 근사하고 집전체 변형력을 하중합산에서 제외한다. 피팅과 보정에 쓴 실험을 별도 독립검증으로 과대해석하지 않는다."
+        },
+        {
+          "observation_id": "P055-D010",
+          "field_id": "model_equation",
+          "claim_ko": "공극률은 εmin+(ε0−εmin)exp(−qL/γ)로 표현하며 γ를 압밀저항으로 둔다.",
+          "source": {
+            "source_id": "P055-PDF",
+            "pdf_page": 10,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2022.117828",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 평판 RVE 압축으로 롤접촉을 근사하고 집전체 변형력을 하중합산에서 제외한다. 피팅과 보정에 쓴 실험을 별도 독립검증으로 과대해석하지 않는다."
+        },
+        {
+          "observation_id": "P055-D011",
+          "field_id": "model_equation",
+          "claim_ko": "총두께도 hmin+(h1−hmin)exp(−qL/γ)로피팅해두께·공극률·밀도관계를유도했다.",
+          "source": {
+            "source_id": "P055-PDF",
+            "pdf_page": 11,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2022.117828",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 평판 RVE 압축으로 롤접촉을 근사하고 집전체 변형력을 하중합산에서 제외한다. 피팅과 보정에 쓴 실험을 별도 독립검증으로 과대해석하지 않는다."
+        },
+        {
+          "observation_id": "P055-D012",
+          "field_id": "line_load",
+          "claim_ko": "RVE 압력을 변형구간 길이방향으로 합산해 선하중을 계산하며집전체변형력은제외했다.",
+          "source": {
+            "source_id": "P055-PDF",
+            "pdf_page": 11,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2022.117828",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 평판 RVE 압축으로 롤접촉을 근사하고 집전체 변형력을 하중합산에서 제외한다. 피팅과 보정에 쓴 실험을 별도 독립검증으로 과대해석하지 않는다."
+        },
+        {
+          "observation_id": "P055-D013",
+          "field_id": "collector_indentation",
+          "claim_ko": "고하중에서 입자가집전체에압입되어거칠기를높이며,입자파쇄·PVDF망압축·접촉융합을압밀기구로제시했다.",
+          "source": {
+            "source_id": "P055-PDF",
+            "pdf_page": 13,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2022.117828",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 평판 RVE 압축으로 롤접촉을 근사하고 집전체 변형력을 하중합산에서 제외한다. 피팅과 보정에 쓴 실험을 별도 독립검증으로 과대해석하지 않는다."
+        },
+        {
+          "observation_id": "P055-D014",
+          "field_id": "measurement_uncertainty",
+          "claim_ko": "압밀저항피팅오차·질량과두께측정오차가최종공극률예측에영향을준다고명시했다.",
+          "source": {
+            "source_id": "P055-PDF",
+            "pdf_page": 12,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2022.117828",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 평판 RVE 압축으로 롤접촉을 근사하고 집전체 변형력을 하중합산에서 제외한다. 피팅과 보정에 쓴 실험을 별도 독립검증으로 과대해석하지 않는다."
+        },
+        {
+          "observation_id": "P055-D015",
+          "field_id": "initial_density_porosity",
+          "claim_ko": "보정용 C1은 코팅두께75 μm·밀도2.56 g/cm³·공극률41.42%,A1은75 μm·1.22 g/cm³·45.31%로 보고했다.",
+          "source": {
+            "source_id": "P055-PDF",
+            "pdf_page": 2,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2022.117828",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 평판 RVE 압축으로 롤접촉을 근사하고 집전체 변형력을 하중합산에서 제외한다. 피팅과 보정에 쓴 실험을 별도 독립검증으로 과대해석하지 않는다."
+        }
+      ],
+      "note": "Existing local extraction; original PDF and SI not freshly re-reviewed in this audit. No observations means not yet extracted, not no information in paper."
+    },
+    {
+      "paper_id": "P056",
+      "bibliography": {
+        "title": "Simulation of the Calendering Process of NMC-622 Cathodes for Lithium-Ion Batteries",
+        "doi": "10.1002/ente.202200442",
+        "year": 2023,
+        "source": "기존 catalog.json 서지정보"
+      },
+      "local_sources": [
+        {
+          "source_id": "P056-PDF",
+          "paper_id": "P056",
+          "kind": "pdf",
+          "file": null,
+          "sha256": "1f7945f473d8e64848cf7fa6a64ca452306ca5106d4063677da30a2c4dfdc14f",
+          "page_count": 14,
+          "version": "출판본 또는 기관 공개 원고",
+          "url": "https://d-nb.info/1267528303/34",
+          "original_library_relative_path": "../pdfs/2022_Simulation_of_the_Calendering_Process_of_NMC_622_Cathodes_for_Lithium_Ion_Batteries_ente_202200442.pdf",
+          "bundled_in_this_repository": false,
+          "source_library_repository": "https://github.com/Hwiho/battery-electrode-calendering-papers"
+        }
+      ],
+      "material_systems": [],
+      "observations": [],
+      "note": "Existing local extraction; original PDF and SI not freshly re-reviewed in this audit. No observations means not yet extracted, not no information in paper."
+    },
+    {
+      "paper_id": "P060",
+      "bibliography": {
+        "title": "DEM Simulations of the Calendering Process: Parameterization of the Electrode Material of Lithium-Ion Batteries",
+        "doi": "10.1016/j.procir.2021.11.016",
+        "year": 2021,
+        "source": "기존 catalog.json 서지정보"
+      },
+      "local_sources": [
+        {
+          "source_id": "P060-PDF",
+          "paper_id": "P060",
+          "kind": "pdf",
+          "file": null,
+          "sha256": "21cf78e80f1fcae563a2477b659d105d38cfeb19c598c2de7876ba57724993e1",
+          "page_count": 7,
+          "version": "사용자 제공 출판사 PDF",
+          "url": "https://www.sciencedirect.com/science/article/pii/S2212827121009148",
+          "original_library_relative_path": "../pdfs/P060_10.1016_j.procir.2021.11.016.pdf",
+          "bundled_in_this_repository": false,
+          "source_library_repository": "https://github.com/Hwiho/battery-electrode-calendering-papers"
+        }
+      ],
+      "material_systems": [
+        {
+          "material_id": "P060-M001",
+          "description": "NMC622/PVDF 습식 양극",
+          "composition_basis": null,
+          "parent_lot": null
+        }
+      ],
+      "observations": [
+        {
+          "observation_id": "P060-D001",
+          "field_id": "composition_fractions",
+          "claim_ko": "모델 조성은 NMC62295.50%,PVDF2.25%,CB1.50%,도전흑연0.75 wt%였다.",
+          "source": {
+            "source_id": "P060-PDF",
+            "pdf_page": 2,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": "Table1",
+            "url": "https://doi.org/10.1016/j.procir.2021.11.016",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. OFAT와상관계수는해당기준점·탐색범위의민감도이며교호작용·글로벌중요도·모든조성의변수순위가아니다. 결과는최종자동최적화완성보다보정변수선별방법에초점이다."
+        },
+        {
+          "observation_id": "P060-D002",
+          "field_id": "initial_thickness",
+          "claim_ko": "한면 코팅두께56 μm로 혼합물체적/전극체적 기반 공극률을 계산했다.",
+          "source": {
+            "source_id": "P060-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.procir.2021.11.016",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. OFAT와상관계수는해당기준점·탐색범위의민감도이며교호작용·글로벌중요도·모든조성의변수순위가아니다. 결과는최종자동최적화완성보다보정변수선별방법에초점이다."
+        },
+        {
+          "observation_id": "P060-D003",
+          "field_id": "particle_size",
+          "claim_ko": "실측d50은7.19 μm이며모델은3.4~20 μm범위를사용해2 vol%미만의미세입자를생략했다.",
+          "source": {
+            "source_id": "P060-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.procir.2021.11.016",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. OFAT와상관계수는해당기준점·탐색범위의민감도이며교호작용·글로벌중요도·모든조성의변수순위가아니다. 결과는최종자동최적화완성보다보정변수선별방법에초점이다."
+        },
+        {
+          "observation_id": "P060-D004",
+          "field_id": "model_family",
+          "claim_ko": "접촉은EEPA와parallel-bond를결합해입자/집전체/상부평판상호작용을나눴다.",
+          "source": {
+            "source_id": "P060-PDF",
+            "pdf_page": 2,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.procir.2021.11.016",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. OFAT와상관계수는해당기준점·탐색범위의민감도이며교호작용·글로벌중요도·모든조성의변수순위가아니다. 결과는최종자동최적화완성보다보정변수선별방법에초점이다."
+        },
+        {
+          "observation_id": "P060-D005",
+          "field_id": "training_data",
+          "claim_ko": "평펀치나노인덴테이션의로딩·언로딩속도는5 μm/s였다. 압연선속도와다른양이다.",
+          "source": {
+            "source_id": "P060-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.procir.2021.11.016",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. OFAT와상관계수는해당기준점·탐색범위의민감도이며교호작용·글로벌중요도·모든조성의변수순위가아니다. 결과는최종자동최적화완성보다보정변수선별방법에초점이다."
+        },
+        {
+          "observation_id": "P060-D006",
+          "field_id": "optimization_definition",
+          "claim_ko": "실험-모델하중곡선사이적분오차를로딩과언로딩으로분리하고0~29.25 μm구간을평가했다.",
+          "source": {
+            "source_id": "P060-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.procir.2021.11.016",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. OFAT와상관계수는해당기준점·탐색범위의민감도이며교호작용·글로벌중요도·모든조성의변수순위가아니다. 결과는최종자동최적화완성보다보정변수선별방법에초점이다."
+        },
+        {
+          "observation_id": "P060-D007",
+          "field_id": "experiment_design",
+          "claim_ko": "Hammersley표본과OFAT변수변화로각변수의탐색범위·민감도를평가했다.",
+          "source": {
+            "source_id": "P060-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.procir.2021.11.016",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. OFAT와상관계수는해당기준점·탐색범위의민감도이며교호작용·글로벌중요도·모든조성의변수순위가아니다. 결과는최종자동최적화완성보다보정변수선별방법에초점이다."
+        },
+        {
+          "observation_id": "P060-D008",
+          "field_id": "uncertainty_statistics",
+          "claim_ko": "Pearson과 Spearman 상관계수 및 산점도를 병행하고 상관계수 0.8 기준으로 민감변수를 선별했다.",
+          "source": {
+            "source_id": "P060-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.procir.2021.11.016",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. OFAT와상관계수는해당기준점·탐색범위의민감도이며교호작용·글로벌중요도·모든조성의변수순위가아니다. 결과는최종자동최적화완성보다보정변수선별방법에초점이다."
+        },
+        {
+          "observation_id": "P060-D009",
+          "field_id": "model_parameters",
+          "claim_ko": "저자는초기78개변수중9개를후속최적화변수로선별했다. 이는실제압연조작변수9개를뜻하지않는다.",
+          "source": {
+            "source_id": "P060-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.procir.2021.11.016",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. OFAT와상관계수는해당기준점·탐색범위의민감도이며교호작용·글로벌중요도·모든조성의변수순위가아니다. 결과는최종자동최적화완성보다보정변수선별방법에초점이다."
+        },
+        {
+          "observation_id": "P060-D010",
+          "field_id": "model_parameters",
+          "claim_ko": "선별변수는입자간마찰·입자/포일/평판소성비와NMC-NMC bond강성·파괴응력등이었다.",
+          "source": {
+            "source_id": "P060-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.procir.2021.11.016",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. OFAT와상관계수는해당기준점·탐색범위의민감도이며교호작용·글로벌중요도·모든조성의변수순위가아니다. 결과는최종자동최적화완성보다보정변수선별방법에초점이다."
+        },
+        {
+          "observation_id": "P060-D011",
+          "field_id": "model_domain",
+          "claim_ko": "이모델에서는입자-입자접촉이더많아입자-벽접촉보다민감한변수가많았다.",
+          "source": {
+            "source_id": "P060-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.procir.2021.11.016",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. OFAT와상관계수는해당기준점·탐색범위의민감도이며교호작용·글로벌중요도·모든조성의변수순위가아니다. 결과는최종자동최적화완성보다보정변수선별방법에초점이다."
+        },
+        {
+          "observation_id": "P060-D012",
+          "field_id": "author_limitations",
+          "claim_ko": "EEPA와bond의결합·상호작용및초기압밀에서bond영향을키우는방법을후속연구로남겼다.",
+          "source": {
+            "source_id": "P060-PDF",
+            "pdf_page": 7,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.procir.2021.11.016",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. OFAT와상관계수는해당기준점·탐색범위의민감도이며교호작용·글로벌중요도·모든조성의변수순위가아니다. 결과는최종자동최적화완성보다보정변수선별방법에초점이다."
+        },
+        {
+          "observation_id": "P060-D013",
+          "field_id": "publication_version",
+          "claim_ko": "다운로드본 하단은2023년3월템플릿오류수정재공급본이라고표시한다. 추출텍스트에는숨은중복층이있어페이지화면을우선했다.",
+          "source": {
+            "source_id": "P060-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.procir.2021.11.016",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. OFAT와상관계수는해당기준점·탐색범위의민감도이며교호작용·글로벌중요도·모든조성의변수순위가아니다. 결과는최종자동최적화완성보다보정변수선별방법에초점이다."
+        }
+      ],
+      "note": "Existing local extraction; original PDF and SI not freshly re-reviewed in this audit. No observations means not yet extracted, not no information in paper."
+    },
+    {
+      "paper_id": "P061",
+      "bibliography": {
+        "title": "Investigating electrode calendering and its impact on electrochemical performance by means of a new discrete element method model: Towards a digital twin of Li-Ion battery manufacturing",
+        "doi": "10.1016/j.jpowsour.2020.229320",
+        "year": 2021,
+        "source": "기존 catalog.json 서지정보"
+      },
+      "local_sources": [
+        {
+          "source_id": "P061-PDF",
+          "paper_id": "P061",
+          "kind": "pdf",
+          "file": null,
+          "sha256": "4294619c13f4fe1330a657eeb047f20a9c2778d155ac66fbbc2f73d8a7e21c4d",
+          "page_count": 13,
+          "version": "사용자 제공 출판사 PDF",
+          "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+          "original_library_relative_path": "../pdfs/P061_10.1016_j.jpowsour.2020.229320.pdf",
+          "bundled_in_this_repository": false,
+          "source_library_repository": "https://github.com/Hwiho/battery-electrode-calendering-papers"
+        }
+      ],
+      "material_systems": [
+        {
+          "material_id": "P061-M001",
+          "description": "습식 NMC111/CB/PVDF=96/2/2; AM/CBD DEM·FEM",
+          "composition_basis": null,
+          "parent_lot": null
+        }
+      ],
+      "observations": [
+        {
+          "observation_id": "P061-D001",
+          "field_id": "composition_fractions",
+          "claim_ko": "실험·모델의 전극 조성은 NMC111/CB/PVDF=96/2/2 wt%다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 2,
+            "printed_page": null,
+            "section": "2 Workflow",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출.  주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P061-D002",
+          "field_id": "model_family",
+          "claim_ko": "슬러리·건조 CGMD → 압연 DEM → 전기화학 FEM을 순차 연결하고 AM과 CBD를 별개 상으로 나타냈다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "2 Workflow",
+            "figure_table": "Fig1",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출.  주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P061-D003",
+          "field_id": "initial_density_porosity",
+          "claim_ko": "건조 전극의 실험 밀도·공극률은 2.3±0.1g/cm3·42±2%, 모델은 2.4g/cm3·41.6%다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "2 Workflow",
+            "figure_table": "Table1",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출.  주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P061-D004",
+          "field_id": "model_parameters",
+          "claim_ko": "CBD의 47% 내부 공극을 반영해 밀도를 1.81 대신 0.95g/cm3로 설정하고 건조 시 CBD 반경을 3.1→0.65μm로 축소했다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "2 Workflow",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. CBD 내부 공극은 명시적 구조가 아닌 유효 물성. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P061-D005",
+          "field_id": "boundary_conditions",
+          "claim_ko": "DEM은 x/y 주기 경계·z 비주기 경계이며 GH+SJKR 접촉 법칙을 쓴다. 압축 평면으로 롤을 대체한다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "2 Workflow",
+            "figure_table": "Eqs1–2",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 실제 회전 롤의 전단·니프 기하를 직접 재현한 것은 아님. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P061-D006",
+          "field_id": "model_parameters",
+          "claim_ko": "AM/CBD/Al/Steel의 Young 탄성률은 200/2/69/200GPa로 설정했다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "2 Workflow",
+            "figure_table": "Table2",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "table_read",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 접촉 계수는 특정 전극 응답에 보정한 유효값. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P061-D007",
+          "field_id": "split_validation",
+          "claim_ko": "같은 접촉 계수를 정규화 압입 곡선과 압력-회복 후 공극률 두 응답에 대조했다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "2 Workflow",
+            "figure_table": "Fig2",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "table_read",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 두 응답 검증이지 새 소재·새 설비 외부 검증은 아님. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P061-D008",
+          "field_id": "normalization_basis",
+          "claim_ko": "실험/모델 압입 면적이 약 31,000/11,600μm2로 달라 힘과 변위를 각 최댓값으로 정규화했다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "2 Workflow",
+            "figure_table": "Fig2",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "table_read",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 곡선 형상 일치를 절대 하중 정확도로 과장하지 않는다. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P061-D009",
+          "field_id": "springback_definition",
+          "claim_ko": "비교 압력은 최대 압축 시 값, 공극률은 평면을 되돌려 탄성 회복한 후 값이다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "2 Workflow",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 공정 중 최소 두께와 출구 후 두께를 구분. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P061-D010",
+          "field_id": "pore_size_tortuosity",
+          "claim_ko": "Hg PSD는 원통 입구 반경, PorosityPlus는 삽입구 반경이므로 두 방법의 절대 기공 크기가 달랐다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "3 Structural",
+            "figure_table": "Fig3",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "table_read",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 방법별 기공 정의가 달라 직접 합산 금지. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P061-D011",
+          "field_id": "ionic_transport",
+          "claim_ko": "모델 공극률 41.6/31.5/27.2%의 EIS Rion은 0.02595/0.02913/0.04014Ωm2, τEIS는 1.3676/1.3808/1.7527이다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 8,
+            "printed_page": null,
+            "section": "4 Electrochemical",
+            "figure_table": "Table3",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 시뮬레이션 값이며 실측 EIS 값이 아님. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P061-D012",
+          "field_id": "specific_capacity",
+          "claim_ko": "1C 모델 방전용량은 무압연 116.2, 압연 두 조건 121.5/130.7mAh/g로 증가했다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 7,
+            "printed_page": null,
+            "section": "4 Electrochemical",
+            "figure_table": "Fig7",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 모델 1C는 280mAh/g 기준; 실험 170mAh/g 기준과 혼합 금지. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P061-D013",
+          "field_id": "author_limitations",
+          "claim_ko": "수렴 문제로 AM 전자 전도도·이론용량을 실험과 다르게 설정하여 모델 용량이 실험보다 체계적으로 높다고 저자가 명시한다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 7,
+            "printed_page": null,
+            "section": "4 Electrochemical",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 절대 용량 예측 정답으로 직접 사용 불가. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P061-D014",
+          "field_id": "boundary_conditions",
+          "claim_ko": "건조 CGMD와 압연 DEM의 z 경계조건 차이로 무압연 전극의 집전체 접촉 면적이 더 크게 나오는 인공 효과를 저자가 인정한다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 7,
+            "printed_page": null,
+            "section": "4 Electrochemical",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 압연 전후 접촉 효과 검증에는 경계조건 일관성 필수. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P061-D015",
+          "field_id": "author_limitations",
+          "claim_ko": "일차 입자와 이차 입자 균열을 포함한 모델은 향후 확장 항목이다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 10,
+            "printed_page": null,
+            "section": "5 Conclusions",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 현재 DEM으로 파쇄 안전창을 결정할 수 없다. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P061-D016",
+          "field_id": "roll_temperature",
+          "claim_ko": "실험 압연은 60°C, 0.54m/min, 직경 25cm BPN250이며 갭을 film sensor로 압력에 대응시켰다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 10,
+            "printed_page": null,
+            "section": "6.1 Experimental",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출.  주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P061-D017",
+          "field_id": "replicate_structure",
+          "claim_ko": "밀도·공극률은 위치가 다른 8원판, 압입은 30회·200mN·0.4mN/s·3초 유지로 측정했다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 10,
+            "printed_page": null,
+            "section": "6.1 Experimental",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출.  주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P061-D018",
+          "field_id": "throughput_setup",
+          "claim_ko": "DEM은 0.1ns timestep, 압축 평면 0.002m/s, 조건당 약 20–40시간 계산이 필요했다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 10,
+            "printed_page": null,
+            "section": "6.2 Computational",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 평면 속도는 실제 라인 속도가 아니고 하드웨어 의존 비용. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P061-D019",
+          "field_id": "imaging_resolution",
+          "claim_ko": "모델 구조를 0.25μm voxel로 변환해 3상 임계 분할 후 GeoDict 확산 계산을 했다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 11,
+            "printed_page": null,
+            "section": "6.2 Computational",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출.  주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P061-D020",
+          "field_id": "model_parameters",
+          "claim_ko": "방전 모델 AM 전도도 5×10−3S/m, 고체 Li 확산 2×10−15m2/s; EIS에서는 AM 전도도를 1S/m로 두어 전자 저항을 억제했다.",
+          "source": {
+            "source_id": "P061-PDF",
+            "pdf_page": 11,
+            "printed_page": null,
+            "section": "6.2 Computational",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229320",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 서로 다른 물성을 쓴 방전/EIS의 검증 범위를 분리. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        }
+      ],
+      "note": "Existing local extraction; original PDF and SI not freshly re-reviewed in this audit. No observations means not yet extracted, not no information in paper."
+    },
+    {
+      "paper_id": "P065",
+      "bibliography": {
+        "title": "Data-driven assessment of electrode calendering process by combining experimental results, in silico mesostructures generation and machine learning",
+        "doi": "10.1016/j.jpowsour.2020.229103",
+        "year": 2020,
+        "source": "기존 catalog.json 서지정보"
+      },
+      "local_sources": [
+        {
+          "source_id": "P065-PDF",
+          "paper_id": "P065",
+          "kind": "pdf",
+          "file": null,
+          "sha256": "f28665a922bdb8d71e39ae382c7c7c9957f3b0395ca27bc8eb66fc6e7b2303e6",
+          "page_count": 11,
+          "version": "사용자 제공 출판사 PDF",
+          "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+          "original_library_relative_path": "../pdfs/P065_10.1016_j.jpowsour.2020.229103.pdf",
+          "bundled_in_this_repository": false,
+          "source_library_repository": "https://github.com/Hwiho/battery-electrode-calendering-papers"
+        }
+      ],
+      "material_systems": [
+        {
+          "material_id": "P065-M001",
+          "description": "NMC111/CB/PVDF; 실험 보정 확률적 미세구조+SISSO",
+          "composition_basis": null,
+          "parent_lot": null
+        }
+      ],
+      "observations": [
+        {
+          "observation_id": "P065-D001",
+          "field_id": "training_data",
+          "claim_ko": "실제 기반 데이터는 압연 전극 54개·초기/압연 14조건이며 초기값은 무압연 29전극 평균에서 얻었다.",
+          "source": {
+            "source_id": "P065-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "2.1",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 4400실제 압연 실험이 아님. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P065-D002",
+          "field_id": "model_family",
+          "claim_ko": "실험 공극률 다항 피팅 → 확률적 AM/CBD 구조 생성 → TauFactor 특성 계산 → SISSO식 학습의 혼합 방법이다.",
+          "source": {
+            "source_id": "P065-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "2.1",
+            "figure_table": "Figs1–2",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출.  주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P065-D003",
+          "field_id": "training_data",
+          "claim_ko": "조건당 10개 생성 구조를 평균해 440학습/시험점을 만들었다(구조 4400개).",
+          "source": {
+            "source_id": "P065-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "2.1",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 확률 생성 반복이지 독립 제조 반복이 아니다. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P065-D004",
+          "field_id": "split_validation",
+          "claim_ko": "SISSO 훈련/시험은 데이터의 무작위 80/20% 분할이다.",
+          "source": {
+            "source_id": "P065-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "2.1",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 회차·설비·시간 분할 외부 검증이 아님. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P065-D005",
+          "field_id": "split_validation",
+          "claim_ko": "추가 440점도 동일 생성기에서 만든 별도 데이터로 검증했으며 두 묶음 총 8800구조다.",
+          "source": {
+            "source_id": "P065-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "2.1",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 추가 실험 440회로 해석 금지. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P065-D006",
+          "field_id": "prediction_error",
+          "claim_ko": "저자는 추가 검증 정확도가 대부분 97% 초과, 집전체 AM 피복률은 약 76%라고 보고한다.",
+          "source": {
+            "source_id": "P065-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "2.1",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 정확도 지표 상세가 SI에 있어 MAE나 R2로 임의 명명하지 않는다. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P065-D007",
+          "field_id": "model_domain",
+          "claim_ko": "초기 공극률 40–50%, AM 93–96wt%, 압력 20–170MPa가 분석 범위다.",
+          "source": {
+            "source_id": "P065-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "2.1",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 범위 밖·SE 함유 조성 외삽 불가. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P065-D008",
+          "field_id": "boundary_conditions",
+          "claim_ko": "초기 상자 50×50×100μm3에서 x/y는 고정하고 공극률 피팅에 맞춰 z 두께를 바꾼 후 AM/CBD를 확률적으로 채운다.",
+          "source": {
+            "source_id": "P065-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "2.1",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 실제 롤 변형 경로·입자 추적 모델은 아님. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P065-D009",
+          "field_id": "roll_temperature",
+          "claim_ko": "실험 압연은 BPN250 직경 25cm, 60°C, 0.54m/min에서 수행했다.",
+          "source": {
+            "source_id": "P065-PDF",
+            "pdf_page": 5,
+            "printed_page": null,
+            "section": "2.2",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출.  주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P065-D010",
+          "field_id": "coating_drying",
+          "claim_ko": "본문 코팅 속도는 0.3m/s로 인쇄돼 있고 건조는 80/95°C의 각 1m 오븐이다.",
+          "source": {
+            "source_id": "P065-PDF",
+            "pdf_page": 5,
+            "printed_page": null,
+            "section": "2.2",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 유사 ARTISTIC 논문 0.3m/min과 단위 다름; 임의 통일 금지. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P065-D011",
+          "field_id": "pore_size_tortuosity",
+          "claim_ko": "이 논문의 τ는 tortuosity factor의 제곱근으로 정의된다.",
+          "source": {
+            "source_id": "P065-PDF",
+            "pdf_page": 5,
+            "printed_page": null,
+            "section": "3 Results",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 다른 논문의 τ=factor와 수치 직접 비교 금지. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P065-D012",
+          "field_id": "electronic_transport",
+          "claim_ko": "τsolid는 AM/CBD를 구별하지 않는 고체 경로 연결성 지표로 압력 증가 시 감소했다.",
+          "source": {
+            "source_id": "P065-PDF",
+            "pdf_page": 5,
+            "printed_page": null,
+            "section": "3 Results",
+            "figure_table": "Fig4",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 전자 전도도 실측값과 동일하지 않다. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P065-D013",
+          "field_id": "ionic_transport",
+          "claim_ko": "σeff=σbulk ε/τ², σbulk=1.119S/m(LP30, 25°C)를 사용했다.",
+          "source": {
+            "source_id": "P065-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "3 Results",
+            "figure_table": "Eq1",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 액체 전해액 기반 계산이며 SE 전도도로 대체 불가. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P065-D014",
+          "field_id": "author_limitations",
+          "claim_ko": "TauFactor 계산은 CBD 미세 공극을 포함하지 않으며 저공극에서 생성 구조 간 굴곡도 분산이 더 커졌다.",
+          "source": {
+            "source_id": "P065-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "3 Results",
+            "figure_table": "Fig5",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 단일 평균 예측만으로 신뢰도 판단 불가. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P065-D015",
+          "field_id": "unmapped_finding",
+          "claim_ko": "압력과 CBD 증가는 집전체 CBD 피복을 높이지만 AM의 전해액 노출 면적은 줄이는 상충 관계를 보였다.",
+          "source": {
+            "source_id": "P065-PDF",
+            "pdf_page": 7,
+            "printed_page": null,
+            "section": "3 Results",
+            "figure_table": "Figs6–7",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. AM-SE 접촉 측정이 아니라 AM-liquid 접촉의 계산 사례. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P065-D016",
+          "field_id": "optimization_definition",
+          "claim_ko": "저자는 최적 레시피가 일반적으로 하나로 정해지지 않고 목표 성능에 맞춰 압력·초기 공극률·조성을 선택해야 한다고 강조했다.",
+          "source": {
+            "source_id": "P065-PDF",
+            "pdf_page": 7,
+            "printed_page": null,
+            "section": "3 Results",
+            "figure_table": "Fig8",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출.  주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P065-D017",
+          "field_id": "author_limitations",
+          "claim_ko": "본 생성 모델은 입자 변형/파괴와 상류에 따른 CBD 공간 분포를 충분히 반영하지 않았고 향후 물리 모델 연결을 제안한다.",
+          "source": {
+            "source_id": "P065-PDF",
+            "pdf_page": 8,
+            "printed_page": null,
+            "section": "3 Results",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 실제 공정 인과 구조가 모두 학습된 것이 아님. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P065-D018",
+          "field_id": "supplement_availability",
+          "claim_ko": "SI에 실험 원자료·훈련/시험/검증 xlsx와 SISSO식이 포함되고 생성기/알고리즘 Zenodo 링크를 제공한다.",
+          "source": {
+            "source_id": "P065-PDF",
+            "pdf_page": 9,
+            "printed_page": null,
+            "section": "Data availability",
+            "figure_table": "AppendixA–B",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 이번 검토는 주논문만; SI 및 코드는 미검토. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        },
+        {
+          "observation_id": "P065-D019",
+          "field_id": "throughput_setup",
+          "claim_ko": "구조 생성·특성 계산은 i7/32GB에서 약 7일, SISSO 훈련은 9프로세서/128GB에서 약 24시간이라고 보고했다.",
+          "source": {
+            "source_id": "P065-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "2.1",
+            "figure_table": "",
+            "url": "https://doi.org/10.1016/j.jpowsour.2020.229103",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 하드웨어 의존적 당시 계산 비용. 주본문 전체 읽음; SI 및 원자료 미검토; 162항목 완결 검토 아님"
+        }
+      ],
+      "note": "Existing local extraction; original PDF and SI not freshly re-reviewed in this audit. No observations means not yet extracted, not no information in paper."
+    },
+    {
+      "paper_id": "P067",
+      "bibliography": {
+        "title": "Numerical simulation of the behavior of lithium-ion battery electrodes during the calendaring process via the discrete element method",
+        "doi": "10.1016/j.powtec.2019.03.020",
+        "year": 2019,
+        "source": "기존 catalog.json 서지정보"
+      },
+      "local_sources": [
+        {
+          "source_id": "P067-PDF",
+          "paper_id": "P067",
+          "kind": "pdf",
+          "file": null,
+          "sha256": "026043195d93cb7b9b7cf91b1fb8ec4586496c84d050a2da99e55d294d3ca700",
+          "page_count": 11,
+          "version": "사용자 제공 출판사 PDF",
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/S0032591019301871",
+          "original_library_relative_path": "../pdfs/P067_10.1016_j.powtec.2019.03.020.pdf",
+          "bundled_in_this_repository": false,
+          "source_library_repository": "https://github.com/Hwiho/battery-electrode-calendering-papers"
+        }
+      ],
+      "material_systems": [
+        {
+          "material_id": "P067-M001",
+          "description": "NMC111/PVDF 습식 양면 양극",
+          "composition_basis": null,
+          "parent_lot": null
+        }
+      ],
+      "observations": [
+        {
+          "observation_id": "P067-D001",
+          "field_id": "composition_fractions",
+          "claim_ko": "NMC90/도전흑연2/CB4/PVDF4 wt%,슬러리고형분45 wt%를사용했다.",
+          "source": {
+            "source_id": "P067-PDF",
+            "pdf_page": 2,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2019.03.020",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 고압밀 입자파쇄와바인더bond재형성은포함하지않고회복률은모델예측이다. 당시실측불가라는설명을현재설비센서의불가능성으로일반화하지않는다."
+        },
+        {
+          "observation_id": "P067-D002",
+          "field_id": "areal_loading",
+          "claim_ko": "코팅로딩은16.88±0.12 mg/cm²이고양면코팅을사용했다. 한면/양면합계분모는원문표현과함께보존한다.",
+          "source": {
+            "source_id": "P067-PDF",
+            "pdf_page": 2,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2019.03.020",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 고압밀 입자파쇄와바인더bond재형성은포함하지않고회복률은모델예측이다. 당시실측불가라는설명을현재설비센서의불가능성으로일반화하지않는다."
+        },
+        {
+          "observation_id": "P067-D003",
+          "field_id": "roll_geometry",
+          "claim_ko": "GKL400의롤직경430 mm·폭465 mm·선속도2 m/min을사용했다.",
+          "source": {
+            "source_id": "P067-PDF",
+            "pdf_page": 2,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2019.03.020",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 고압밀 입자파쇄와바인더bond재형성은포함하지않고회복률은모델예측이다. 당시실측불가라는설명을현재설비센서의불가능성으로일반화하지않는다."
+        },
+        {
+          "observation_id": "P067-D004",
+          "field_id": "set_gap",
+          "claim_ko": "설정갭130/108/80/20 μm에서전체두께151.2/142.2/129.2/118.6 μm를얻었다.설정갭과출구두께는같지않다.",
+          "source": {
+            "source_id": "P067-PDF",
+            "pdf_page": 2,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": "Table1",
+            "url": "https://doi.org/10.1016/j.powtec.2019.03.020",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 고압밀 입자파쇄와바인더bond재형성은포함하지않고회복률은모델예측이다. 당시실측불가라는설명을현재설비센서의불가능성으로일반화하지않는다."
+        },
+        {
+          "observation_id": "P067-D005",
+          "field_id": "contact_pressure",
+          "claim_ko": "표의normalcalenderingstress는19.82/42.71/79.13/159.37 MPa이며선하중N/mm와분리한다.",
+          "source": {
+            "source_id": "P067-PDF",
+            "pdf_page": 2,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": "Table1",
+            "url": "https://doi.org/10.1016/j.powtec.2019.03.020",
+            "extraction_method": "body_text",
+            "visual_check": "pending"
+          },
+          "review_status": "needs_check",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 고압밀 입자파쇄와바인더bond재형성은포함하지않고회복률은모델예측이다. 당시실측불가라는설명을현재설비센서의불가능성으로일반화하지않는다."
+        },
+        {
+          "observation_id": "P067-D006",
+          "field_id": "particle_size",
+          "claim_ko": "d10/d50/d90=4.96/9.35/16.59 μm를5/7.5/10.5/15/18 μm대표입자로근사했다.",
+          "source": {
+            "source_id": "P067-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2019.03.020",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 고압밀 입자파쇄와바인더bond재형성은포함하지않고회복률은모델예측이다. 당시실측불가라는설명을현재설비센서의불가능성으로일반화하지않는다."
+        },
+        {
+          "observation_id": "P067-D007",
+          "field_id": "model_family",
+          "claim_ko": "40개단일입자압축은고하중에서Hertz순탄성가정을벗어나탄소성접촉법칙이필요함을보였다.",
+          "source": {
+            "source_id": "P067-PDF",
+            "pdf_page": 3,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2019.03.020",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 고압밀 입자파쇄와바인더bond재형성은포함하지않고회복률은모델예측이다. 당시실측불가라는설명을현재설비센서의불가능성으로일반화하지않는다."
+        },
+        {
+          "observation_id": "P067-D008",
+          "field_id": "boundary_conditions",
+          "claim_ko": "롤접촉각0.66~0.96°와RVE150×150×hA μm를이용해주기경계평판압축으로근사했다.",
+          "source": {
+            "source_id": "P067-PDF",
+            "pdf_page": 4,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2019.03.020",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 고압밀 입자파쇄와바인더bond재형성은포함하지않고회복률은모델예측이다. 당시실측불가라는설명을현재설비센서의불가능성으로일반화하지않는다."
+        },
+        {
+          "observation_id": "P067-D009",
+          "field_id": "split_validation",
+          "claim_ko": "C1/C4를bond보정에,C2/C3를검증에사용했으나같은제조전극의압밀수준분리이다.",
+          "source": {
+            "source_id": "P067-PDF",
+            "pdf_page": 5,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2019.03.020",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 고압밀 입자파쇄와바인더bond재형성은포함하지않고회복률은모델예측이다. 당시실측불가라는설명을현재설비센서의불가능성으로일반화하지않는다."
+        },
+        {
+          "observation_id": "P067-D010",
+          "field_id": "springback_definition",
+          "claim_ko": "회복률ER=(hC−hB)/hA로초기무압연두께를분모로정의했다.",
+          "source": {
+            "source_id": "P067-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2019.03.020",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 고압밀 입자파쇄와바인더bond재형성은포함하지않고회복률은모델예측이다. 당시실측불가라는설명을현재설비센서의불가능성으로일반화하지않는다."
+        },
+        {
+          "observation_id": "P067-D011",
+          "field_id": "springback_result",
+          "claim_ko": "보고한10.25~약17%회복은이정의의DEM결과이며실측갭기반회복측정이아니다.",
+          "source": {
+            "source_id": "P067-PDF",
+            "pdf_page": 10,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2019.03.020",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 고압밀 입자파쇄와바인더bond재형성은포함하지않고회복률은모델예측이다. 당시실측불가라는설명을현재설비센서의불가능성으로일반화하지않는다."
+        },
+        {
+          "observation_id": "P067-D012",
+          "field_id": "porosity_result",
+          "claim_ko": "C2는롤중모델공극률0.193에서회복후0.368이되었고출구실험0.372와비교했다.",
+          "source": {
+            "source_id": "P067-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2019.03.020",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 고압밀 입자파쇄와바인더bond재형성은포함하지않고회복률은모델예측이다. 당시실측불가라는설명을현재설비센서의불가능성으로일반화하지않는다."
+        },
+        {
+          "observation_id": "P067-D013",
+          "field_id": "prediction_error",
+          "claim_ko": "고압밀C4는모델공극률0.247,실험0.217로괴리가커져입자파쇄·binder재형성미포함을한계로제시했다.",
+          "source": {
+            "source_id": "P067-PDF",
+            "pdf_page": 6,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2019.03.020",
+            "extraction_method": "body_text",
+            "visual_check": "verified"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 고압밀 입자파쇄와바인더bond재형성은포함하지않고회복률은모델예측이다. 당시실측불가라는설명을현재설비센서의불가능성으로일반화하지않는다."
+        },
+        {
+          "observation_id": "P067-D014",
+          "field_id": "phase_distribution",
+          "claim_ko": "초기입자당bond수3.44에서bond는끊어질수만있고다시형성되지않도록가정했다.",
+          "source": {
+            "source_id": "P067-PDF",
+            "pdf_page": 8,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2019.03.020",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 고압밀 입자파쇄와바인더bond재형성은포함하지않고회복률은모델예측이다. 당시실측불가라는설명을현재설비센서의불가능성으로일반화하지않는다."
+        },
+        {
+          "observation_id": "P067-D015",
+          "field_id": "collector_indentation",
+          "claim_ko": "NMC와집전체접촉면적비는C1~C4에서약56/61/62/65%로증가했고출구회복으로일부감소했다.",
+          "source": {
+            "source_id": "P067-PDF",
+            "pdf_page": 8,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2019.03.020",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 고압밀 입자파쇄와바인더bond재형성은포함하지않고회복률은모델예측이다. 당시실측불가라는설명을현재설비센서의불가능성으로일반화하지않는다."
+        },
+        {
+          "observation_id": "P067-D016",
+          "field_id": "model_domain",
+          "claim_ko": "파쇄·bond재형성과수송특성연결은후속확장항목이며본논문을직접셀수명검증으로분류하면안된다.",
+          "source": {
+            "source_id": "P067-PDF",
+            "pdf_page": 10,
+            "printed_page": null,
+            "section": "본문 방법·결과·결론",
+            "figure_table": null,
+            "url": "https://doi.org/10.1016/j.powtec.2019.03.020",
+            "extraction_method": "body_text",
+            "visual_check": "not_needed_body_text"
+          },
+          "review_status": "extracted_unreviewed",
+          "review_note": "2026-12-01 사용자 제공 원문 핵심 추출. 고압밀 입자파쇄와바인더bond재형성은포함하지않고회복률은모델예측이다. 당시실측불가라는설명을현재설비센서의불가능성으로일반화하지않는다."
+        }
+      ],
+      "note": "Existing local extraction; original PDF and SI not freshly re-reviewed in this audit. No observations means not yet extracted, not no information in paper."
+    }
+  ]
+}

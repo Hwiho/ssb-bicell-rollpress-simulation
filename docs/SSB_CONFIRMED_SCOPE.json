@@ -1,0 +1,91 @@
+{
+  "record_type": "confirmed_scope_not_executable_solver_input",
+  "updated_on": "2026-12-01",
+  "user_confirmed": {
+    "primary_outputs": [
+      "densification",
+      "elongation"
+    ],
+    "process": "3단 압연",
+    "future_extension": "belt_press",
+    "target_assembly": "bicell",
+    "incoming_component_condition": "Electrodes already coated and partially compacted; prior compaction/bonding of the entire assembled bicell is not confirmed.",
+    "previously_given_collector_example": "Al foil",
+    "central_collector_structure": [
+      "Ni",
+      "Cu",
+      "Ni"
+    ],
+    "stack_top_to_bottom": [
+      {
+        "position": 1,
+        "region_id": "cathode_top",
+        "user_label": "양극",
+        "role": "positive_electrode"
+      },
+      {
+        "position": 2,
+        "region_id": "electrolyte_top",
+        "user_label": "전해질",
+        "role": "solid_electrolyte_layer"
+      },
+      {
+        "position": 3,
+        "region_id": "anode_top",
+        "user_label": "음극",
+        "role": "negative_electrode"
+      },
+      {
+        "position": 4,
+        "region_id": "central_collector",
+        "user_label": "Ni-Cu-Ni foil",
+        "role": "collector"
+      },
+      {
+        "position": 5,
+        "region_id": "anode_bottom",
+        "user_label": "음극",
+        "role": "negative_electrode"
+      },
+      {
+        "position": 6,
+        "region_id": "electrolyte_bottom",
+        "user_label": "전해질",
+        "role": "solid_electrolyte_layer"
+      },
+      {
+        "position": 7,
+        "region_id": "cathode_bottom",
+        "user_label": "양극",
+        "role": "positive_electrode"
+      }
+    ],
+    "component_electrodes_already_partially_compacted": true,
+    "component_electrodes_already_coated": true
+  },
+  "still_unknown": {
+    "outer_cathode_substructure_and_Al_foil": null,
+    "actual_roll_contact_surface_or_protective_film": null,
+    "layer_thickness_and_constitutive_properties": null,
+    "top_bottom_property_symmetry": null,
+    "central_foil_Ni_Cu_Ni_thickness_grade_interface": null,
+    "initial_interlayer_bonding_and_gaps": null,
+    "prior_bicell_assembly_pressing": null,
+    "three_stage_layout": null,
+    "discrete_stack_or_continuous_web_and_holding": null
+  },
+  "model_recommendation": "Experimental-calibrated FEM of the full bicell: porous electrode/electrolyte layers, deformable Ni-Cu-Ni central foil, any confirmed external collectors/protection, and explicitly characterized interfaces. DEM optional.",
+  "reference": "Inlet of requested bicell rolling; prior electrode state must not be reset to virgin powder.",
+  "schema": "SSB_SIMULATION_INPUT_SCHEMA.json",
+  "primary_output_definition": {
+    "densification": "Layer-specific relative density/porosity for porous functional layers. Whole-assembly thickness change alone is not the densification of each layer.",
+    "elongation": "Same material markers: assembly gauge and relevant layers/foils, against this rolling process inlet, with load-release timing."
+  },
+  "not_assumed": [
+    "Top/bottom layers have identical thickness/material state",
+    "Every interface is bonded",
+    "Whole bicell already prepressed",
+    "Outer cathodes contain Al foil",
+    "Ni skins can be omitted without validating an equivalent foil law"
+  ]
+}

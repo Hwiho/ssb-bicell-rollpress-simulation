@@ -1,0 +1,63 @@
+{
+  "package": "ssb-bicell-rollpress-simulation",
+  "prepared_on": "2026-12-01",
+  "source_artifacts": [
+    {
+      "source_name": "SSB_3STAGE_SIMULATION_2026-12-01.html",
+      "source_sha256": "5460450240b9995eedfdabd7caa9d855341f2784d2e9d988d728420d9deca65b",
+      "repository_path": "docs/SSB_3STAGE_SIMULATION_2026-12-01.html",
+      "packaged_sha256": "654bc78eb15c3fc02b0e24de535025e467e076fd79181a040343449d459eb900",
+      "bytes": 61716
+    },
+    {
+      "source_name": "SSB_CONFIRMED_SCOPE.json",
+      "source_sha256": "25359094a45aa43b63264afb90b4f4e736048dcd222f7c66937ed8e3b1212f31",
+      "repository_path": "docs/SSB_CONFIRMED_SCOPE.json",
+      "packaged_sha256": "c5cedb852d83245be22760efca83e47542f23c5fbe8dea725662927d8f981d20",
+      "bytes": 3305
+    },
+    {
+      "source_name": "SSB_SIMULATION_CONTEXT.txt",
+      "source_sha256": "a450a3540a5e69f87aa20cf242d1cd066e35ce7f2099e87f7728488897c5c125",
+      "repository_path": "docs/SSB_SIMULATION_CONTEXT.txt",
+      "packaged_sha256": "e899aedf5ed4739497fd958a609010d6a6c3e27137f4d6be0154a60b052e9809",
+      "bytes": 4497
+    },
+    {
+      "source_name": "SSB_SIMULATION_CONTEXT_DETAIL.txt",
+      "source_sha256": "7372d4bcf11d0469cf8dbbca5d496d2b1c1585d6444c4d05e590e88153772842",
+      "repository_path": "docs/SSB_SIMULATION_CONTEXT_DETAIL.txt",
+      "packaged_sha256": "905b872d658f759e1b529002c7fcd42b49234867c9b6916b948ef0c0309a7e4a",
+      "bytes": 10863
+    },
+    {
+      "source_name": "SSB_SIMULATION_INPUT_SCHEMA.json",
+      "source_sha256": "b3beacefc312d77d965af24c63769a38f07c91744634230c58eec4f1779d193f",
+      "repository_path": "docs/SSB_SIMULATION_INPUT_SCHEMA.json",
+      "packaged_sha256": "164342dcd6e1597b3de14a395596b9f9a42510fe1f6bf99ca1b0eb9dbeb5e865",
+      "bytes": 68326
+    },
+    {
+      "source_name": "SSB_SIMULATION_PAPER_EVIDENCE.json",
+      "source_sha256": "c208c0c13744cce9a7b426ceb03795d1582cdac5e037b807026e5d17f6fdb64e",
+      "repository_path": "docs/SSB_SIMULATION_PAPER_EVIDENCE.json",
+      "packaged_sha256": "bf484604e05ca1d772ecce2a7817ce6dada3f15b7ec8fbc6df406fab70b40c23",
+      "bytes": 181846
+    },
+    {
+      "source_name": "SSB_SIMULATION_REPOS.json",
+      "source_sha256": "14a08d697267870b30fcd2c67f7de2462659014871e0a64b482a3565faa89abe",
+      "repository_path": "docs/SSB_SIMULATION_REPOS.json",
+      "packaged_sha256": "5e546312dd7b72fad1ea0718ba118f49bde08c2e84c9f3cbeca849ca19e851d6",
+      "bytes": 254734
+    }
+  ],
+  "packaging_changes": [
+    "Preserve the seven simulation artifacts; raw PDFs remain in the separate private literature repository.",
+    "Replace unavailable prior-report links with the literature repository and the included current repository survey.",
+    "Keep original PDF filename, SHA256, DOI and publisher URLs, with file=null and explicit not-bundled status.",
+    "Remove the machine-specific workspace path and update obsolete upload-status wording in context copies.",
+    "Normalize repository text files to UTF-8 with LF; packaged checksums refer to these Git-stored bytes."
+  ],
+  "physics_execution_status": "No solver installed or run; no validated predictions included."
+}

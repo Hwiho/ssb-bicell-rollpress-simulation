@@ -1,0 +1,1807 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/rollpress/ssb-input-schema/1.2",
+  "title": "SSB bicell rolling: layer densification and assembly elongation input schema",
+  "description": "Draft input schema, not populated solver parameters. Null or unknown means unmeasured, never zero. The current case is a bicell assembled from supplied, already coated and partly compacted electrode components. Component precompaction does not establish whether the whole bicell was previously pressed or bonded. Preserve actual layer order, distinct interfaces, stage history, layer-specific densification and the observed assembly strain gauge. Outer positive-electrode Al collectors and actual roll-contact surfaces remain unconfirmed.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.2"
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "material_lot_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Parent manufacturing lot; keep batches separate for validation"
+    },
+    "target_layer": {
+      "enum": [
+        "composite_cathode",
+        "composite_anode",
+        "solid_electrolyte_layer",
+        "multilayer_stack",
+        "unknown"
+      ],
+      "description": "For the confirmed bicell case select multilayer_stack; layer roles are recorded explicitly in layer_stack."
+    },
+    "three_stage_layout": {
+      "enum": [
+        "three_consecutive_nips",
+        "three_repeated_passes",
+        "three_roll_stack",
+        "other",
+        "unknown"
+      ]
+    },
+    "layout_geometry_path": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Machine drawing/roll ordering; three rolls do not automatically mean three nips"
+    },
+    "primary_outputs": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "relative_density",
+          "porosity",
+          "strain_md_engineering",
+          "strain_td_engineering",
+          "thickness_reduction",
+          "springback_fraction"
+        ]
+      },
+      "minItems": 2,
+      "uniqueItems": true,
+      "allOf": [
+        {
+          "contains": {
+            "enum": [
+              "relative_density",
+              "porosity"
+            ]
+          }
+        },
+        {
+          "contains": {
+            "enum": [
+              "strain_md_engineering",
+              "strain_td_engineering"
+            ]
+          }
+        }
+      ],
+      "description": "Densification plus elongation are required. In bicell cases relative_density/porosity refer to layer_measurements; primary MD/TD strain refers to the specified assembly gauge with separate layer strains. Whole-stack thickness loss cannot substitute for layer density."
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "phase_name": {
+            "enum": [
+              "active_material",
+              "solid_electrolyte",
+              "conductive_additive",
+              "binder",
+              "collector",
+              "other"
+            ]
+          },
+          "identity": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Chemical/material identity, grade, supplier, lot"
+          },
+          "mass_fraction": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Within the explicitly identified composite electrode or electrolyte layer only; do not mix different layers or include metal collector mass. Use null or omit for metal collectors.",
+            "x-unit": "1"
+          },
+          "particle_size_distribution_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "PSD histogram/data and number/volume basis; d10/d50/d90 alone may be insufficient"
+          },
+          "particle_shape_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Sphericity, shape/aspect-ratio distribution, reconstructed particles"
+          },
+          "true_density_g_cm3": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Reference phase density",
+            "x-unit": "g/cm3"
+          },
+          "young_modulus_Pa": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "State/temperature/rate dependence and calibration source needed",
+            "x-unit": "Pa"
+          },
+          "poisson_ratio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Poisson ratio",
+            "x-unit": "1"
+          },
+          "yield_hardening_model": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Layer/sublayer material elastoplastic law and parameters with current hardening and calibration provenance; do not assign identical Ni/Cu laws or virgin properties by default."
+          },
+          "fracture_law_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Tensile/shear strength, bond/particle fracture distribution and experimental calibration"
+          },
+          "viscoelastic_law_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Rate/time/temperature-dependent response when needed"
+          },
+          "binder_network_history": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Binder processing/fibrillation/mixing history if applicable; binder identity and PTFE use are not assumed."
+          },
+          "material_id": {
+            "type": "string",
+            "description": "Unique material record identifier for layer_stack references."
+          },
+          "material_orientation_angle_deg": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Material rolling/fibrillation direction relative to the case MD axis; unknown is not isotropic.",
+            "x-unit": "deg"
+          },
+          "anisotropic_yield_model_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Directional yield/flow law or explicit isotropic simplification with evidence. Ni skins, Cu core and upper/lower electrodes may differ; material label alone does not establish equality."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "material_id",
+          "phase_name"
+        ]
+      },
+      "minItems": 1
+    },
+    "contact_pairs_path": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Pair-specific constitutive law, friction, adhesion, plasticity and bond calibration for AM–AM/AM–SE/SE–SE/binder/collector/roll"
+    },
+    "initial_structure_path": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "CT/SEM reconstruction or generated structure; provenance, particle counts, initial density and periodicity"
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "state_id": {
+            "type": "string"
+          },
+          "reference_state_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Reference for the same observed assembly/component gauge. original_global is the received bicell at entry to this rolling case; local references use the same material/gauge and do not erase precompaction history."
+          },
+          "measurement_stage": {
+            "enum": [
+              "initial",
+              "nip_loaded",
+              "immediately_unloaded",
+              "relaxed",
+              "next_stage_inlet",
+              "final",
+              "unknown"
+            ]
+          },
+          "time_since_load_release_s": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Time since the actual assembly load release if applicable; unknown/no whole-assembly load must not be replaced with a component compaction time. Each layer may retain its own prior unloading time.",
+            "x-unit": "s"
+          },
+          "temperature_C": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Actual specimen temperature",
+            "x-unit": "degC"
+          },
+          "material_roi_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Tracked material patch; MD/TD length measurements must follow the same material"
+          },
+          "md_length_mm": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Tracked MD gauge length",
+            "x-unit": "mm"
+          },
+          "td_width_mm": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Tracked TD gauge width",
+            "x-unit": "mm"
+          },
+          "total_thickness_um": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Actual full bicell stack thickness at the stated load/recovery state, including any confirmed outer collectors and internal gaps. Layer densification is recorded separately.",
+            "x-unit": "um"
+          },
+          "collector_thickness_um": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Legacy single-collector aggregate; in a bicell use layer_measurements for central multilayer foil, its Ni/Cu/Ni constituents and any confirmed outer collectors, with no double counting.",
+            "x-unit": "um"
+          },
+          "coating_thickness_um": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Coating-only thickness; state one side vs sum of two sides separately Legacy single-component basis; for bicell use explicit layer_measurements and do not combine positive/negative/SE/metal layers.",
+            "x-unit": "um"
+          },
+          "coating_side_basis": {
+            "enum": [
+              "one_side",
+              "sum_both_sides",
+              "free_standing",
+              "unknown"
+            ],
+            "description": " Legacy single-component basis; for bicell use explicit layer_measurements and do not combine positive/negative/SE/metal layers."
+          },
+          "coating_mass_mg": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Mass of tracked coating material only, excluding collector. It must match coating_side_basis exactly (one-side mass with one-side thickness, sum-of-sides mass with summed thickness). Track shedding/loss. Legacy single-component basis; for bicell use explicit layer_measurements and do not combine positive/negative/SE/metal layers.",
+            "x-unit": "mg"
+          },
+          "coating_areal_loading_mg_cm2": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Current-area basis areal loading, not silently kept constant during elongation Legacy single-component basis; for bicell use explicit layer_measurements and do not combine positive/negative/SE/metal layers.",
+            "x-unit": "mg/cm2"
+          },
+          "bulk_density_g_cm3": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Coating mass / coating external volume For bicell these top-level legacy values must be omitted/null; record each layer in layer_measurements, excluding interface-gap closure and metal layers from porous-layer densification.",
+            "x-unit": "g/cm3"
+          },
+          "skeletal_density_g_cm3": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Actual mixture reference density and method; closed-pore definition matters For bicell these top-level legacy values must be omitted/null; record each layer in layer_measurements, excluding interface-gap closure and metal layers from porous-layer densification.",
+            "x-unit": "g/cm3"
+          },
+          "skeletal_density_method": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Measured pycnometry or composition mixing rule; record assumptions"
+          },
+          "relative_density": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "rho_bulk / rho_skeletal, stored as a dimensionless ratio (0.85 means 85%). Independent from thickness reduction. For bicell these top-level legacy values must be omitted/null; record each layer in layer_measurements, excluding interface-gap closure and metal layers from porous-layer densification.",
+            "x-unit": "1"
+          },
+          "porosity": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "1 - relative_density only if same volume/reference-density definition. Fraction: 0.15 means 15%. Distinguish image/mercury/geometry methods. For bicell these top-level legacy values must be omitted/null; record each layer in layer_measurements, excluding interface-gap closure and metal layers from porous-layer densification.",
+            "x-unit": "1"
+          },
+          "porosity_method": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "geometry / CT / SEM / intrusion / other; 2D and 3D not interchangeable"
+          },
+          "strain_md_engineering": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Engineering MD strain against reference_state_id in coordinate_frame_id. Fraction: 0.01 means 1%. Same tracked material ROI, gauge definition and reference kind required for MD/TD.",
+            "x-unit": "1"
+          },
+          "strain_td_engineering": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Engineering TD strain against reference_state_id in coordinate_frame_id. Fraction: 0.01 means 1%. Same tracked material ROI, gauge definition and reference kind required for MD/TD.",
+            "x-unit": "1"
+          },
+          "thickness_reduction": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "For bicell_assembly: 1 - total_thickness_current/total_thickness_reference, at matched loading/recovery state. This overall thickness reduction is not layer densification; layer reductions live in layer_measurements.",
+            "x-unit": "1"
+          },
+          "springback_definition": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Explicit numerator, denominator and before/after states"
+          },
+          "springback_fraction": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Value under above definition",
+            "x-unit": "1"
+          },
+          "mass_retention_ratio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "m_current/m_reference; mass loss can invalidate constant-mass inference",
+            "x-unit": "1"
+          },
+          "uncertainty_reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Linked measurement repeats, instrument resolution and error model"
+          },
+          "field_state_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Full assembly checkpoint plus mapped layer/sublayer histories: residual stress, plastic strain, current hardening/cap state, damage, density and temperature. Component precompaction is retained; whole-bicell prior pressing/bonding remains independently unknown unless measured."
+          },
+          "source_type": {
+            "enum": [
+              "measurement",
+              "simulation",
+              "literature",
+              "assumption",
+              "unknown"
+            ]
+          },
+          "reference_kind": {
+            "enum": [
+              "original_global",
+              "immediate_stage_local",
+              "inter_stage",
+              "other",
+              "unknown"
+            ],
+            "description": "For the bicell, original_global means this case inlet of the assembly. It does not mean uncompressed constituent materials; a zero engineering reference strain does not reset plastic strain or residual stress."
+          },
+          "coordinate_frame_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Material-fixed MD/TD axes and orientation; preserve after re-feed/flip and record any rotation."
+          },
+          "additional_reference_measurements": {
+            "type": "array",
+            "description": "Use to retain both cumulative/global and stage-local strain from the same current state without overwriting or confusing references.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "reference_state_id",
+                "reference_kind",
+                "coordinate_frame_id"
+              ],
+              "properties": {
+                "reference_state_id": {
+                  "type": "string"
+                },
+                "reference_kind": {
+                  "enum": [
+                    "original_global",
+                    "immediate_stage_local",
+                    "inter_stage",
+                    "other"
+                  ]
+                },
+                "coordinate_frame_id": {
+                  "type": "string"
+                },
+                "strain_md_engineering": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "x-unit": "1",
+                  "description": "L_current/L_reference - 1; fractional engineering strain"
+                },
+                "strain_td_engineering": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "x-unit": "1",
+                  "description": "W_current/W_reference - 1; fractional engineering strain"
+                },
+                "thickness_reduction": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "x-unit": "1",
+                  "description": "1 - h_current/h_reference, same coating side basis"
+                },
+                "mass_retention_ratio": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "x-unit": "1",
+                  "description": "m_current/m_reference, same material ROI and side basis"
+                },
+                "bulk_density_ratio": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "x-unit": "1",
+                  "description": "rho_bulk_current/rho_bulk_reference"
+                },
+                "relative_density_ratio": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "x-unit": "1",
+                  "description": "rho_relative_current/rho_relative_reference, preserve any skeletal-density change"
+                }
+              }
+            }
+          },
+          "initial_condition_basis": {
+            "enum": [
+              "measured",
+              "inverse_calibrated",
+              "history_replayed",
+              "assumed",
+              "unknown"
+            ],
+            "description": "How the physical internal state was initialized; geometric reference strain zero does not imply no prior plastic deformation."
+          },
+          "strain_measurement_component": {
+            "enum": [
+              "bicell_gauge",
+              "coating_surface",
+              "collector",
+              "laminate_gauge",
+              "unknown"
+            ],
+            "description": "Object/surface actually tracked by primary MD/TD gauge. bicell_gauge is an operational overall measurement, not proof that all layers have equal strain or no interfacial slip."
+          },
+          "layer_strains": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "layer_id": {
+                  "type": "string"
+                },
+                "reference_state_id": {
+                  "type": "string"
+                },
+                "coordinate_frame_id": {
+                  "type": "string"
+                },
+                "strain_md_engineering": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Same layer and tracked material gauge, fractional engineering strain.",
+                  "x-unit": "1"
+                },
+                "strain_td_engineering": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Same layer and tracked material gauge, fractional engineering strain.",
+                  "x-unit": "1"
+                },
+                "measurement_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "DIC, fiducial marks, FE field or other; state gauge surface and unloading time."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "layer_id",
+                "reference_state_id",
+                "coordinate_frame_id"
+              ]
+            },
+            "deprecated": true,
+            "description": "Legacy strain-only subset. Prefer layer_measurements for bicell cases; if both appear, values for the same layer/reference/gauge must agree."
+          },
+          "layer_measurements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "layer_id": {
+                  "type": "string",
+                  "description": "Top-level layer_id or sublayer_id; do not count parent foil and all sublayers twice in total volume/mass."
+                },
+                "reference_state_id": {
+                  "type": "string",
+                  "description": "Reference state containing the same layer/sublayer and tracked ROI."
+                },
+                "reference_kind": {
+                  "enum": [
+                    "original_global",
+                    "immediate_stage_local",
+                    "inter_stage",
+                    "other",
+                    "unknown"
+                  ]
+                },
+                "coordinate_frame_id": {
+                  "type": "string",
+                  "description": "Material MD/TD axes for this layer; no automatic sharing across layers."
+                },
+                "material_roi_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Tracked material patch of this particular layer; not the common assembly envelope if sliding occurs."
+                },
+                "measurement_stage": {
+                  "enum": [
+                    "initial",
+                    "nip_loaded",
+                    "immediately_unloaded",
+                    "relaxed",
+                    "next_stage_inlet",
+                    "final",
+                    "unknown"
+                  ]
+                },
+                "thickness_um": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "This layer/sublayer thickness alone; distinguish solid-layer thickness from gaps at adjacent interfaces.",
+                  "x-unit": "um"
+                },
+                "md_length_mm": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Length of this tracked layer gauge.",
+                  "x-unit": "mm"
+                },
+                "td_width_mm": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Width of this tracked layer gauge.",
+                  "x-unit": "mm"
+                },
+                "mass_mg": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Mass belonging only to this layer and tracked patch; exclude other layers, do not double-count parent and sublayers.",
+                  "x-unit": "mg"
+                },
+                "bulk_density_g_cm3": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Mass of this layer divided by its own external material-layer volume; no total-bicell volume denominator.",
+                  "x-unit": "g/cm3"
+                },
+                "skeletal_density_g_cm3": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Reference density for this layer composition, with method recorded; do not apply one shared value to the bicell.",
+                  "x-unit": "g/cm3"
+                },
+                "skeletal_density_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Measured or composition-derived reference density; specify phase fractions and treatment of closed pores."
+                },
+                "relative_density": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "This layer rho_bulk/rho_skeletal; a fraction, not percent. Metal foil needs a justified definition rather than assumed porous-coating behavior.",
+                  "x-unit": "1"
+                },
+                "porosity": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "This layer void fraction using the specified method. Interlayer gaps are separate and must not be called coating/SE porosity.",
+                  "x-unit": "1"
+                },
+                "porosity_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Geometry/image/intrusion/etc. and the phase/layer/gap segmentation rule."
+                },
+                "strain_md_engineering": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "L_current/L_reference - 1 of this layer gauge; no equality with assembly or other layers assumed.",
+                  "x-unit": "1"
+                },
+                "strain_td_engineering": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "W_current/W_reference - 1 of this layer gauge.",
+                  "x-unit": "1"
+                },
+                "thickness_reduction": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "1 - this_layer_h_current/this_layer_h_reference, measured at matched states; separate from density change.",
+                  "x-unit": "1"
+                },
+                "time_since_layer_load_release_s": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Time since the last known load release of this component/layer; do not infer common timing for the whole bicell.",
+                  "x-unit": "s"
+                },
+                "temperature_C": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Layer temperature if resolved or measured.",
+                  "x-unit": "degC"
+                },
+                "initial_condition_basis": {
+                  "enum": [
+                    "measured",
+                    "inverse_calibrated",
+                    "history_replayed",
+                    "assumed",
+                    "unknown"
+                  ],
+                  "description": "How the physical internal state was initialized; geometric reference strain zero does not imply no prior plastic deformation."
+                },
+                "field_state_path": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Layer residual-stress/plastic-strain/hardening/damage/density checkpoint or fitted state; model-dependent variables are not preset."
+                },
+                "measurement_method": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "DIC, marks, microscopy, thickness gauge, mass measurement or computed field; identify surface, load state, timing and gauge definition."
+                },
+                "uncertainty_reference": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Layer-specific instrument/error/repeat data."
+                },
+                "source_type": {
+                  "enum": [
+                    "measurement",
+                    "simulation",
+                    "literature",
+                    "assumption",
+                    "unknown"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "layer_id",
+                "reference_state_id",
+                "reference_kind",
+                "coordinate_frame_id",
+                "source_type"
+              ]
+            },
+            "description": "Layer/sublayer thickness, density/porosity and strain with provenance. Global reference denotes this case inlet of that layer, not a virgin-powder state."
+          },
+          "interface_states": {
+            "type": "array",
+            "description": "Optional measured/computed interlayer gaps, slip and contact/bond status. Keep gap closure separate from layer densification.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "interface_id": {
+                  "type": "string"
+                },
+                "normal_gap_um": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Interfacial separation using an explicitly defined positive-opening sign convention.",
+                  "x-unit": "um"
+                },
+                "slip_md_um": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Relative MD displacement; layer ordering defines sign.",
+                  "x-unit": "um"
+                },
+                "slip_td_um": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Relative TD displacement; layer ordering defines sign.",
+                  "x-unit": "um"
+                },
+                "observation_or_field_path": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Contact area/bond damage/slip evidence or field; no assumed values."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "interface_id"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "state_id",
+          "measurement_stage",
+          "source_type"
+        ]
+      },
+      "minItems": 1
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "stage_id": {
+            "type": "string"
+          },
+          "sequence_index": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "press_type": {
+            "enum": [
+              "roll_nip",
+              "belt_press",
+              "unknown"
+            ]
+          },
+          "input_state_id": {
+            "type": "string"
+          },
+          "loaded_state_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "State under nip/contact load"
+          },
+          "released_state_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Immediately unloaded state"
+          },
+          "output_state_id": {
+            "type": "string"
+          },
+          "control_mode": {
+            "enum": [
+              "gap",
+              "force",
+              "line_load",
+              "mixed",
+              "unknown"
+            ]
+          },
+          "upper_roll": {
+            "type": "object",
+            "properties": {
+              "diameter_mm": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Actual roll diameter",
+                "x-unit": "mm"
+              },
+              "face_width_mm": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Roll face width",
+                "x-unit": "mm"
+              },
+              "profile_geometry_path": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Crown, bending, roughness, coating/foil edges"
+              },
+              "surface_speed_m_min": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Actual peripheral speed for this roll",
+                "x-unit": "m/min"
+              },
+              "surface_temperature_C": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Measured roll surface temperature",
+                "x-unit": "degC"
+              },
+              "elastic_modulus_Pa": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Roll modulus or rigid-body assumption with justification",
+                "x-unit": "Pa"
+              }
+            },
+            "additionalProperties": false
+          },
+          "lower_roll": {
+            "type": "object",
+            "properties": {
+              "diameter_mm": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Actual roll diameter",
+                "x-unit": "mm"
+              },
+              "face_width_mm": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Roll face width",
+                "x-unit": "mm"
+              },
+              "profile_geometry_path": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Crown, bending, roughness, coating/foil edges"
+              },
+              "surface_speed_m_min": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Actual peripheral speed for this roll",
+                "x-unit": "m/min"
+              },
+              "surface_temperature_C": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Measured roll surface temperature",
+                "x-unit": "degC"
+              },
+              "elastic_modulus_Pa": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Roll modulus or rigid-body assumption with justification",
+                "x-unit": "Pa"
+              }
+            },
+            "additionalProperties": false
+          },
+          "commanded_gap_um": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Machine set gap; not assumed equal to loaded gap or exit thickness",
+            "x-unit": "um"
+          },
+          "loaded_gap_um": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Measured/model-predicted physical gap under load",
+            "x-unit": "um"
+          },
+          "gap_definition": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Full nip vs one-side roll-to-collector gap; sensor location and zero reference"
+          },
+          "commanded_force_N": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Total force command if force-controlled",
+            "x-unit": "N"
+          },
+          "measured_force_DS_N": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Drive-side load",
+            "x-unit": "N"
+          },
+          "measured_force_OS_N": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Operator-side load",
+            "x-unit": "N"
+          },
+          "line_load_N_mm": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Total normal force divided by explicitly stated effective width",
+            "x-unit": "N/mm"
+          },
+          "line_load_width_mm": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Width denominator used for line load",
+            "x-unit": "mm"
+          },
+          "entry_tension_N": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Entry web tension",
+            "x-unit": "N"
+          },
+          "exit_tension_N": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Exit web tension",
+            "x-unit": "N"
+          },
+          "roll_speed_ratio": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Explicit fast/slow or upper/lower definition required",
+            "x-unit": "1"
+          },
+          "speed_ratio_definition": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Numerator/denominator rolls"
+          },
+          "machine_compliance_calibration_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Force vs frame/roll deflection, thermal expansion, backlash and cross-web effects"
+          },
+          "contact_friction_calibration_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Material–roll and material–collector friction, adhesion, slip"
+          },
+          "loading_history_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Force/gap/speed/temperature vs time; include loading/hold/unloading"
+          },
+          "inter_stage_elapsed_s": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Elapsed time from unloading to next-stage nip entry",
+            "x-unit": "s"
+          },
+          "inter_stage_temperature_C": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Temperature during transfer/storage",
+            "x-unit": "degC"
+          },
+          "inter_stage_tension_N": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Web tension during transfer",
+            "x-unit": "N"
+          },
+          "inter_stage_operations": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Relaxation/heating/cooling/flip/lamination/re-feed; record whether same or opposite side"
+          },
+          "belt_contact_length_mm": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Future belt model contact length",
+            "x-unit": "mm"
+          },
+          "belt_pressure_profile_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Future belt normal pressure vs contact position/time"
+          },
+          "belt_dwell_time_s": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Future belt pressure residence time; length/speed only under stated path assumptions",
+            "x-unit": "s"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "stage_id",
+          "sequence_index",
+          "press_type",
+          "input_state_id",
+          "output_state_id"
+        ]
+      },
+      "minItems": 1,
+      "description": "Ordered loading events. Exactly three only when the confirmed layout is three consecutive nips or three repeated passes. Unknown or three-roll-stack geometry must first establish its actual contact count. Empty/no geometry is not a runnable case."
+    },
+    "calibration_experiment_paths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Loading/unloading curves, staged thickness/length/width/mass, rate/temperature variation, compression/shear/indentation; align observed state"
+    },
+    "validation_batch_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Held-out independent manufacturing batches, not random synthetic particles/ROIs from calibration batch"
+    },
+    "numerics": {
+      "type": "object",
+      "properties": {
+        "solver_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Selected engine and version"
+        },
+        "constitutive_model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "DEM/FEM/continuum/surrogate and law"
+        },
+        "domain_boundary_conditions": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Full web vs RVE; periodic planes, free edges, symmetry"
+        },
+        "resolution_convergence_path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Particle/mesh/time-step/sampling convergence evidence"
+        },
+        "state_transfer_method": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Checkpoint or mapping procedure between stages; prove conservation and retained history"
+        },
+        "runtime_budget_minutes": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Practical runtime target",
+          "x-unit": "min"
+        }
+      },
+      "additionalProperties": false
+    },
+    "acceptance_criteria": {
+      "type": "object",
+      "properties": {
+        "relative_density_error_max": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "User/application-selected target on held-out batches",
+          "x-unit": "1"
+        },
+        "md_strain_absolute_error_max": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Absolute MD strain error target",
+          "x-unit": "1"
+        },
+        "td_strain_absolute_error_max": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Absolute TD strain error target",
+          "x-unit": "1"
+        },
+        "mass_balance_error_max": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Mass-balance numerical/measurement tolerance",
+          "x-unit": "1"
+        },
+        "out_of_domain_policy": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Flag unsupported chemistry, loads, speeds, temperature, strain or damage"
+        }
+      },
+      "additionalProperties": false
+    },
+    "incoming_workpiece": {
+      "type": "object",
+      "properties": {
+        "form": {
+          "enum": [
+            "bicell_assembly",
+            "precompacted_coating_on_collector"
+          ],
+          "description": "Current confirmed target is bicell_assembly. The coating-on-collector form remains available for component calibration."
+        },
+        "initial_state_id": {
+          "type": "string",
+          "description": "Bicell or component state at the start of this requested additional rolling; original_global refers to this case inlet, not virgin powder and not an assumed whole-bicell prepressed state."
+        },
+        "history_completeness": {
+          "enum": [
+            "known",
+            "partial",
+            "unknown"
+          ],
+          "description": "Completeness of documented history; component history and whole-assembly history are separate."
+        },
+        "prior_process_history_path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Index of supplied component coating/compaction/handling histories with component IDs. Do not infer whole-bicell prepressing or bonding from these records."
+        },
+        "incoming_reload_test_path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Reload-unload data on the actual supplied component and/or assembled bicell, explicitly identifying test object, layer stack, initial contacts, force, thickness, MD/TD gauge, time and temperature."
+        },
+        "coating_configuration": {
+          "enum": [
+            "single_sided",
+            "double_sided",
+            "not_applicable_to_whole_assembly",
+            "unknown"
+          ],
+          "description": "Legacy component-level coating arrangement. A single value does not define the bicell stack; use layer_stack for assembly structure."
+        },
+        "initialization_basis": {
+          "enum": [
+            "measured_and_calibrated",
+            "history_replayed",
+            "assumed",
+            "unknown"
+          ]
+        },
+        "assembly_prepress_status": {
+          "enum": [
+            "confirmed_prepressed",
+            "confirmed_not_prepressed",
+            "unknown"
+          ],
+          "description": "Physical prior pressing of the assembled bicell; separate from precompaction of its constituent electrodes."
+        },
+        "assembly_prepress_history_path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Whole-bicell pressing history if known; do not copy component precompaction into this field."
+        },
+        "initial_assembly_bonding_state": {
+          "enum": [
+            "unbonded_stack",
+            "partially_bonded",
+            "bonded",
+            "unknown"
+          ],
+          "description": "Observed whole-assembly inlet status; individual interfaces retain their own contact/bond states. Does not prescribe a tied numerical model."
+        },
+        "outer_surface_definition_status": {
+          "enum": [
+            "confirmed",
+            "partial",
+            "unknown"
+          ],
+          "description": "Whether outside positive-electrode collector presence and actual roll-contact surfaces are known."
+        },
+        "top_roll_contact_layer_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Actual top layer or sublayer touching the roll; leave null/unknown until outer positive-electrode Al foil and surface order are confirmed."
+        },
+        "bottom_roll_contact_layer_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Actual bottom layer or sublayer touching the roll; leave null/unknown until outer positive-electrode Al foil and surface order are confirmed."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "form",
+        "initial_state_id",
+        "history_completeness",
+        "initialization_basis",
+        "assembly_prepress_status",
+        "initial_assembly_bonding_state",
+        "outer_surface_definition_status"
+      ],
+      "description": "Incoming object and separate component/assembly history. A supplied precompacted electrode does not imply that the assembled bicell is prepressed, bonded, symmetric or stress-free."
+    },
+    "layer_stack": {
+      "type": "array",
+      "minItems": 2,
+      "description": "Functional layers listed in actual top-to-bottom order. Current confirmed sequence: positive electrode / solid electrolyte / negative electrode / Ni-Cu-Ni foil / negative electrode / solid electrolyte / positive electrode. Central foil sublayers remain distinct. Outer positive-electrode Al collectors and true outer surfaces are unresolved and must not be invented or silently omitted from a finalized geometry.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "layer_id": {
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "positive_electrode",
+              "negative_electrode",
+              "solid_electrolyte",
+              "collector",
+              "coating",
+              "other",
+              "unknown"
+            ],
+            "description": "Electrochemical/geometric role; positive and negative electrodes may each be composite materials."
+          },
+          "side": {
+            "enum": [
+              "top",
+              "bottom",
+              "center",
+              "unknown"
+            ],
+            "description": "Location label for navigation only. Top/bottom labels do not imply mirrored properties or boundary conditions."
+          },
+          "material_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Phase/material record IDs. Composite coating can reference several phase records."
+          },
+          "constitutive_record_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Effective electrode/SE compaction-recovery law or constituent metal law, with calibration source and state. Homogenizing a multilayer foil requires an explicit independent justification."
+          },
+          "position_index": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Top-to-bottom ordering index; must match array order. Unique indices do not imply equal thickness or symmetry."
+          },
+          "construction": {
+            "enum": [
+              "composite_layer",
+              "monolithic_foil",
+              "multilayer_foil",
+              "other",
+              "unknown"
+            ],
+            "description": "Current central Ni-Cu-Ni foil is a multilayer foil; external collectors remain unconfirmed."
+          },
+          "prior_compaction_history_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "History of this supplied component only; link current density, residual/hardening state and relaxation time without treating the assembled bicell as prepressed."
+          },
+          "coating_configuration": {
+            "enum": [
+              "single_sided",
+              "double_sided",
+              "not_applicable",
+              "unknown"
+            ],
+            "description": "Component-specific arrangement only; use the explicit stack for the assembled bicell."
+          },
+          "sublayers": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Top-to-bottom physically distinct sublayers when a functional layer is composite through thickness. Resolve central Ni/Cu/Ni with separate IDs/material records; no equal-thickness, equal-property, isotropic or perfect-bond default.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sublayer_id": {
+                  "type": "string",
+                  "description": "Unique ID in the same global namespace as layer_id; interfaces and layer measurements may reference it."
+                },
+                "position_index": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Order within the parent layer from top to bottom."
+                },
+                "constituent_label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Confirmed constituent identity label only; central sequence is Ni/Cu/Ni. Grade, thickness, temper and properties remain unknown until supplied."
+                },
+                "material_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "description": "Material IDs; upper and lower Ni records are not automatically shared."
+                },
+                "constitutive_record_path": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Constituent-specific elastic/plastic/hardening/anisotropic law and calibration."
+                },
+                "orientation_frame_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Constituent rolling/material axes; identical labels do not imply identical orientations."
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "sublayer_id",
+                "position_index",
+                "material_ids"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "layer_id",
+          "position_index",
+          "role",
+          "side"
+        ]
+      }
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "layer_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Two adjacent top-level layer or sublayer IDs. Explicitly identify electrode/SE, electrode/foil and Ni/Cu interfaces; resolve flattened through-thickness adjacency before simulation."
+          },
+          "model_type": {
+            "enum": [
+              "tied_assumption",
+              "cohesive",
+              "frictional_contact",
+              "unknown"
+            ],
+            "description": "Numerical interface law. tied_assumption is an explicit kinematic idealization, never evidence that the actual assembly is bonded."
+          },
+          "parameter_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Traction-separation/friction parameters if modeled; tied is an explicit modeling assumption."
+          },
+          "calibration_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Adhesion/peel/shear/slip observations supporting interface choice."
+          },
+          "interface_id": {
+            "type": "string",
+            "description": "Unique identity; include Ni/Cu contacts when sublayers are resolved."
+          },
+          "initial_contact_state": {
+            "enum": [
+              "bonded",
+              "partially_bonded",
+              "contacting_unbonded",
+              "separated",
+              "unknown"
+            ],
+            "description": "Observed physical inlet state; unknown does not mean bonded or traction-free."
+          },
+          "initial_contact_evidence_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Observation/test evidence for initial contact/bonding state and any initial gaps/slip/damage."
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "interface_id",
+          "layer_ids",
+          "initial_contact_state",
+          "model_type"
+        ]
+      },
+      "description": "Physical state and numerical interface law are separate. No default perfect bond between electrodes, electrolyte and metal foil or between Ni/Cu sublayers."
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "three_stage_layout",
+    "primary_outputs",
+    "materials",
+    "states",
+    "stages"
+  ],
+  "x-derived-equations": [
+    "rho_bulk[g/cm3] = 1000 * m_coating[mg] / (L_MD[mm] * W_TD[mm] * h_coating[um]); mass and thickness must use identical coating-side basis; use integrated external volume for nonuniform geometry",
+    "coating_areal_loading[mg/cm2] = 100 * m_coating[mg] / (L_MD[mm] * W_TD[mm]) for the same current material patch",
+    "rho_relative = rho_bulk / rho_skeletal; porosity = 1 - rho_relative only under the same reference-density definition",
+    "epsilon_MD = L_MD/L_MD_reference - 1; epsilon_TD = W_TD/W_TD_reference - 1; record both reference_state_id and material coordinate frame",
+    "thickness_reduction = 1 - h_coating/h_coating_reference; this is not relative density or its increase",
+    "rho_bulk_out/rho_bulk_in = (m_out/m_in)/[(1+epsilon_MD_local)*(1+epsilon_TD_local)*(h_out/h_in)] for a tracked rectangular material patch",
+    "rho_relative_out/rho_relative_in = (rho_bulk_out/rho_bulk_in) * (rho_skeletal_in/rho_skeletal_out); reduce to bulk-density ratio only when skeletal density is unchanged",
+    "1 + epsilon_global = product_over_all_segments(1 + epsilon_segment), with common material axes and all inter-stage stretching/relaxation segments included; use deformation-gradient composition instead when axes rotate or shear prevents a scalar representation",
+    "For each layer k separately: rho_bulk_k[g/cm3] = 1000*m_k[mg]/(L_k[mm]*W_k[mm]*h_k[um]), with its own tracked ROI, mass-loss history and nonuniform-volume correction.",
+    "For each layer k: D_k = rho_bulk_k/rho_skeletal_k and epsilon_MD_k = L_k/L_k_reference - 1; do not substitute the whole-bicell envelope dimensions if interlayer slip or unequal strain occurs.",
+    "Whole-bicell thickness reduction = 1 - H_current/H_reference; H comprises the consistently resolved material-layer thicknesses and interface openings at the same mechanical state, so it is not a layer porosity measurement."
+  ],
+  "x-critical-checks": [
+    "Do not assume constant area or areal loading when the web elongates.",
+    "Do not infer no TD strain from a plane-strain model; compare to measured TD response.",
+    "Keep nip-loaded and unloaded/relaxed density and thickness separate.",
+    "Stage output state becomes next stage input after explicit intermediate relaxation/tension/thermal operations.",
+    "A three-roll stack generally has geometry-dependent nip count; do not assign three independent nips without a drawing.",
+    "Literature and synthetic data cannot replace independent user-material validation.",
+    "Resolve every state reference to a unique state_id; require unique stage_id and ordered, non-duplicate sequence_index. These are semantic checks beyond this JSON Schema.",
+    "At each stage, preserve output-to-next-input continuity through explicitly recorded inter-stage operations; separate pressure history from topology.",
+    "A value of 0.01 means 1 percent for every unit-1 strain/reduction/porosity metric; do not store 1 to mean 1 percent.",
+    "Primary MD and TD strain must use the same reference_state_id and coordinate frame; additional_reference_measurements preserves the alternate local/global reference.",
+    "Before using mass conservation to infer density, verify identical ROI and coating-side basis, collector exclusion, material loss and nonuniform geometry.",
+    "Incoming workpiece is an already partially compacted coating on a current collector. Do not initialize virgin powder or a collector-free film for this case.",
+    "The global strain reference is the inlet of this additional rolling process, not the unknown pre-compaction manufacturing origin.",
+    "Unknown residual stress, plastic strain, hardening and previous damage must be recorded as unknown or explicit assumptions, not inferred as zero from measured density.",
+    "Resolve layer/material/interface references and actual single/double-sided stack before solver execution; an Al example does not specify alloy or temper.",
+    "For collector elongation predictions the collector must be deformable with an appropriately calibrated law; a rigid support cannot predict its strain.",
+    "Perfect bonding enforces displacement compatibility at the interface. Different unconstrained tendencies to elongate can create stress/bending; independent layer gauges do not imply permitted interface slip.",
+    "Use the received laminate reload/unload response to calibrate effective incoming behavior where previous processing history is unavailable; parameters may remain non-identifiable and require sensitivity checks.",
+    "Confirmed functional order is positive/SE/negative/Ni-Cu-Ni foil/negative/SE/positive from top to bottom. Outer positive Al collectors and roll-contact surfaces remain unresolved; neither add nor assume their absence in a finalized model.",
+    "Resolve Ni-Cu-Ni as three independently identified constituents and their interfaces when represented explicitly; do not default to equal Ni skin thickness/properties, a homogeneous NiCuNi material, isotropy, perfect intermetal bonds or mechanical symmetry.",
+    "Component precompaction/coating does not establish assembled-bicell prepressing or bonding; record assembly and component histories separately.",
+    "Global bicell gauge strain and layer strain may differ because of slip, bending, unequal plastic flow or gauge choice; tied numerical constraints must be labeled as assumptions.",
+    "A decrease of total bicell thickness may include layer compaction, metal deformation, interfacial-gap closure and recovery. It does not uniquely identify porous-layer densification.",
+    "Check total thickness against a consistent resolution of layer/sublayer thicknesses plus interface gaps, without double-counting a parent collector and its constituents.",
+    "Before execution, every interface pair must resolve to adjacent physical surfaces in the flattened stack, including electrode/SE, electrode/foil and Ni/Cu contacts as applicable.",
+    "All layer/material/state/interface IDs and nested positions must be unique and referentially consistent. Schema structure alone does not enforce physical adjacency or cross-record identity."
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "three_stage_layout": {
+            "enum": [
+              "three_consecutive_nips",
+              "three_repeated_passes"
+            ]
+          }
+        },
+        "required": [
+          "three_stage_layout"
+        ]
+      },
+      "then": {
+        "properties": {
+          "stages": {
+            "minItems": 3,
+            "maxItems": 3
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "incoming_workpiece": {
+            "properties": {
+              "form": {
+                "const": "bicell_assembly"
+              }
+            },
+            "required": [
+              "form"
+            ]
+          }
+        },
+        "required": [
+          "incoming_workpiece"
+        ]
+      },
+      "then": {
+        "required": [
+          "incoming_workpiece",
+          "layer_stack",
+          "interfaces"
+        ],
+        "properties": {
+          "target_layer": {
+            "const": "multilayer_stack"
+          },
+          "states": {
+            "items": {
+              "required": [
+                "strain_measurement_component",
+                "layer_measurements"
+              ],
+              "properties": {
+                "bulk_density_g_cm3": {
+                  "type": "null"
+                },
+                "skeletal_density_g_cm3": {
+                  "type": "null"
+                },
+                "relative_density": {
+                  "type": "null"
+                },
+                "porosity": {
+                  "type": "null"
+                },
+                "layer_measurements": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "x-confirmed-case-scope": {
+    "workpiece": "bicell_assembly",
+    "top_to_bottom_functional_sequence": [
+      "positive_electrode",
+      "solid_electrolyte",
+      "negative_electrode",
+      "Ni-Cu-Ni foil",
+      "negative_electrode",
+      "solid_electrolyte",
+      "positive_electrode"
+    ],
+    "central_foil_constituent_order": [
+      "Ni",
+      "Cu",
+      "Ni"
+    ],
+    "component_history": "Supplied electrode components have already been coated and partly compacted.",
+    "primary_goal": "Layer-specific densification and assembly/layer MD and TD elongation during additional rolling.",
+    "later_extension": "Belt pressing; three-stage rolling topology is still unconfirmed.",
+    "unconfirmed": [
+      "Outer positive-electrode Al foil presence and exact roll-contact surfaces",
+      "Whole-bicell prior pressing and bonding state",
+      "Actual thicknesses, chemistry/grades, mechanical properties and initial density/hardening",
+      "Top/bottom equality, isotropy and mechanical symmetry"
+    ],
+    "scope_note": "This annotation records user statements only; it is not a populated parameter instance or a symmetry, perfect-bond, homogeneous-foil or stress-free initialization assumption."
+  }
+}
