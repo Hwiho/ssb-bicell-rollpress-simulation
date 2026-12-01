@@ -1,0 +1,64 @@
+{
+  "stacks": [
+    {
+      "stack_id": "bicell_A",
+      "note": "synthetic test stack: cathode / SE / anode / Ni-Cu-Ni / anode / SE / cathode (no outer Al)",
+      "layers": [
+        {
+          "name": "cat_t",
+          "kind": "porous",
+          "material": "cathode",
+          "areal_mass_g_m2": 250,
+          "skeletal_density_g_cm3": 3.6,
+          "D_in": 0.78
+        },
+        {
+          "name": "se_t",
+          "kind": "porous",
+          "material": "se",
+          "areal_mass_g_m2": 40,
+          "skeletal_density_g_cm3": 1.86,
+          "D_in": 0.8
+        },
+        {
+          "name": "an_t",
+          "kind": "porous",
+          "material": "anode",
+          "areal_mass_g_m2": 80,
+          "skeletal_density_g_cm3": 2.2,
+          "D_in": 0.7
+        },
+        {
+          "name": "foil",
+          "kind": "foil",
+          "material": "nicuni",
+          "thickness_um": 10
+        },
+        {
+          "name": "an_b",
+          "kind": "porous",
+          "material": "anode",
+          "areal_mass_g_m2": 80,
+          "skeletal_density_g_cm3": 2.2,
+          "D_in": 0.7
+        },
+        {
+          "name": "se_b",
+          "kind": "porous",
+          "material": "se",
+          "areal_mass_g_m2": 40,
+          "skeletal_density_g_cm3": 1.86,
+          "D_in": 0.8
+        },
+        {
+          "name": "cat_b",
+          "kind": "porous",
+          "material": "cathode",
+          "areal_mass_g_m2": 250,
+          "skeletal_density_g_cm3": 3.6,
+          "D_in": 0.78
+        }
+      ]
+    }
+  ]
+}

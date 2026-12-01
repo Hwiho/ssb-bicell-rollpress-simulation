@@ -1,0 +1,38 @@
+{
+  "params": {
+    "mat.cathode.K": 0.0015,
+    "mat.cathode.pc_in": 300.0,
+    "mat.cathode.M_dense": 40000.0,
+    "mat.cathode.n_el": 3.0,
+    "mat.se.K": 0.0025,
+    "mat.se.pc_in": 120.0,
+    "mat.se.M_dense": 25000.0,
+    "mat.se.n_el": 3.0,
+    "mat.anode.K": 0.002,
+    "mat.anode.pc_in": 150.0,
+    "mat.anode.M_dense": 15000.0,
+    "mat.anode.n_el": 3.0,
+    "foil.nicuni.M": 200000.0,
+    "glob.alpha": 0.04,
+    "glob.Q": 30.0,
+    "glob.psi_md": 0.08,
+    "glob.psi_td": 0.0,
+    "glob.psi_md_belt": 0.0,
+    "glob.psi_td_belt": 0.0,
+    "mach.M1.M_mill": 3000.0,
+    "mach.M1.gap_offset": 5.0,
+    "mach.M2.M_mill": 6000.0,
+    "mach.M2.gap_offset": -3.0
+  },
+  "hidden_effect": "pressure gain 1 + 0.12/(1+exp(-(T-80)/6)) in every stage",
+  "synthetic": true,
+  "seed": 0,
+  "lot_shift_D_in": {
+    "L01": 0.0015087626531207195,
+    "L02": -0.0015852583594956227,
+    "L03": 0.007685071805319385,
+    "L04": 0.0012588014058364766,
+    "L05": -0.006428032477933332,
+    "L06": 0.004339140658913817
+  }
+}

@@ -1,8 +1,18 @@
 # 전고체 바이셀 롤프레스 시뮬레이션
 
-치밀화도와 연신률을 예측하기 위한 **3단 바이셀 압연 모델의 설계·조사 자료**입니다. 향후 벨트프레스 확장을 고려합니다.
+치밀화도와 연신률을 다루는 **3단 바이셀 압연의 설계·조사 자료와 실행 가능한 L0 축약모델**입니다. 벨트프레스 예제와 외부 FEM 결과 연결을 포함합니다.
 
-**현재 상태:** 공개 코드·논문 조사, 모델 범위와 입력 스키마 준비까지 완료했습니다. 실행 가능한 FEM/DEM 솔버나 검증된 시뮬레이션 결과는 아직 포함되어 있지 않습니다.
+**현재 상태:** 제공된 `rollpress_sim.zip`의 코드를 검토·수정하여 보정, 로트별 검증, 예측, 최적화 기능을 추가했습니다. **실제 FEM/DEM 솔버나 실험으로 검증된 바이셀 예측 모델은 아닙니다.** 예제 수치는 모두 합성값입니다.
+
+- [설치·실행 안내](README_SIM.md)
+- [코드 검토 및 수정 내역](docs/CODE_REVIEW_2026-12-01.md)
+- [롤 3단 설정](examples/config_three_rolls.toml) / [롤 3단 + 벨트 설정](examples/config_example.toml)
+
+    python -m pip install -e ".[dev]"
+    python -m pytest -q tests
+    python -m rollpress_sim all --config examples/config_three_rolls.toml --n-jobs 1
+
+기존 `docs/SSB_SIMULATION_INPUT_SCHEMA.json`은 상세 FEM 설계를 위한 개념 입력 정의이며, Python 패키지는 `README_SIM.md`의 CSV·적층 JSON·설정 TOML 형식을 사용합니다. 아래 12월 1일 조사 문서는 당시 설계 기록으로 보존합니다.
 
 ## 확정된 적층 구조
 

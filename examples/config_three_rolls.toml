@@ -1,0 +1,230 @@
+# Example configuration for the synthetic test data.
+# Copy this file for real data and replace paths, stacks, machines and priors.
+# All parameter values below are illustrative starting points, NOT material data.
+
+[data]
+records = "data/records_synthetic.csv"
+stacks = "data/stacks_example.json"
+infer_D_in_from_thickness = true   # use thickness_in_um to scale only missing incoming porous densities; keep measured layer densities fixed
+
+[output]
+dir = "out_three_rolls"
+
+# Measurement noise per observation column (abs and rel combined in quadrature).
+[noise]
+thickness_out_um = { abs = 1.0 }
+line_load_meas_N_mm = { rel = 0.04 }
+loaded_gap_um = { abs = 2.0 }
+elong_md_cum = { abs = 0.0005 }
+elong_td_cum = { abs = 0.0005 }
+D_out = { abs = 0.01 }
+h_out = { abs = 1.5 }
+
+[calibration]
+posterior = "laplace"   # "laplace" (fast, Gaussian at the MAP) or "mcmc" (adaptive Metropolis)
+n_samples = 64          # parameter samples carried into predictions
+mcmc_steps = 3000
+n_jobs = 1              # worker processes for the likelihood (use the cloud's cores)
+max_nfev = 60           # MAP iterations budget (least_squares)
+
+[discrepancy]
+outputs = ["thickness_out_um", "line_load_meas_N_mm", "loaded_gap_um", "elong_md_cum"]
+features = ["stage_index", "roll_diameter_mm", "speed_m_min", "temp_C", "belt_time_s",
+            "sim_peak_pressure_MPa", "sim_log_dwell_s", "sim_HU_in", "is_belt"]
+min_points = 15
+scale = "none"          # "none": delta = obs - L0 ; "fit": delta = obs - rho*L0 (AR1)
+
+[validation]
+group_by = "lot_id"
+n_splits = 3
+refit = true            # re-calibrate on every training fold (honest, slower)
+
+# ---------------------------------------------------------------------------------------------
+# Parameters. free = true -> calibrated against the records. Priors encode what you know
+# BEFORE looking at the records (component data, literature ranges, equipment drawings).
+# ---------------------------------------------------------------------------------------------
+[params."mat.cathode.K"]
+value = 0.0012
+free = true
+prior = "lognormal"
+sd = 0.7
+lo = 1e-5
+hi = 0.05
+unit = "1/MPa"
+
+[params."mat.cathode.pc_in"]
+value = 250.0
+free = true
+prior = "lognormal"
+sd = 0.5
+lo = 1.0
+hi = 3000.0
+unit = "MPa"
+
+[params."mat.cathode.M_dense"]
+value = 30000.0
+free = true
+prior = "lognormal"
+sd = 0.5
+lo = 1000.0
+hi = 300000.0
+unit = "MPa"
+
+[params."mat.cathode.n_el"]
+value = 3.0
+unit = "-"
+
+[params."mat.se.K"]
+value = 0.002
+free = true
+prior = "lognormal"
+sd = 0.7
+lo = 1e-5
+hi = 0.05
+
+[params."mat.se.pc_in"]
+value = 100.0
+free = true
+prior = "lognormal"
+sd = 0.5
+lo = 1.0
+hi = 3000.0
+
+[params."mat.se.M_dense"]
+value = 20000.0
+free = true
+prior = "lognormal"
+sd = 0.5
+lo = 1000.0
+hi = 300000.0
+
+[params."mat.se.n_el"]
+value = 3.0
+
+[params."mat.anode.K"]
+value = 0.0025
+free = true
+prior = "lognormal"
+sd = 0.7
+lo = 1e-5
+hi = 0.05
+
+[params."mat.anode.pc_in"]
+value = 120.0
+free = true
+prior = "lognormal"
+sd = 0.5
+lo = 1.0
+hi = 3000.0
+
+[params."mat.anode.M_dense"]
+value = 20000.0
+free = true
+prior = "lognormal"
+sd = 0.5
+lo = 1000.0
+hi = 300000.0
+
+[params."mat.anode.n_el"]
+value = 3.0
+
+[params."foil.nicuni.M"]
+value = 200000.0
+
+[params."glob.alpha"]
+value = 0.03
+free = true
+prior = "normal"
+sd = 0.03
+lo = 0.0
+hi = 0.3
+
+[params."glob.Q"]
+value = 20.0
+free = true
+prior = "normal"
+sd = 20.0
+lo = 0.0
+hi = 200.0
+unit = "kJ/mol"
+
+[params."glob.psi_md"]
+value = 0.05
+free = true
+prior = "normal"
+sd = 0.1
+lo = 0.0
+hi = 1.0
+
+[params."glob.psi_td"]
+value = 0.0
+
+[params."glob.psi_md_belt"]
+value = 0.0
+
+[params."glob.psi_td_belt"]
+value = 0.0
+
+[params."mach.M1.M_mill"]
+value = 2500.0
+free = true
+prior = "lognormal"
+sd = 0.5
+lo = 100.0
+hi = 100000.0
+unit = "N/um"
+
+[params."mach.M1.gap_offset"]
+value = 0.0
+free = true
+prior = "normal"
+sd = 10.0
+lo = -100.0
+hi = 100.0
+unit = "um"
+
+[params."mach.M2.M_mill"]
+value = 5000.0
+free = true
+prior = "lognormal"
+sd = 0.5
+lo = 100.0
+hi = 100000.0
+
+[params."mach.M2.gap_offset"]
+value = 0.0
+free = true
+prior = "normal"
+sd = 10.0
+lo = -100.0
+hi = 100.0
+
+# ---------------------------------------------------------------------------------------------
+# Optimisation: three roll stages only; synthetic illustrative targets. "var:<name>" marks a
+# decision variable; bounds are in [optimize.vars].
+# ---------------------------------------------------------------------------------------------
+[optimize]
+stack_id = "bicell_A"
+width_mm = 100.0
+n_samples = 16
+maxiter = 40
+popsize = 12
+seed = 1
+objective = [ { var = "L3", weight = 1.0, scale = 1000.0 },
+              { output = "elong_md_cum", stage = -1, weight = 1.0, scale = 0.005 } ]
+constraints = [
+  { output = "D_se_t", stage = -1, ge = 0.93, confidence = 0.9 },
+  { output = "D_cat_t", stage = -1, ge = 0.85, confidence = 0.9 },
+  { output = "elong_md_cum", stage = -1, le = 0.012, confidence = 0.9 },
+  { output = "peak_pressure_MPa", stage = "roll", le = 600.0 },
+]
+stages = [
+  { stage_type = "roll", machine_id = "M1", roll_diameter_mm = 200.0, control_mode = "force", line_load_set_N_mm = "var:L1", speed_m_min = 1.0, temp_C = 90.0 },
+  { stage_type = "roll", machine_id = "M1", roll_diameter_mm = 200.0, control_mode = "force", line_load_set_N_mm = "var:L2", speed_m_min = 1.0, temp_C = 90.0 },
+  { stage_type = "roll", machine_id = "M1", roll_diameter_mm = 200.0, control_mode = "force", line_load_set_N_mm = "var:L3", speed_m_min = 1.0, temp_C = 90.0 },
+]
+
+[optimize.vars]
+L1 = [50.0, 600.0]
+L2 = [50.0, 1200.0]
+L3 = [50.0, 1600.0]

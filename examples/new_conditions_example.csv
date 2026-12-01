@@ -1,0 +1,7 @@
+record_id,stage_index,stage_type,stack_id,width_mm,lot_id,thickness_in_um,machine_id,roll_diameter_mm,control_mode,line_load_set_N_mm,gap_set_um,speed_m_min,temp_C,belt_mode,belt_time_s,belt_pressure_MPa
+N001,1,roll,bicell_A,100,new,346,M1,200,force,200,,1.0,90,,,
+N001,2,roll,bicell_A,100,new,,M1,200,force,400,,1.0,90,,,
+N001,3,belt,bicell_A,100,new,,,,,,,,120,isobaric,120,450
+N002,1,roll,bicell_A,100,new,346,M1,200,force,300,,1.0,90,,,
+N002,2,roll,bicell_A,100,new,,M1,200,force,900,,1.0,90,,,
+N002,3,roll,bicell_A,100,new,,M1,200,force,2500,,1.0,90,,,
