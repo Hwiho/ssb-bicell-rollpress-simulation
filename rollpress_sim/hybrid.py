@@ -117,16 +117,16 @@ class HybridModel:
         for k in keys:
             A = np.vstack(stack[k])
             valid = np.isfinite(A).sum(axis=0)
-            failed = (~ok) | (valid < len(sampled_params))
+            failed = (~ok) | ~np.isfinite(base_arr[k]) | (valid < len(sampled_params))
+            A = np.where(np.isfinite(A), A, np.nan)
             with np.errstate(all="ignore"), warnings.catch_warnings():
                 warnings.simplefilter("ignore", RuntimeWarning)
                 m = np.nanmean(A, axis=0)
                 s = np.nanstd(A, axis=0)
-            # One surviving draw cannot quantify spread when other draws failed.
-            if len(sampled_params) > 1:
-                s[valid < 2] = np.nan
-            m[~ok] = np.nan
-            s[~ok] = np.nan
+            # Dropping failed draws conditions the posterior on solver success and can
+            # hide the tail that violates a constraint. Keep the count, not a biased estimate.
+            m[failed] = np.nan
+            s[failed] = np.nan
             cols[f"{k}__n_valid"] = valid
             cols[f"{k}__L0"] = base_arr[k]
             col = self.delta_for_key.get(k)

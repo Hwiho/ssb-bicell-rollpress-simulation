@@ -110,10 +110,18 @@ def _residual_chunk(args, ds=None, obs_by_rec=None):
             nfail += 1
             out.extend([FAIL_RESIDUAL] * len(items))
             continue
+        record_failed = False
         for it in items:
-            s = sims[it.stage].get(it.sim_key, math.nan)
-            r = (s - it.value) / it.sigma
-            out.append(r if math.isfinite(r) else FAIL_RESIDUAL)
+            try:
+                s = sims[it.stage].get(it.sim_key, math.nan)
+                r = (s - it.value) / it.sigma
+                valid = math.isfinite(r)
+            except (IndexError, AttributeError, TypeError, ValueError, OverflowError):
+                valid = False
+            if not valid:
+                record_failed = True
+            out.append(r if valid else FAIL_RESIDUAL)
+        nfail += int(record_failed)
     return np.array(out, dtype=float), nfail
 
 

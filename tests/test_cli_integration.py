@@ -36,6 +36,7 @@ def test_cli_three_roll_pipeline_and_partial_fem_roundtrip(tmp_path):
     path = tmp_path / "synthetic_fem_results.csv"
     results.iloc[::-1].to_csv(path,index=False)
     main(["fem-import","--config",str(config),"--results",str(path)])
+    main(["fem-import","--config",str(config),"--results",str(path)])
     conditions = tmp_path / "data" / "records_synthetic.csv"
     main(["predict","--config",str(config),"--conditions",str(conditions),"--n-samples","1"])
     pred = pd.read_csv(tmp_path / "out" / "predictions.csv")

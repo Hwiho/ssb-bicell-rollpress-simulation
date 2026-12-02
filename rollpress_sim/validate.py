@@ -26,15 +26,21 @@ def _metrics(y, m, s=None) -> dict:
         s = np.asarray(s, dtype=float)
         if s.shape != y.shape:
             raise ValueError("prediction standard deviations must match observations")
-    ok = np.isfinite(y) & np.isfinite(m)
+    observed = np.isfinite(y)
+    ok = observed & np.isfinite(m)
+    counts = {"n": int(ok.sum()), "n_observed": int(observed.sum()),
+              "n_failed_predictions": int((observed & ~np.isfinite(m)).sum()),
+              "complete": bool(observed.any() and np.all(np.isfinite(m[observed])))}
     if not ok.any():
-        return {"n": 0}
+        return counts
     e = m[ok] - y[ok]
-    out = {"n": int(ok.sum()), "rmse": float(np.sqrt(np.mean(e**2))), "mae": float(np.mean(np.abs(e))),
+    out = {**counts, "rmse": float(np.sqrt(np.mean(e**2))), "mae": float(np.mean(np.abs(e))),
            "bias": float(np.mean(e))}
     if s is not None:
         ss = s[ok]
         good = np.isfinite(ss) & (ss >= 0)
+        out["n_intervals"] = int(good.sum())
+        out["n_missing_intervals"] = int(observed.sum() - good.sum())
         if good.any():
             out["coverage90"] = float(np.mean(np.abs(e[good]) <= 1.645 * ss[good]))
     return out
@@ -85,6 +91,9 @@ def cross_validate(cfg: Config, ds: Dataset, calib_full: CalibrationResult | Non
             if calib_full is None:
                 raise ValueError("refit = false needs a full-data calibration result")
             cal = calib_full
+        if cal.diagnostics.get("success") is not True or cal.diagnostics.get("failed_records_at_map", 0):
+            raise ValueError(f"cross-validation fold {k + 1}: calibration did not succeed "
+                             "or contains failed MAP simulations; no validation score is reported")
         tr_sim = simulate_frame(ds_tr, cal.params(cfg.params))
         disc = make_discrepancy(cfg).fit(tr_sim, groups=group_by)
         base = make_discrepancy(cfg, "baseline").fit(ds_tr.frame, groups=None)
@@ -102,6 +111,12 @@ def cross_validate(cfg: Config, ds: Dataset, calib_full: CalibrationResult | Non
         for col in outputs:
             key = obs_to_sim_key(col)
             y = te_frame[col].to_numpy(dtype=float)
+            sim_valid = hp["sim_ok"].fillna(False).astype(bool).to_numpy() if "sim_ok" in hp else np.ones(len(hp), bool)
+            posterior_valid = sim_valid.copy()
+            if f"{key}__n_valid" in hp and "posterior_draws" in hp:
+                posterior_valid &= (hp[f"{key}__n_valid"].to_numpy() == hp["posterior_draws"].to_numpy())
+            hp.loc[~sim_valid, f"{key}__L0"] = np.nan
+            hp.loc[~posterior_valid, [f"{key}__mean", f"{key}__sd"]] = np.nan
             p = pd.DataFrame({"fold": k, "column": col, "record_id": te_frame["record_id"], "lot": te_frame[group_by],
                               "y": y, "l0": hp[f"{key}__L0"].to_numpy(), "hyb_m": hp[f"{key}__mean"].to_numpy(),
                               "hyb_s": hp[f"{key}__sd"].to_numpy(), "ood": hp[f"{key}__ood"].to_numpy()})
@@ -125,5 +140,7 @@ def cross_validate(cfg: Config, ds: Dataset, calib_full: CalibrationResult | Non
         }
     return {"group_by": group_by, "n_splits": n_splits, "refit": refit,
             "independent_validation": refit,
+            "validation_complete": bool(table) and all(
+                item["L0_only"]["complete"] and item["L0_plus_delta"]["complete"] for item in table.values()),
             "validation_scope": "training-only grouped refits" if refit else "full-data-conditioned diagnostic",
             "metrics": table, "predictions": P}

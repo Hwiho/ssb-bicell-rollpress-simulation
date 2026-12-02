@@ -227,8 +227,8 @@ def infer_D_in(spec: StackSpec, thickness_um: float, base: dict[str, float]) -> 
     return out
 
 
-def load_dataset(records_csv: str | Path, stacks_json: str | Path, infer_from_thickness: bool = False) -> Dataset:
-    stacks = load_stacks(stacks_json)
+def read_records_csv(records_csv: str | Path) -> pd.DataFrame:
+    """Read training or prediction CSVs without changing identifiers or headers."""
     with Path(records_csv).open(encoding="utf-8-sig", newline="") as stream:
         header = next(csv.reader(stream), [])
     if not header or any(not col.strip() for col in header):
@@ -239,7 +239,11 @@ def load_dataset(records_csv: str | Path, stacks_json: str | Path, infer_from_th
     # are missing and numeric parsing below rejects malformed/non-finite values.
     df = pd.read_csv(records_csv, dtype={c: "string" for c in ["record_id", "stack_id", "lot_id", "machine_id"]},
                      keep_default_na=False)
-    return dataset_from_frame(df, stacks, infer_from_thickness)
+    return df
+
+
+def load_dataset(records_csv: str | Path, stacks_json: str | Path, infer_from_thickness: bool = False) -> Dataset:
+    return dataset_from_frame(read_records_csv(records_csv), load_stacks(stacks_json), infer_from_thickness)
 
 
 def _add_derived(df: pd.DataFrame) -> pd.DataFrame:

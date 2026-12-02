@@ -150,7 +150,7 @@ def test_discrepancy_refit_clears_old_residuals(fake_gp):
 def test_cv_uses_config_start_and_aligns_predictions_by_keys(monkeypatch):
     c, ds = cfg(), dataset()
     start_values = []
-    result = CalibrationResult(["p"], np.array([0.0]), np.eye(1), np.array([[0.0], [0.1]]), {"p": 0.0})
+    result = CalibrationResult(["p"], np.array([0.0]), np.eye(1), np.array([[0.0], [0.1]]), {"p": 0.0}, diagnostics={"success": True})
     full = CalibrationResult(["p"], np.array([9.0]), np.eye(1), np.array([[9.0]]), {"p": 9.0})
     def fake_cal(cfg_, ds_, params=None, **kwargs):
         start_values.append(params.get("p"))
@@ -182,7 +182,7 @@ def test_cv_uses_config_start_and_aligns_predictions_by_keys(monkeypatch):
 def test_empty_cv_output_list_returns_empty_metrics(monkeypatch):
     c = cfg(discrepancy={"outputs": [], "features": [], "min_points": 3})
     ds = dataset()
-    result = CalibrationResult([], np.empty(0), np.empty((0, 0)), np.empty((1, 0)), {"p": 0.0})
+    result = CalibrationResult([], np.empty(0), np.empty((0, 0)), np.empty((1, 0)), {"p": 0.0}, diagnostics={"success": True})
     monkeypatch.setattr("rollpress_sim.validate.calibrate", lambda *a, **k: result)
     monkeypatch.setattr("rollpress_sim.validate.simulate_frame", lambda ds_, p: ds_.frame)
     class EmptyDisc:

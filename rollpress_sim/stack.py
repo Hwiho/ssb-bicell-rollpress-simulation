@@ -173,6 +173,8 @@ class StackState:
                 if not (0.0 < D_in < 1.0):
                     raise ValueError(f"layer {l.name}: D_in={D_in} outside (0,1)")
                 self.b[i] = l.areal_mass_g_m2 / l.skeletal_density_g_cm3
+                if not math.isfinite(self.b[i]) or self.b[i] <= 0:
+                    raise ValueError(f"layer {l.name}: dense-equivalent thickness is outside the numerical range")
                 for key in ("K", "pc_in", "n_el"):
                     if not math.isfinite(mp[key]) or mp[key] < 0:
                         raise ValueError(f"material {l.material}: {key} must be finite and non-negative")
@@ -194,6 +196,12 @@ class StackState:
                     raise ValueError(f"foil {l.material}: modulus must be finite and positive")
         self.lam_md = 1.0
         self.lam_td = 1.0
+        with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
+            initial_h = self.hU()
+            initial_total = initial_h.sum()
+        if (not np.all(np.isfinite(initial_h)) or np.any(initial_h <= 0) or
+                not math.isfinite(initial_total)):
+            raise ValueError("initial stack thickness is outside the numerical range")
 
     # current (unloaded) quantities ---------------------------------------------
     def D(self) -> np.ndarray:
@@ -241,7 +249,8 @@ class StackState:
         D0 = self.D()
         hU0 = self.hU()
         w = hU0 / hU0.sum()
-        epsv = (w[:, None] * np.log(D / D0[:, None])).sum(axis=0)
+        # Log differences avoid overflow in D/D0 for a very small valid inlet density.
+        epsv = (w[:, None] * (np.log(D) - np.log(D0[:, None]))).sum(axis=0)
         lmd = np.exp(psi_md * epsv)
         ltd = np.exp(psi_td * epsv)
         hU = self.b[:, None] / (D * (self.lam_md * lmd) * (self.lam_td * ltd))

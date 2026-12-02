@@ -15,7 +15,7 @@ import math
 
 import numpy as np
 import pandas as pd
-from scipy.optimize import brentq, differential_evolution
+from scipy.optimize import differential_evolution
 from scipy.stats import norm
 
 from .hybrid import HybridModel
@@ -55,6 +55,31 @@ def _rows(pred: pd.DataFrame, stage) -> pd.DataFrame:
     return rows
 
 
+def _prediction_valid(rows: pd.DataFrame, keys=None) -> bool:
+    """Reject incomplete draws instead of conditioning a decision on solver success."""
+    if rows.empty or "sim_ok" not in rows or not rows["sim_ok"].fillna(False).all():
+        return False
+    keys = list(keys) if keys is not None else [c[:-6] for c in rows if c.endswith("__mean") and not c.startswith("fem_")]
+    for key in keys:
+        if f"{key}__mean" not in rows or not np.isfinite(rows[f"{key}__mean"]).all():
+            return False
+        if f"{key}__sd" in rows:
+            sd = rows[f"{key}__sd"]
+            if not np.isfinite(sd).all() or not (sd >= 0).all():
+                return False
+        if f"{key}__n_valid" in rows or ("posterior_draws" in rows and not key.startswith("fem_")):
+            if f"{key}__n_valid" not in rows or "posterior_draws" not in rows:
+                return False
+            counts, draws = rows[f"{key}__n_valid"], rows["posterior_draws"]
+            if not (np.isfinite(draws).all() and (draws > 0).all() and (counts == draws).all()):
+                return False
+    return True
+
+
+def _has_ood(rows: pd.DataFrame, keys) -> bool:
+    return any(f"{k}__ood" not in rows or rows[f"{k}__ood"].fillna(True).any() for k in keys)
+
+
 def constraint_report(pred: pd.DataFrame, constraints: list[dict], stages: list[dict]) -> list[dict]:
     rep = []
     for c in constraints:
@@ -69,10 +94,14 @@ def constraint_report(pred: pd.DataFrame, constraints: list[dict], stages: list[
             margin = float(c.get("margin", 1.0))
             if not math.isfinite(margin) or margin <= 0:
                 raise ValueError("preroll_below_belt margin must be finite and positive")
-            valid = math.isfinite(pc_pre) and math.isfinite(p_eq) and p_eq >= 0
+            valid = (_prediction_valid(roll.iloc[[-1]], ["max_pc_MPa"]) and
+                     _prediction_valid(belt.iloc[[0]], ["peak_pressure_MPa", "rate_factor"]) and
+                     math.isfinite(pc_pre) and pc_pre >= 0 and math.isfinite(p_eq) and p_eq >= 0)
             viol = (pc_pre - margin * p_eq) / max(p_eq, 1e-9) if valid else math.inf
             rep.append({"constraint": "preroll_below_belt", "value": pc_pre, "limit": margin * p_eq,
-                        "violation": max(0.0, viol), "ok": valid and viol <= 0})
+                        "violation": max(0.0, viol), "ok": valid and viol <= 0,
+                        "ood": _has_ood(roll.iloc[[-1]], ["max_pc_MPa"]) or
+                               _has_ood(belt.iloc[[0]], ["peak_pressure_MPa", "rate_factor"])})
             continue
         if "rule" in c:
             raise ValueError(f"Unknown constraint rule: {c['rule']}")
@@ -89,7 +118,7 @@ def constraint_report(pred: pd.DataFrame, constraints: list[dict], stages: list[
         lim = float(c["ge"] if "ge" in c else c["le"])
         if not math.isfinite(lim):
             raise ValueError("Constraint limit must be finite")
-        valid = np.isfinite(m).all() and np.isfinite(sd).all() and (sd >= 0).all()
+        valid = _prediction_valid(rows, [key]) and np.isfinite(m).all() and np.isfinite(sd).all() and (sd >= 0).all()
         if "sim_ok" in rows:
             valid = valid and bool(rows["sim_ok"].fillna(False).all())
         val = m - z * sd if "ge" in c else m + z * sd
@@ -113,7 +142,10 @@ def _objective(pred: pd.DataFrame, values: dict, objective: list[dict]) -> float
         if "var" in t:
             v = values[t["var"]]
         else:
-            v = float(_rows(pred, t.get("stage", -1))[f"{t['output']}__mean"].mean())
+            selected = _rows(pred, t.get("stage", -1))
+            if not _prediction_valid(selected, [t["output"]]):
+                return math.inf
+            v = float(selected[f"{t['output']}__mean"].mean())
         if not math.isfinite(v):
             return math.inf
         total += w * v / sc * (-1.0 if t.get("sense", "min") == "max" else 1.0)
@@ -140,7 +172,8 @@ def optimize(cfg, hyb: HybridModel, verbose: bool = True) -> dict:
         except (ValueError, RuntimeError, FloatingPointError) as exc:
             history.append({**values, "objective": math.inf, "penalty": math.inf, "error": str(exc)})
             return math.inf
-        if pred.empty or not pred["sim_ok"].fillna(False).all():
+        if not _prediction_valid(pred):
+            history.append({**values, "objective": math.inf, "penalty": math.inf, "error": "invalid or incomplete prediction"})
             return math.inf
         pen = sum(r["violation"] + 10 * r["violation"] ** 2 for r in constraint_report(pred, constraints, stages))
         val = _objective(pred, values, objective) + 100.0 * pen
@@ -154,10 +187,18 @@ def optimize(cfg, hyb: HybridModel, verbose: bool = True) -> dict:
     pred = hyb.predict_stages(o["stack_id"], float(o["width_mm"]), stages, n_samples=int(o.get("n_samples_final", 64)), seed=7)
     rep = constraint_report(pred, constraints, stages)
     final_objective = _objective(pred, best, objective)
-    feasible = not pred.empty and bool(pred["sim_ok"].fillna(False).all()) and math.isfinite(final_objective) and all(r["ok"] for r in rep)
+    prediction_valid = _prediction_valid(pred)
+    feasible = prediction_valid and math.isfinite(final_objective) and all(r["ok"] for r in rep)
+    ood = any(r.get("ood", True) for r in rep) or any(
+        _has_ood(_rows(pred, t.get("stage", -1)), [t["output"]]) for t in objective if "output" in t)
+    if not constraints and not any("output" in t for t in objective):
+        ood = _has_ood(pred, [c[:-6] for c in pred if c.endswith("__mean") and not c.startswith("fem_")])
+    status = ("invalid_prediction" if not prediction_valid else "constraint_violation" if not feasible else
+              "out_of_domain" if ood else "optimizer_not_converged" if not res.success else "candidate_requires_validation")
     return {"best": best, "objective": final_objective, "search_penalized_objective": float(res.fun),
             "feasible": feasible, "requires_validation": True, "has_ood_constraints": any(r.get("ood", False) for r in rep),
-            "optimizer_converged": bool(res.success), "optimizer_message": str(res.message),
+            "prediction_numerically_valid": prediction_valid, "has_ood_predictions": ood,
+            "candidate_status": status, "optimizer_converged": bool(res.success), "optimizer_message": str(res.message),
             "constraints": rep, "stages": stages, "prediction": pred, "n_evaluations": int(res.nfev),
             "history": pd.DataFrame(history)}
 
@@ -176,43 +217,68 @@ def belt_map(cfg, hyb: HybridModel, verbose: bool = True) -> pd.DataFrame:
         raise ValueError("Belt maximum pressure must be finite and positive")
     belt_mode = "isobaric"
     rows = []
-    # state after pre-roll only
-    pre_pred = hyb.predict_stages(b["stack_id"], float(b["width_mm"]), pre, n_samples=n_samples, seed=0)
-    if pre_pred.empty or not pre_pred["sim_ok"].all():
-        raise ValueError("Pre-roll simulation failed")
-    last = pre_pred.iloc[-1]
-    pre_state = {k: float(last[f"{k}__mean"]) for k in targets}
-    pre_pc = float(last["max_pc_MPa__mean"])
+    # An empty pre-roll is a valid belt-only design. Its zero-pressure prediction
+    # supplies the incoming hardening state without inventing an initial p_c.
+    pre_pred = None
+    if pre:
+        pre_pred = hyb.predict_stages(b["stack_id"], float(b["width_mm"]), pre, n_samples=n_samples, seed=0)
+        if not _prediction_valid(pre_pred, list(targets) + ["max_pc_MPa"]):
+            raise ValueError("Pre-roll simulation failed or has incomplete uncertainty samples")
     for t in b["times_s"]:
         for T in b["temps_C"]:
             def margin(p):
                 stages = copy.deepcopy(pre) + [{"stage_type": "belt", "belt_mode": belt_mode, "belt_pressure_MPa": float(p),
                                                 "belt_time_s": float(t), "temp_C": float(T)}]
-                pr = hyb.predict_stages(b["stack_id"], float(b["width_mm"]), stages, n_samples=n_samples, seed=0).iloc[-1]
-                vals = [float(pr[f"{k}__mean"]) - z * float(pr[f"{k}__sd"]) - v for k, v in targets.items()]
-                if not bool(pr["sim_ok"]) or not all(map(math.isfinite, vals)):
+                prediction = hyb.predict_stages(b["stack_id"], float(b["width_mm"]), stages, n_samples=n_samples, seed=0)
+                if prediction.empty or not _prediction_valid(prediction.iloc[[-1]], list(targets) + ["rate_factor", "max_pc_MPa"]):
+                    raise ValueError("Belt map prediction is invalid or has incomplete uncertainty samples")
+                pr = prediction.iloc[-1]
+                vals = [float(pr[f"{k}__mean"]) - z * float(pr[f"{k}__sd"]) - float(v) for k, v in targets.items()]
+                if not all(map(math.isfinite, vals)) or float(pr["rate_factor__mean"]) <= 0:
                     raise ValueError("Belt map prediction is invalid; revise pressure bounds")
                 return min(vals), pr
 
             m_lo, pr_lo = margin(0.0)
-            m_hi, pr_hi = margin(p_max)
+            last = pre_pred.iloc[-1] if pre_pred is not None else pr_lo
+            pre_state = {k: float(last[f"{k}__mean"]) for k in targets}
+            pre_pc = float(last["max_pc_MPa__mean"])
             if m_lo >= 0:
-                p_req, status = 0.0, "targets met at zero belt pressure"
-            elif m_hi < 0:
-                p_req, status = math.nan, f"not reachable below {p_max:g} MPa"
+                p_req, status, accepted = 0.0, "targets met at zero belt pressure", pr_lo
+                target_met = True
             else:
-                p_req = brentq(lambda p: margin(p)[0], 0.0, p_max, xtol=0.01)
-                status = "ok"
-            r_belt = float(pr_hi["rate_factor__mean"])
+                m_hi, pr_hi = margin(p_max)
+                if m_hi < 0:
+                    p_req, status, accepted = math.nan, f"not reachable below {p_max:g} MPa", pr_hi
+                    target_met = False
+                else:
+                    # Maintain the satisfying side of the bracket. A root tolerance
+                    # alone can return a point just below the specified target.
+                    low, high, accepted = 0.0, p_max, pr_hi
+                    for _ in range(80):
+                        if high - low <= 0.01:
+                            break
+                        mid = (low + high) / 2
+                        value, candidate = margin(mid)
+                        if value >= 0:
+                            high, accepted = mid, candidate
+                        else:
+                            low = mid
+                    p_req, status, target_met = high, "ok", True
+            r_belt = float(accepted["rate_factor__mean"])
             peq = p_req * r_belt if math.isfinite(p_req) else math.nan
-            scenario = ("unresolved: target not reached" if not math.isfinite(peq) else
-                        "A: belt densifies (belt p_eq > pre-roll p_c)" if peq > pre_pc else
-                        "B: pre-roll sets p_c; L0 predicts no additional permanent compaction")
-            accepted = margin(p_req)[1] if math.isfinite(p_req) else pr_hi
-            ood = any(bool(accepted.get(f"{k}__ood", True)) for k in targets)
-            rows.append({"belt_time_s": t, "belt_temp_C": T, "p_required_MPa": p_req, "status": status, "ood": ood, "requires_validation": True,
-                         "rate_factor": r_belt, "p_equivalent_MPa": peq, "preroll_max_pc_MPa": pre_pc,
-                         "scenario": scenario, **{f"preroll_{k}": v for k, v in pre_state.items()}})
+            scenario = ("unresolved: target not reached" if not target_met else
+                        "zero-pressure target: no pressure-driven belt densification" if p_req == 0 else
+                        "A: belt densifies (belt p_eq > incoming p_c)" if peq > pre_pc else
+                        "B: incoming state sets p_c; L0 predicts no additional permanent compaction")
+            ood = _has_ood(accepted.to_frame().T, targets)
+            candidate_status = "target_not_reached" if not target_met else "out_of_domain" if ood else "candidate_requires_validation"
+            rows.append({"belt_time_s": t, "belt_temp_C": T, "p_required_MPa": p_req, "status": status,
+                         "target_met": target_met, "candidate_status": candidate_status,
+                         "ood": ood, "requires_validation": True, "has_preroll": bool(pre),
+                         "pressure_search_assumption": "target lower bounds increase monotonically with pressure",
+                         "rate_factor": r_belt, "p_equivalent_MPa": peq, "preroll_max_pc_MPa": pre_pc if pre else math.nan,
+                         "incoming_belt_max_pc_MPa": pre_pc,
+                         "scenario": scenario, **{f"preroll_{k}": v if pre else math.nan for k, v in pre_state.items()}})
             if verbose:
-                print(f"belt map t={t:g}s T={T:g}C -> p_req={p_req:.1f} MPa ({status})")
+                print(f"belt map t={t:g}s T={T:g}C -> p_req={p_req:.1f} MPa ({status}; {candidate_status})")
     return pd.DataFrame(rows)

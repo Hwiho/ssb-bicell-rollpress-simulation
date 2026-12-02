@@ -2,7 +2,7 @@
 
 **실행 가능한 L0 축약모델 + 기록 기반 보정 도구**입니다. 실제 접촉 FEM 해석기, DEM, 클라우드 배포는 포함하지 않습니다. 외부 FEM 계산 결과를 가져와 대리모델을 학습하는 연결 기능을 제공합니다.
 
-2026-12-01 코드 검토 후 입력 검증, 다단 이력, 로트 검증, 수치해법과 최적화 판정을 보완했습니다. 상세 변경·시험 결과는 `docs/CODE_REVIEW_2026-12-01.md`를 참고하십시오.
+2026-12-02 동작 재점검(v0.1.2)에서 미수렴 보정·실패한 불확도 표본·오래된 모델/결과 재사용을 차단했습니다. 상세 내용은 [재점검 보고서](docs/CODE_RECHECK_2026-12-02.md), 최초 검토는 [12월 1일 기록](docs/CODE_REVIEW_2026-12-01.md)을 참고하십시오.
 
 ```
 기록 CSV + 적층 JSON ──▶ audit ──▶ calibrate (L0 파라미터, 베이지안) ──▶ 불일치 항 δ(GP)
@@ -26,6 +26,16 @@ python -m rollpress_sim all --config examples/config_three_rolls.toml --n-jobs 1
 ```
 
 `all`은 audit → calibrate → validate → 선택적 belt-map → optimize → report를 실행합니다. 권장 시작 파일 `config_three_rolls.toml`은 **롤 3단만** 계산하고 `examples/out_three_rolls/`에 결과를 씁니다. `config_example.toml`은 롤 3단+벨트 예제이며 결과는 `examples/out/`에 저장합니다. 각 설정의 물성·목표·장비 조건은 모두 합성값입니다. 전체 보정·교차검증·최적화에는 시간이 걸릴 수 있습니다.
+
+### 기존 결과를 쓰고 있었다면
+
+v0.1.2에서는 `model_manifest.json`으로 학습 입력·설정·계산 코드와 모델 파일을 확인합니다. **이전 버전의 결과는 `calibrate`부터 다시 생성**하십시오. 기록 CSV, 적층 JSON, 물성/보정 설정 또는 계산 코드가 달라지면 재보정이 필요합니다. 최적화·벨트 조건만 바꾸는 경우에는 해당 명령만 다시 실행하면 됩니다.
+
+미수렴 보정은 오류로 종료하며 `calibration_failed.json`과 실패 상태를 기록합니다. 반복 횟수 제한 때문에 중단되었다면 설정의 `calibration.max_nfev` 또는 `--max-nfev`를 조정하고 재실행한 뒤, 수렴·잔차·식별성을 확인하십시오. 교차검증의 각 fold도 성공해야 하며 예산은 `validation.refit_max_nfev`로 지정합니다. 반복 횟수 증가가 모델 적합성을 보장하지는 않습니다.
+
+재보정은 이전 검증·최적화·벨트 요약을 무효화하고 이전 FEM 대리모델을 자동으로 연결하지 않습니다. FEM은 `fem-export` → 외부 해석 → `fem-import` 순서로 현재 모델과 일치하는 설계점을 사용해야 합니다. 검증·최적화·벨트 재실행이 실패하면 이전 결과를 현재 후보로 표시하지 않으며, 보고서 작성 시 결과별 설정도 대조합니다.
+
+불확도 표본 일부가 실패하면 평균·표준편차를 결측으로 표시하고 `__n_valid`에 유효 표본 수를 남깁니다. `candidate_status`, `optimizer_converged`, `has_ood_predictions`를 함께 확인하십시오. `feasible=true`는 수치상 제약 충족이며 공정 실행 승인을 뜻하지 않습니다.
 
 ## 2. 내 데이터 연결
 
