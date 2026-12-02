@@ -187,25 +187,45 @@ def stage_from_row(row: pd.Series):
     raise ValueError(f"{context}: unknown stage_type '{st}'")
 
 
+def _known_incoming_densities(spec: StackSpec, base: dict[str, float]) -> dict[str, float]:
+    """Preserve transferred states and validate explicit inlet density values."""
+    porous = {l.name: l for l in spec.layers if l.kind == "porous"}
+    unknown = set(base) - set(porous)
+    if unknown:
+        raise ValueError(f"D_in override references unknown/non-porous layers: {sorted(unknown)}")
+    # A transferred log-porosity anchors the hardening curve. It cannot be
+    # re-estimated from total thickness without changing the saved material state.
+    known = {name: float(layer.D_in) for name, layer in porous.items()
+             if layer.log_porosity_in is not None}
+    for name, value in base.items():
+        v = _num(value, f"D_in_{name}")
+        layer = porous[name]
+        if layer.log_porosity_in is not None:
+            if (v is None or not 0 < v <= 1 or
+                    not math.isclose(v, layer.D_in, rel_tol=1e-12, abs_tol=0.0)):
+                raise ValueError(f"D_in_{name} conflicts with transferred compaction history")
+            # Keep the exact saved reference even when an explicit value differs
+            # only by serialization round-off (including a rounded D == 1).
+            known[name] = float(layer.D_in)
+        else:
+            if v is None or not 0 < v < 1:
+                raise ValueError(f"D_in_{name} must be in (0,1)")
+            known[name] = v
+    return known
+
+
 def infer_D_in(spec: StackSpec, thickness_um: float, base: dict[str, float]) -> dict[str, float]:
-    """Infer only missing porous densities, preserving any measured density overrides.
+    """Infer missing ordinary densities, preserving measurements and transferred states.
 
     Missing densities share a scale factor; known layer thickness contributions are
     subtracted first. A single total thickness cannot identify all layer densities.
+    Layers carrying log_porosity_in are fixed, including valid rounded D == 1.
     """
     thickness = _num(thickness_um, "thickness_in_um")
     if thickness is None or thickness <= 0:
         raise ValueError("thickness_in_um must be finite and > 0")
     porous = {l.name: l for l in spec.layers if l.kind == "porous"}
-    unknown = set(base) - set(porous)
-    if unknown:
-        raise ValueError(f"D_in override references unknown/non-porous layers: {sorted(unknown)}")
-    known = {}
-    for name, value in base.items():
-        v = _num(value, f"D_in_{name}")
-        if v is None or not 0 < v < 1:
-            raise ValueError(f"D_in_{name} must be in (0,1)")
-        known[name] = v
+    known = _known_incoming_densities(spec, base)
     foil = sum(l.thickness_um for l in spec.layers if l.kind == "foil")
     used = foil + sum(porous[n].areal_mass_g_m2 / porous[n].skeletal_density_g_cm3 / v
                       for n, v in known.items())
@@ -331,7 +351,10 @@ def dataset_from_frame(df: pd.DataFrame, stacks: dict[str, StackSpec], infer_fro
                 layer = col[5:] if col.startswith("D_in_") else col[6:]
                 if layer not in spec.porous_names:
                     raise ValueError(f"record {rid}: {col} references an unknown/non-porous layer")
-                valid = (values > 0) & ((values < 1) if col.startswith("D_in_") else (values <= 1))
+                incoming = col.startswith("D_in_")
+                transferred = incoming and any(l.name == layer and l.log_porosity_in is not None
+                                               for l in spec.layers)
+                valid = (values > 0) & ((values < 1) if incoming and not transferred else (values <= 1))
                 if not valid.all():
                     raise ValueError(f"record {rid}: {col} is outside its relative-density range")
             elif col.startswith("h_out_"):
@@ -356,9 +379,10 @@ def dataset_from_frame(df: pd.DataFrame, stacks: dict[str, StackSpec], infer_fro
         first = g.iloc[0]
         spec = stacks[first["stack_id"]]
         D_override = {n: _num(first.get(f"D_in_{n}")) for n in spec.porous_names}
-        D_override = {n: v for n, v in D_override.items() if v is not None}
+        D_override = _known_incoming_densities(spec, {n: v for n, v in D_override.items() if v is not None})
         t_in = _num(first.get("thickness_in_um"))
-        if infer_from_thickness and t_in is not None and len(D_override) < len(spec.porous_names):
+        transferred = any(l.kind == "porous" and l.log_porosity_in is not None for l in spec.layers)
+        if infer_from_thickness and t_in is not None and (len(D_override) < len(spec.porous_names) or transferred):
             D_override = infer_D_in(spec, t_in, D_override)
         stages = [stage_from_row(row) for _, row in g.iterrows()]
         records.append(RecordCase(rid, str(first["lot_id"]), first["stack_id"], stages, D_override, g.copy(), t_in))

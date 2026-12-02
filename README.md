@@ -4,6 +4,7 @@
 
 **현재 상태:** 제공된 `rollpress_sim.zip`의 코드를 검토·수정하여 보정, 로트별 검증, 예측, 최적화 기능을 추가했습니다. **실제 FEM/DEM 솔버나 실험으로 검증된 바이셀 예측 모델은 아닙니다.** 예제 수치는 모두 합성값입니다.
 
+- [반제품 선압연 → 바이셀 압연: 실행·상태 전달·다음 단계](docs/PREPRESS_TO_BICELL.md)
 - [설치·실행 안내](README_SIM.md)
 - [Sobol 2,048개 공정 이력 검증](docs/SOBOL_VALIDATION_2026-12-02.md)
 - [코드 재점검·추가 수정 내역 (v0.1.2)](docs/CODE_RECHECK_2026-12-02.md)

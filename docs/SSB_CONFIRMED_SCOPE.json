@@ -1,6 +1,6 @@
 {
   "record_type": "confirmed_scope_not_executable_solver_input",
-  "updated_on": "2026-12-01",
+  "updated_on": "2026-12-02",
   "user_confirmed": {
     "primary_outputs": [
       "densification",
@@ -61,7 +61,12 @@
       }
     ],
     "component_electrodes_already_partially_compacted": true,
-    "component_electrodes_already_coated": true
+    "component_electrodes_already_coated": true,
+    "prepress_components": [
+      "electrolyte_sheet",
+      "anode"
+    ],
+    "prepress_state_reuse_in_bicell": true
   },
   "still_unknown": {
     "outer_cathode_substructure_and_Al_foil": null,
@@ -72,7 +77,9 @@
     "initial_interlayer_bonding_and_gaps": null,
     "prior_bicell_assembly_pressing": null,
     "three_stage_layout": null,
-    "discrete_stack_or_continuous_web_and_holding": null
+    "discrete_stack_or_continuous_web_and_holding": null,
+    "anode_prepress_subassembly_geometry": null,
+    "electrolyte_prepress_support_or_carrier": null
   },
   "model_recommendation": "Experimental-calibrated FEM of the full bicell: porous electrode/electrolyte layers, deformable Ni-Cu-Ni central foil, any confirmed external collectors/protection, and explicitly characterized interfaces. DEM optional.",
   "reference": "Inlet of requested bicell rolling; prior electrode state must not be reset to virgin powder.",
@@ -87,5 +94,6 @@
     "Whole bicell already prepressed",
     "Outer cathodes contain Al foil",
     "Ni skins can be omitted without validating an equivalent foil law"
-  ]
+  ],
+  "implementation_note": "L0 component prepress/state transfer implemented; see PREPRESS_TO_BICELL.md. FEM recommendation remains a later modeling direction."
 }

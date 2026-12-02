@@ -31,7 +31,7 @@ Units: thickness um, pressure MPa, areal mass g/m^2, skeletal density g/cm^3
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
@@ -47,6 +47,9 @@ class LayerSpec:
     skeletal_density_g_cm3: float | None = None
     D_in: float | None = None
     thickness_um: float | None = None
+    # Optional unloaded incoming history, independent for each physical layer.
+    pc_in_MPa: float | None = None
+    log_porosity_in: float | None = None
 
     def __post_init__(self) -> None:
         if not isinstance(self.name, str) or not self.name.strip():
@@ -63,9 +66,20 @@ class LayerSpec:
                 value = getattr(self, key)
                 if not math.isfinite(value) or value <= 0:
                     raise ValueError(f"layer {self.name}: {key} must be finite and positive")
-            if not (0.0 < self.D_in < 1.0):
-                raise ValueError(f"layer {self.name}: D_in must be in (0, 1)")
+            if self.pc_in_MPa is not None and (not math.isfinite(self.pc_in_MPa) or self.pc_in_MPa < 0):
+                raise ValueError(f"layer {self.name}: pc_in_MPa must be finite and non-negative")
+            if self.log_porosity_in is not None:
+                if not math.isfinite(self.log_porosity_in) or self.log_porosity_in >= 0:
+                    raise ValueError(f"layer {self.name}: log_porosity_in must be finite and negative")
+                represented = -math.expm1(self.log_porosity_in)
+                if not math.isclose(self.D_in, represented, rel_tol=1e-12, abs_tol=0.0):
+                    raise ValueError(f"layer {self.name}: D_in and log_porosity_in disagree")
+            upper_ok = self.D_in < 1.0 or (self.D_in == 1.0 and self.log_porosity_in is not None)
+            if not self.D_in > 0 or not upper_ok:
+                raise ValueError(f"layer {self.name}: D_in must be in (0, 1), or 1 with a finite log_porosity_in")
         else:
+            if self.pc_in_MPa is not None or self.log_porosity_in is not None:
+                raise ValueError(f"foil layer {self.name}: porous compaction history is not applicable")
             if self.thickness_um is None:
                 raise ValueError(f"foil layer {self.name}: 'thickness_um' is required")
             if not math.isfinite(self.thickness_um) or self.thickness_um <= 0:
@@ -170,8 +184,11 @@ class StackState:
             if l.kind == "porous":
                 mp = params.material(l.material)
                 D_in = float(D_in_override.get(l.name, l.D_in))
-                if not (0.0 < D_in < 1.0):
-                    raise ValueError(f"layer {l.name}: D_in={D_in} outside (0,1)")
+                if l.log_porosity_in is not None and not math.isclose(D_in, l.D_in, rel_tol=1e-12, abs_tol=0.0):
+                    raise ValueError(f"layer {l.name}: density override conflicts with transferred compaction history")
+                upper_ok = D_in < 1.0 or (D_in == 1.0 and l.log_porosity_in is not None)
+                if not D_in > 0 or not upper_ok:
+                    raise ValueError(f"layer {l.name}: D_in={D_in} outside supported incoming density range")
                 self.b[i] = l.areal_mass_g_m2 / l.skeletal_density_g_cm3
                 if not math.isfinite(self.b[i]) or self.b[i] <= 0:
                     raise ValueError(f"layer {l.name}: dense-equivalent thickness is outside the numerical range")
@@ -181,10 +198,10 @@ class StackState:
                 if not math.isfinite(mp["M_dense"]) or mp["M_dense"] <= 0:
                     raise ValueError(f"material {l.material}: M_dense must be finite and positive")
                 self.K[i] = mp["K"]
-                self.pc[i] = self.pc_in[i] = mp["pc_in"]
+                self.pc[i] = self.pc_in[i] = mp["pc_in"] if l.pc_in_MPa is None else l.pc_in_MPa
                 # Anchor the curve at the known inlet state. This avoids exp(K*pc_in)
                 # overflow followed by an indeterminate infinity*zero product.
-                self.log_porosity_in[i] = math.log1p(-D_in)
+                self.log_porosity_in[i] = math.log1p(-D_in) if l.log_porosity_in is None else l.log_porosity_in
                 self.M_dense[i] = mp["M_dense"]
                 self.n_el[i] = mp["n_el"]
                 self.D_in[i] = D_in
@@ -227,6 +244,29 @@ class StackState:
                 out[f"D_{n}"] = float(D[i])
                 out[f"pc_{n}_MPa"] = float(self.pc[i])
         return out
+
+    def rebase_unloaded(self, stack_id: str | None = None) -> StackSpec:
+        """Use this unloaded state as a new area/strain reference without losing hardening.
+
+        Cutting uniform sheets changes total area, not areal mass or thickness. Prior
+        stretch is intentionally not assigned to the new common assembly reference;
+        callers retain it as per-component provenance and compose material stretches.
+        """
+        area = self.lam_md * self.lam_td
+        if not math.isfinite(area) or area <= 0:
+            raise ValueError("cannot transfer a nonfinite or nonpositive area stretch")
+        density, thickness = self.D(), self.hU()
+        layers = []
+        for i, layer in enumerate(self.spec.layers):
+            if self.porous[i]:
+                log_porosity = self.log_porosity_in[i] - self.K[i] * (self.pc[i] - self.pc_in[i])
+                layers.append(replace(layer, areal_mass_g_m2=float(self.b[i] / area * layer.skeletal_density_g_cm3),
+                                      D_in=float(density[i]), pc_in_MPa=float(self.pc[i]),
+                                      log_porosity_in=float(log_porosity)))
+            else:
+                layers.append(replace(layer, thickness_um=float(thickness[i])))
+        return StackSpec(stack_id or self.spec.stack_id, layers,
+                         "Unloaded transferred state; density, areal mass and per-layer hardening preserved")
 
     # compliance -------------------------------------------------------------------
     def compliance(self, p: np.ndarray, r: float, psi_md: float, psi_td: float) -> Compliance:

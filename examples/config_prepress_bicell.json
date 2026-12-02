@@ -1,0 +1,217 @@
+{
+  "output": {
+    "dir": "out_prepress"
+  },
+  "params": {
+    "mat.cathode.K": 0.0015,
+    "mat.cathode.pc_in": 300.0,
+    "mat.cathode.M_dense": 40000.0,
+    "mat.cathode.n_el": 3.0,
+    "mat.se.K": 0.0025,
+    "mat.se.pc_in": 120.0,
+    "mat.se.M_dense": 25000.0,
+    "mat.se.n_el": 3.0,
+    "mat.anode.K": 0.002,
+    "mat.anode.pc_in": 150.0,
+    "mat.anode.M_dense": 15000.0,
+    "mat.anode.n_el": 3.0,
+    "foil.nicuni.M": 200000.0,
+    "glob.alpha": 0.04,
+    "glob.Q": 30.0,
+    "glob.psi_md": 0.08,
+    "glob.psi_td": 0.01,
+    "glob.psi_md_belt": 0.0,
+    "glob.psi_td_belt": 0.0,
+    "mach.M1.M_mill": 3000.0,
+    "mach.M1.gap_offset": 5.0,
+    "mach.M2.M_mill": 6000.0,
+    "mach.M2.gap_offset": -3.0,
+    "glob.t_ref": 1.0,
+    "glob.T_ref": 25.0
+  },
+  "metadata": {
+    "purpose": "Synthetic software demonstration only",
+    "anode_geometry": "Example assumption: anode / Ni-Cu-Ni equivalent foil / anode pressed as one block. User geometry not confirmed.",
+    "outer_Al": "Not included in this synthetic example; actual cathode collector remains unspecified."
+  },
+  "components": {
+    "cathode": {
+      "width_mm": 100.0,
+      "stack": {
+        "stack_id": "supplied",
+        "note": "Synthetic supplied partially compacted material; not measured data",
+        "layers": [
+          {
+            "name": "cat_t",
+            "kind": "porous",
+            "material": "cathode",
+            "areal_mass_g_m2": 250,
+            "skeletal_density_g_cm3": 3.6,
+            "D_in": 0.78
+          }
+        ]
+      },
+      "stages": []
+    },
+    "electrolyte": {
+      "width_mm": 100.0,
+      "stack": {
+        "stack_id": "supplied",
+        "note": "Synthetic supplied partially compacted material; not measured data",
+        "layers": [
+          {
+            "name": "se_t",
+            "kind": "porous",
+            "material": "se",
+            "areal_mass_g_m2": 40,
+            "skeletal_density_g_cm3": 1.86,
+            "D_in": 0.8
+          }
+        ]
+      },
+      "stages": [
+        {
+          "stage_type": "roll",
+          "machine_id": "M1",
+          "roll_diameter_mm": 200.0,
+          "control_mode": "force",
+          "speed_m_min": 1.0,
+          "temp_C": 25.0,
+          "line_load_set_N_mm": 100.0
+        },
+        {
+          "stage_type": "roll",
+          "machine_id": "M1",
+          "roll_diameter_mm": 200.0,
+          "control_mode": "force",
+          "speed_m_min": 1.0,
+          "temp_C": 25.0,
+          "line_load_set_N_mm": 200.0
+        }
+      ]
+    },
+    "anode_core": {
+      "width_mm": 100.0,
+      "stack": {
+        "stack_id": "supplied",
+        "note": "Synthetic supplied partially compacted material; not measured data",
+        "layers": [
+          {
+            "name": "an_t",
+            "kind": "porous",
+            "material": "anode",
+            "areal_mass_g_m2": 80,
+            "skeletal_density_g_cm3": 2.2,
+            "D_in": 0.7
+          },
+          {
+            "name": "foil",
+            "kind": "foil",
+            "material": "nicuni",
+            "thickness_um": 10
+          },
+          {
+            "name": "an_b",
+            "kind": "porous",
+            "material": "anode",
+            "areal_mass_g_m2": 80,
+            "skeletal_density_g_cm3": 2.2,
+            "D_in": 0.7
+          }
+        ]
+      },
+      "stages": [
+        {
+          "stage_type": "roll",
+          "machine_id": "M1",
+          "roll_diameter_mm": 200.0,
+          "control_mode": "force",
+          "speed_m_min": 1.0,
+          "temp_C": 25.0,
+          "line_load_set_N_mm": 200.0
+        },
+        {
+          "stage_type": "roll",
+          "machine_id": "M1",
+          "roll_diameter_mm": 200.0,
+          "control_mode": "force",
+          "speed_m_min": 1.0,
+          "temp_C": 25.0,
+          "line_load_set_N_mm": 400.0
+        }
+      ]
+    }
+  },
+  "assembly": {
+    "stack_id": "bicell_prepressed",
+    "width_mm": 100.0,
+    "blocks": [
+      {
+        "component": "cathode",
+        "instance_id": "cat_top",
+        "rename": {
+          "cat_t": "cat_t"
+        }
+      },
+      {
+        "component": "electrolyte",
+        "instance_id": "se_top",
+        "rename": {
+          "se_t": "se_t"
+        }
+      },
+      {
+        "component": "anode_core",
+        "instance_id": "core",
+        "rename": {
+          "an_t": "an_t",
+          "foil": "foil",
+          "an_b": "an_b"
+        }
+      },
+      {
+        "component": "electrolyte",
+        "instance_id": "se_bottom",
+        "rename": {
+          "se_t": "se_b"
+        }
+      },
+      {
+        "component": "cathode",
+        "instance_id": "cat_bottom",
+        "rename": {
+          "cat_t": "cat_b"
+        }
+      }
+    ],
+    "stages": [
+      {
+        "stage_type": "roll",
+        "machine_id": "M1",
+        "roll_diameter_mm": 200.0,
+        "control_mode": "force",
+        "speed_m_min": 1.0,
+        "temp_C": 25.0,
+        "line_load_set_N_mm": 500.0
+      },
+      {
+        "stage_type": "roll",
+        "machine_id": "M1",
+        "roll_diameter_mm": 200.0,
+        "control_mode": "force",
+        "speed_m_min": 1.0,
+        "temp_C": 25.0,
+        "line_load_set_N_mm": 900.0
+      },
+      {
+        "stage_type": "roll",
+        "machine_id": "M1",
+        "roll_diameter_mm": 200.0,
+        "control_mode": "force",
+        "speed_m_min": 1.0,
+        "temp_C": 25.0,
+        "line_load_set_N_mm": 1400.0
+      }
+    ]
+  }
+}

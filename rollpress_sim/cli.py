@@ -1,6 +1,7 @@
 """Command line entry point:  python -m rollpress_sim <command> --config <file>
 
 Commands
+  prepress    prepress components, export their unloaded history and assemble a bicell
   synth       write synthetic test records (examples/data by default)
   audit       data checks that decide what the records can calibrate
   calibrate   MAP + posterior, identifiability, discrepancy model
@@ -79,6 +80,20 @@ def _model(cfg, ds=None):
         fem = FemSurrogate.load(out / "fem_surrogate.pkl")
     stacks = ds.stacks if ds is not None else _dataset(cfg).stacks
     return HybridModel(cfg, cal, disc, stacks, fem)
+
+
+def cmd_prepress(a):
+    from .prepress import run_prepress
+    cfg = load_config(a.config)
+    result = run_prepress(cfg)
+    summary = {name: item["prepress_summary"] for name, item in result["components"].items()}
+    if "assembly" in result:
+        summary["bicell"] = {"inlet_thickness_um": result["assembly"]["inlet"]["HU"],
+                             "outlet_thickness_um": result["assembly"]["outlet"]["HU"],
+                             "elong_md_from_assembly": result["assembly"]["outlet"]["elong_md_cum"],
+                             "elong_td_from_assembly": result["assembly"]["outlet"]["elong_td_cum"]}
+    print(json.dumps(summary, indent=2, ensure_ascii=False, default=_json_default))
+    print(f"wrote {cfg.out_dir / 'prepress_result.json'}")
 
 
 def cmd_synth(a):
@@ -243,6 +258,7 @@ def main(argv=None):
     s.add_argument("--out", default="examples/data")
     s.add_argument("--n", type=int, default=72)
     s.add_argument("--seed", type=int, default=0)
+    add("prepress", cmd_prepress)
     add("audit", cmd_audit)
     add("calibrate", cmd_calibrate)
     add("validate", cmd_validate)

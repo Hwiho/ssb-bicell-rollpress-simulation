@@ -47,15 +47,17 @@ def material_table(cfg, hyb: HybridModel, stack_id: str, n_points: int = 25, p_m
                                   "note": "L0 treats foils as non-porous with finite elastic thickness compliance; give the FEM a measured tensile/hardening law"})
             continue
         m = ps.material(l.material)
-        if p_max <= m["pc_in"]:
+        pc_in = m["pc_in"] if l.pc_in_MPa is None else l.pc_in_MPa
+        if p_max <= pc_in:
             raise ValueError(f"p_max must exceed initial preconsolidation pressure of {l.name}")
-        log_om_Da = math.log1p(-l.D_in) + m["K"] * m["pc_in"] if l.D_in < 1 else -math.inf
-        p = np.linspace(m["pc_in"], p_max, n_points)
+        log_porosity = l.log_porosity_in if l.log_porosity_in is not None else math.log1p(-l.D_in)
+        log_om_Da = log_porosity + m["K"] * pc_in
+        p = np.linspace(pc_in, p_max, n_points)
         # Use the same stable inlet-anchored density law as StackState.
-        D = -np.expm1(math.log1p(-l.D_in) - m["K"] * (p - m["pc_in"]))
+        D = -np.expm1(log_porosity - m["K"] * (p - pc_in))
         out["layers"].append({
             "name": l.name, "kind": "porous", "material": l.material, "D_in_nominal": l.D_in,
-            "K_per_MPa": m["K"], "pc_in_MPa": m["pc_in"], "D_a": 1 - math.exp(log_om_Da) if log_om_Da < 700 else None,
+            "K_per_MPa": m["K"], "pc_in_MPa": pc_in, "D_a": 1 - math.exp(log_om_Da) if log_om_Da < 700 else None,
             "M_dense_MPa": m["M_dense"], "n_el": m["n_el"],
             "hardening_table_K0": {"axial_stress_MPa": p.tolist(), "relative_density": D.tolist(),
                                    "volumetric_plastic_strain_compaction_positive": (np.log(D) - np.log(D[0])).tolist()},

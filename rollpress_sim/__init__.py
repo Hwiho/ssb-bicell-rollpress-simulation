@@ -8,4 +8,4 @@ from .process import BeltStage, Options, RollStage, simulate
 
 __all__ = ["ParamSet", "ParamSpec", "LayerSpec", "StackSpec", "StackState", "RollStage", "BeltStage",
            "Options", "simulate"]
-__version__ = "0.1.2"
+__version__ = "0.1.3"

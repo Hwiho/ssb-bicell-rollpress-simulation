@@ -1,0 +1,189 @@
+{
+  "synthetic_only": true,
+  "seed": 20261202,
+  "roll_seed": 20261203,
+  "n_cases": 195,
+  "n_passed": 195,
+  "n_failed": 0,
+  "groups": {
+    "apply": {
+      "total": 128,
+      "passed": 128
+    },
+    "edge": {
+      "total": 3,
+      "passed": 3
+    },
+    "roll": {
+      "total": 64,
+      "passed": 64
+    }
+  },
+  "maximum_errors": {
+    "md_strain": 2.220446049250313e-16,
+    "density": 5.551115123125783e-16,
+    "log_porosity": 2.6645352591003757e-15,
+    "width_mm": 2.842170943040401e-14,
+    "material_balance_relative": 5.551115123125783e-16,
+    "td_strain": 0.0,
+    "pc_MPa": 1.0231815394945443e-12,
+    "thickness_um": 4.973799150320701e-14
+  },
+  "sampling": {
+    "apply_power": 7,
+    "roll_power": 6,
+    "apply_ranges": [
+      [
+        "p_pre",
+        20,
+        1500,
+        "linear"
+      ],
+      [
+        "r_pre",
+        0.25,
+        2,
+        "log"
+      ],
+      [
+        "md_pre",
+        0,
+        0.25,
+        "linear"
+      ],
+      [
+        "td_pre",
+        0,
+        0.08,
+        "linear"
+      ],
+      [
+        "p_post",
+        20,
+        1500,
+        "linear"
+      ],
+      [
+        "r_post",
+        0.25,
+        2,
+        "log"
+      ],
+      [
+        "md_post",
+        0,
+        0.25,
+        "linear"
+      ],
+      [
+        "td_post",
+        0,
+        0.08,
+        "linear"
+      ]
+    ],
+    "roll_ranges": [
+      [
+        "width",
+        50,
+        150,
+        "linear"
+      ],
+      [
+        "load_pre",
+        100,
+        650,
+        "linear"
+      ],
+      [
+        "load_post",
+        100,
+        1000,
+        "linear"
+      ],
+      [
+        "speed_pre",
+        0.5,
+        4,
+        "log"
+      ],
+      [
+        "speed_post",
+        0.5,
+        4,
+        "log"
+      ],
+      [
+        "temp_pre",
+        25,
+        100,
+        "linear"
+      ],
+      [
+        "temp_post",
+        25,
+        100,
+        "linear"
+      ],
+      [
+        "alpha",
+        0,
+        0.05,
+        "linear"
+      ],
+      [
+        "Q",
+        10,
+        40,
+        "linear"
+      ],
+      [
+        "psi_md",
+        0,
+        0.15,
+        "linear"
+      ],
+      [
+        "psi_td",
+        0,
+        0.04,
+        "linear"
+      ],
+      [
+        "diameter",
+        160,
+        300,
+        "linear"
+      ],
+      [
+        "gap_fraction",
+        0.88,
+        1.01,
+        "linear"
+      ]
+    ],
+    "apply_unit_sha256": "7f90cd3a318dc364ba11fbc8aef2f5412c051e8f80540830308eeb09721493eb",
+    "roll_unit_sha256": "0f6b215a3c04b65711c603f17b1882effa11a865c2a8ada9a23555be8c016148"
+  },
+  "failed_cases": [],
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "source_sha256": {
+    "scripts\\prepress_transfer_check.py": "27ca3f6e2e36553f8b093b174c057db69b65610614624952429af19da3affc3e",
+    "rollpress_sim\\prepress.py": "4dec5bff8adca5ec220b5844549a7a50c69ef3071b547470ee8cb2808a2ecbce",
+    "rollpress_sim\\stack.py": "f9e13df5c235cbb9d9a78e8ca146e3e43fdeefd5fa43292e63b1f4d21d0ef275",
+    "rollpress_sim\\process.py": "ce8b17ce5d4975f712bc5a776bf5b9316026f5901a39f467c5380327b0e40e69",
+    "rollpress_sim\\params.py": "344f83886cc67ee0562679fdb2f3bb361f99c5f59b9e39b0e4ffccf6c1a5f32e",
+    "rollpress_sim\\synthetic.py": "98412b5e719af3fd959699a88ca18dbaaeb6fab5f3ffc91d461c100e72dfbc1e"
+  },
+  "limitations": [
+    "Synthetic same-model continuity checks do not validate real material or process accuracy.",
+    "Uniform, fully unloaded state only; no residual stress, interface damage or delayed recovery.",
+    "Foil balance checks dense material volume because foil skeletal density is not an input.",
+    "Failed points are retained; sampled cases do not establish universal correctness.",
+    "Maximum numerical errors cover completed comparisons; any failed case prevents an overall pass."
+  ]
+}

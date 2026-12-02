@@ -15,6 +15,10 @@
 
 이 저장소의 예제 수치는 모두 **합성 테스트 데이터**입니다. 재료 물성이나 공정 권장값으로 쓰지 마십시오.
 
+## 반제품 선압연과 상태 전달 (v0.1.3)
+
+`python -m rollpress_sim prepress --config examples/config_prepress_bicell.json`으로 전해질·음극 선압연 → 조립 → 3단 압연을 실행합니다. 반제품 체크포인트 재사용, 개별 음극 시트 대안, 치밀화·연신 기준은 [선압연 안내](docs/PREPRESS_TO_BICELL.md)에 정리했습니다. 기존 `all` 보정 흐름과 별도 명령입니다. 기존 보정 결과는 계산 코드 변경 후 재생성해야 합니다.
+
 ## 1. 설치와 빠른 시작
 
 Python 3.10 이상, 의존성은 numpy, scipy, pandas, scikit-learn입니다. TOML 설정은 Python 3.11 이상에서 그대로 쓸 수 있습니다. 3.10에서는 설치 시 `tomli`가 자동으로 추가됩니다.
