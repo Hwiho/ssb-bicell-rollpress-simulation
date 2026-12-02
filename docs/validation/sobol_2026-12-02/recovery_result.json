@@ -1,0 +1,376 @@
+{
+  "status": "passed",
+  "purpose": "same-equation two-parameter inverse sanity check; not independent material or plant validation",
+  "noise_added": false,
+  "hidden_effect": false,
+  "gp_discrepancy": false,
+  "failures": [],
+  "free_parameters": [
+    "mat.se.K",
+    "glob.psi_md"
+  ],
+  "all_other_parameters": "fixed at true_params()",
+  "sampling": {
+    "method": "scipy.stats.qmc.Sobol(scramble=True).random_base2",
+    "train": {
+      "seed": 61733,
+      "m": 5,
+      "records": 32
+    },
+    "holdout": {
+      "seed": 982451653,
+      "m": 4,
+      "records": 16
+    }
+  },
+  "input_bounds": {
+    "line_load_stage_1_N_mm": [
+      120,
+      360
+    ],
+    "line_load_stage_2_N_mm": [
+      400,
+      800
+    ],
+    "line_load_stage_3_N_mm": [
+      850,
+      1300
+    ],
+    "speed_m_min": [
+      0.8,
+      4.0
+    ],
+    "temp_C": [
+      25.0,
+      90.0
+    ],
+    "D_in": {
+      "cat_t": [
+        0.755,
+        0.805
+      ],
+      "se_t": [
+        0.775,
+        0.8250000000000001
+      ],
+      "an_t": [
+        0.6749999999999999,
+        0.725
+      ],
+      "an_b": [
+        0.6749999999999999,
+        0.725
+      ],
+      "se_b": [
+        0.775,
+        0.8250000000000001
+      ],
+      "cat_b": [
+        0.755,
+        0.805
+      ]
+    }
+  },
+  "source_commit": "bb6ead9",
+  "runtime_notes": "exact synthetic observations; likelihood scales remain finite; uncertainty is not zero merely because no noise was injected",
+  "generation": {
+    "train_rows": 96,
+    "holdout_rows": 48,
+    "failed_records": 0
+  },
+  "loader": {
+    "passed": true,
+    "train_records": 32,
+    "holdout_records": 16,
+    "every_porous_layer_D_in_explicit": true,
+    "infer_D_in_from_thickness": false,
+    "observation_columns": [
+      "thickness_out_um",
+      "elong_md_cum",
+      "loaded_gap_um",
+      "D_out_cat_t",
+      "D_out_se_t",
+      "D_out_an_t",
+      "D_out_an_b",
+      "D_out_se_b",
+      "D_out_cat_b"
+    ]
+  },
+  "calibration": {
+    "posterior": "laplace",
+    "laplace_sampling": "bounded rejection sampling; local Gaussian approximation",
+    "success": true,
+    "message": "`gtol` termination condition is satisfied.",
+    "nfev": 6,
+    "n_observations": 864,
+    "n_free": 2,
+    "chi2_per_obs": 5.668326252227741e-28,
+    "failed_records_at_map": 0,
+    "seconds": 24.055452585220337,
+    "normalised_rms_by_column": {
+      "thickness_out_um": 2.6586074758753436e-14,
+      "elong_md_cum": 6.409875621278546e-14,
+      "loaded_gap_um": 6.486338074120659e-15,
+      "D_out_cat_t": 3.758122704069111e-15,
+      "D_out_se_t": 7.850462293418876e-15,
+      "D_out_an_t": 6.5092594645258375e-15,
+      "D_out_an_b": 7.166458808248765e-15,
+      "D_out_se_b": 8.012344526598182e-15,
+      "D_out_cat_b": 3.204937810639273e-15
+    }
+  },
+  "identifiability": {
+    "parameters": [
+      {
+        "name": "mat.se.K",
+        "post_sd_z": 3.3804056384041916e-05,
+        "prior_sd_z": null,
+        "shrink_ratio": null,
+        "verdict": "determined_by_data"
+      },
+      {
+        "name": "glob.psi_md",
+        "post_sd_z": 0.0010351018210856113,
+        "prior_sd_z": null,
+        "shrink_ratio": null,
+        "verdict": "determined_by_data"
+      }
+    ],
+    "strong_correlations": [],
+    "sloppy_directions": [
+      {
+        "eigenvalue": 933277.7242159722,
+        "loadings": {
+          "glob.psi_md": -0.9999735460441567,
+          "mat.se.K": 0.007273734383012088
+        }
+      },
+      {
+        "eigenvalue": 920740779.7569833,
+        "loadings": {
+          "mat.se.K": -0.9999735460441567,
+          "glob.psi_md": -0.007273734383012088
+        }
+      }
+    ],
+    "fisher_condition_number": 986.5667591396538
+  },
+  "parameter_recovery": {
+    "mat.se.K": {
+      "truth": 0.0025,
+      "initial": 0.003125,
+      "recovered": 0.002500000000000003,
+      "relative_error": 1.214306433183765e-15
+    },
+    "glob.psi_md": {
+      "truth": 0.08,
+      "initial": 0.06,
+      "recovered": 0.07999999999999977,
+      "relative_error": -2.949029909160572e-15
+    }
+  },
+  "holdout_MAP": {
+    "thickness_out_um": {
+      "n_expected": 48,
+      "n_finite": 48,
+      "n_failed": 0,
+      "mae": 9.473903143468002e-15,
+      "rmse": 2.320622857404618e-14,
+      "max_abs_error": 5.684341886080802e-14,
+      "observation_min": 310.2037882031503,
+      "observation_max": 349.01843552268633
+    },
+    "elong_md_cum": {
+      "n_expected": 48,
+      "n_finite": 48,
+      "n_failed": 0,
+      "mae": 4.625929269271485e-18,
+      "rmse": 3.204937810639273e-17,
+      "max_abs_error": 2.220446049250313e-16,
+      "observation_min": 0.0,
+      "observation_max": 0.007750673693043497
+    },
+    "loaded_gap_um": {
+      "n_expected": 48,
+      "n_finite": 48,
+      "n_failed": 0,
+      "mae": 8.289665250534503e-15,
+      "rmse": 2.17074391408111e-14,
+      "max_abs_error": 5.684341886080802e-14,
+      "observation_min": 301.0261610523308,
+      "observation_max": 343.79010987432827
+    },
+    "D_out_cat_t": {
+      "n_expected": 48,
+      "n_finite": 48,
+      "n_failed": 0,
+      "mae": 1.3877787807814457e-17,
+      "rmse": 4.5324665183683945e-17,
+      "max_abs_error": 2.220446049250313e-16,
+      "observation_min": 0.7576993788313121,
+      "observation_max": 0.8299027478145602
+    },
+    "D_out_se_t": {
+      "n_expected": 48,
+      "n_finite": 48,
+      "n_failed": 0,
+      "mae": 6.013708050052931e-17,
+      "rmse": 9.614813431917819e-17,
+      "max_abs_error": 3.3306690738754696e-16,
+      "observation_min": 0.7785786388441921,
+      "observation_max": 0.9159186221917761
+    },
+    "D_out_an_t": {
+      "n_expected": 48,
+      "n_finite": 48,
+      "n_failed": 0,
+      "mae": 3.469446951953614e-17,
+      "rmse": 1.0749688212373146e-16,
+      "max_abs_error": 5.551115123125783e-16,
+      "observation_min": 0.6813531063031405,
+      "observation_max": 0.8390849824335033
+    },
+    "D_out_an_b": {
+      "n_expected": 48,
+      "n_finite": 48,
+      "n_failed": 0,
+      "mae": 2.544261098099317e-17,
+      "rmse": 8.012344526598184e-17,
+      "max_abs_error": 4.440892098500626e-16,
+      "observation_min": 0.6803423543311449,
+      "observation_max": 0.8366135573177846
+    },
+    "D_out_se_b": {
+      "n_expected": 48,
+      "n_finite": 48,
+      "n_failed": 0,
+      "mae": 7.170190367370803e-17,
+      "rmse": 1.0260807487384649e-16,
+      "max_abs_error": 3.3306690738754696e-16,
+      "observation_min": 0.7818938279990107,
+      "observation_max": 0.9157319870817822
+    },
+    "D_out_cat_b": {
+      "n_expected": 48,
+      "n_finite": 48,
+      "n_failed": 0,
+      "mae": 1.3877787807814457e-17,
+      "rmse": 4.5324665183683945e-17,
+      "max_abs_error": 2.220446049250313e-16,
+      "observation_min": 0.7569710741471499,
+      "observation_max": 0.8374702886335683
+    }
+  },
+  "holdout_noGP_posterior_mean": {
+    "thickness_out_um": {
+      "n_expected": 48,
+      "n_finite": 48,
+      "n_failed": 0,
+      "mae": 0.00726902092165697,
+      "rmse": 0.0082556713846264,
+      "max_abs_error": 0.01280351010797176,
+      "observation_min": 310.2037882031503,
+      "observation_max": 349.01843552268633
+    },
+    "elong_md_cum": {
+      "n_expected": 48,
+      "n_finite": 48,
+      "n_failed": 0,
+      "mae": 3.978715056977139e-06,
+      "rmse": 5.378322764735058e-06,
+      "max_abs_error": 1.1595348932080807e-05,
+      "observation_min": 0.0,
+      "observation_max": 0.007750673693043497
+    },
+    "loaded_gap_um": {
+      "n_expected": 48,
+      "n_finite": 48,
+      "n_failed": 0,
+      "mae": 0.006526010644633355,
+      "rmse": 0.007436500186684538,
+      "max_abs_error": 0.011565036083595714,
+      "observation_min": 301.0261610523308,
+      "observation_max": 343.79010987432827
+    },
+    "D_out_cat_t": {
+      "n_expected": 48,
+      "n_finite": 48,
+      "n_failed": 0,
+      "mae": 6.174491823431513e-07,
+      "rmse": 1.0363628477591456e-06,
+      "max_abs_error": 2.5708916744360266e-06,
+      "observation_min": 0.7576993788313121,
+      "observation_max": 0.8299027478145602
+    },
+    "D_out_se_t": {
+      "n_expected": 48,
+      "n_finite": 48,
+      "n_failed": 0,
+      "mae": 0.0001538061449682243,
+      "rmse": 0.00017784620246868828,
+      "max_abs_error": 0.0002857043714179497,
+      "observation_min": 0.7785786388441921,
+      "observation_max": 0.9159186221917761
+    },
+    "D_out_an_t": {
+      "n_expected": 48,
+      "n_finite": 48,
+      "n_failed": 0,
+      "mae": 2.5947207700702246e-06,
+      "rmse": 3.119068182677045e-06,
+      "max_abs_error": 5.9525685339734125e-06,
+      "observation_min": 0.6813531063031405,
+      "observation_max": 0.8390849824335033
+    },
+    "D_out_an_b": {
+      "n_expected": 48,
+      "n_finite": 48,
+      "n_failed": 0,
+      "mae": 2.592530030022522e-06,
+      "rmse": 3.114926641922132e-06,
+      "max_abs_error": 5.6809667748902726e-06,
+      "observation_min": 0.6803423543311449,
+      "observation_max": 0.8366135573177846
+    },
+    "D_out_se_b": {
+      "n_expected": 48,
+      "n_finite": 48,
+      "n_failed": 0,
+      "mae": 0.00015327028515040725,
+      "rmse": 0.00017654331705372315,
+      "max_abs_error": 0.00027646260739866424,
+      "observation_min": 0.7818938279990107,
+      "observation_max": 0.9157319870817822
+    },
+    "D_out_cat_b": {
+      "n_expected": 48,
+      "n_finite": 48,
+      "n_failed": 0,
+      "mae": 6.240134492417152e-07,
+      "rmse": 1.0451311761567496e-06,
+      "max_abs_error": 2.477083310914452e-06,
+      "observation_min": 0.7569710741471499,
+      "observation_max": 0.8374702886335683
+    }
+  },
+  "prediction_uncertainty": {
+    "requested_draws": 8,
+    "posterior_draws": [
+      8
+    ],
+    "MAP_simulation_failures": 0,
+    "all_output_draws_complete": true,
+    "note": "posterior spread is produced by specified likelihood scales; MAP recovery is the inverse sanity criterion"
+  },
+  "elapsed_s": 32.35899999999674,
+  "acceptance_criteria": {
+    "max_parameter_relative_error": 1e-06,
+    "max_holdout_thickness_gap_abs_error_um": 1e-05,
+    "max_holdout_MD_abs_error": 1e-08,
+    "max_holdout_layer_density_abs_error": 1e-08
+  },
+  "acceptance": {
+    "two_parameter_recovery": true,
+    "separate_seed_MAP_holdout": true
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "seed": 20261202,
+  "n_sobol_points": 256,
+  "dimension": 24,
+  "scrambled": true,
+  "nominal_cases": 224,
+  "unsupported_cases": 32,
+  "roundtrip_diagnostic_cases": 160,
+  "design_partition_note": "224 nominal cases are a subset of the 256-point Sobol set, not a complete balanced Sobol design on their own.",
+  "failures": [],
+  "max_residuals": {
+    "force_relative_residual": 3.034098892857194e-09,
+    "mass_relative_residual": 3.3306690738754696e-16,
+    "rate_fixedpoint_relative_residual": 9.993976167832486e-05,
+    "hitchcock_relative_residual": 0,
+    "gauge_meter_abs_um": 7.351410147293791e-08,
+    "force_gap_roundtrip_relative": 0.00018941899208080315,
+    "belt_pressure_gap_roundtrip_relative": 1.7568169141668477e-12
+  },
+  "seconds": 14.39110420003999,
+  "scope": "Synthetic numerical checks only; ranges and solver residual thresholds are not experimental operating limits.",
+  "roundtrip_reference_check": {
+    "case_count": 8,
+    "production_max_relative": 0.0001151625247022281,
+    "strict_rate_1e_10_max_relative": 9.736798034509775e-10,
+    "classification": "Rate fixed-point tolerance effect, not a mass/equilibrium defect. Strict reference was evaluated in memory; production sources were not changed."
+  }
+}

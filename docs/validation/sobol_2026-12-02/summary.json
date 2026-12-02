@@ -1,0 +1,379 @@
+{
+  "synthetic_only": true,
+  "sampling": "scrambled Sobol random_base2; no points dropped, thinned or resampled",
+  "power": 8,
+  "seeds": [
+    20261202,
+    20261203
+  ],
+  "profiles": [
+    "three_roll_force",
+    "three_roll_gap",
+    "rolls_belt_pressure",
+    "rolls_belt_gap"
+  ],
+  "bounds": {
+    "D_cat_t": {
+      "low": 0.65,
+      "high": 0.9,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "mass_scale_cat_t": {
+      "low": 0.8,
+      "high": 1.2,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "D_se_t": {
+      "low": 0.65,
+      "high": 0.9,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "mass_scale_se_t": {
+      "low": 0.8,
+      "high": 1.2,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "D_an_t": {
+      "low": 0.65,
+      "high": 0.9,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "mass_scale_an_t": {
+      "low": 0.8,
+      "high": 1.2,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "D_an_b": {
+      "low": 0.65,
+      "high": 0.9,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "mass_scale_an_b": {
+      "low": 0.8,
+      "high": 1.2,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "D_se_b": {
+      "low": 0.65,
+      "high": 0.9,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "mass_scale_se_b": {
+      "low": 0.8,
+      "high": 1.2,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "D_cat_b": {
+      "low": 0.65,
+      "high": 0.9,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "mass_scale_cat_b": {
+      "low": 0.8,
+      "high": 1.2,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "cathode_K_scale": {
+      "low": 0.6,
+      "high": 1.6,
+      "scale": "log",
+      "unit": "dimensionless"
+    },
+    "cathode_pc_scale": {
+      "low": 0.5,
+      "high": 1.5,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "cathode_M_scale": {
+      "low": 0.8,
+      "high": 1.5,
+      "scale": "log",
+      "unit": "dimensionless"
+    },
+    "se_K_scale": {
+      "low": 0.6,
+      "high": 1.6,
+      "scale": "log",
+      "unit": "dimensionless"
+    },
+    "se_pc_scale": {
+      "low": 0.5,
+      "high": 1.5,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "se_M_scale": {
+      "low": 0.8,
+      "high": 1.5,
+      "scale": "log",
+      "unit": "dimensionless"
+    },
+    "anode_K_scale": {
+      "low": 0.6,
+      "high": 1.6,
+      "scale": "log",
+      "unit": "dimensionless"
+    },
+    "anode_pc_scale": {
+      "low": 0.5,
+      "high": 1.5,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "anode_M_scale": {
+      "low": 0.8,
+      "high": 1.5,
+      "scale": "log",
+      "unit": "dimensionless"
+    },
+    "alpha": {
+      "low": 0,
+      "high": 0.08,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "Q": {
+      "low": 10,
+      "high": 50,
+      "scale": "linear",
+      "unit": "kJ/mol"
+    },
+    "psi_md": {
+      "low": 0,
+      "high": 0.15,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "psi_td": {
+      "low": 0,
+      "high": 0.04,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "mill": {
+      "low": 1500,
+      "high": 10000,
+      "scale": "linear",
+      "unit": "N/um"
+    },
+    "offset": {
+      "low": -10,
+      "high": 10,
+      "scale": "linear",
+      "unit": "um"
+    },
+    "width": {
+      "low": 20,
+      "high": 200,
+      "scale": "linear",
+      "unit": "mm"
+    },
+    "diameter_1": {
+      "low": 120,
+      "high": 400,
+      "scale": "linear",
+      "unit": "mm"
+    },
+    "speed_1": {
+      "low": 0.2,
+      "high": 10,
+      "scale": "log",
+      "unit": "m/min"
+    },
+    "temperature_1": {
+      "low": 20,
+      "high": 140,
+      "scale": "linear",
+      "unit": "degC"
+    },
+    "load_1": {
+      "low": 50,
+      "high": 1800,
+      "scale": "linear",
+      "unit": "N/mm"
+    },
+    "gap_fraction_1": {
+      "low": 0.72,
+      "high": 1.04,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "diameter_2": {
+      "low": 120,
+      "high": 400,
+      "scale": "linear",
+      "unit": "mm"
+    },
+    "speed_2": {
+      "low": 0.2,
+      "high": 10,
+      "scale": "log",
+      "unit": "m/min"
+    },
+    "temperature_2": {
+      "low": 20,
+      "high": 140,
+      "scale": "linear",
+      "unit": "degC"
+    },
+    "load_2": {
+      "low": 50,
+      "high": 1800,
+      "scale": "linear",
+      "unit": "N/mm"
+    },
+    "gap_fraction_2": {
+      "low": 0.72,
+      "high": 1.04,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "diameter_3": {
+      "low": 120,
+      "high": 400,
+      "scale": "linear",
+      "unit": "mm"
+    },
+    "speed_3": {
+      "low": 0.2,
+      "high": 10,
+      "scale": "log",
+      "unit": "m/min"
+    },
+    "temperature_3": {
+      "low": 20,
+      "high": 140,
+      "scale": "linear",
+      "unit": "degC"
+    },
+    "load_3": {
+      "low": 50,
+      "high": 1800,
+      "scale": "linear",
+      "unit": "N/mm"
+    },
+    "gap_fraction_3": {
+      "low": 0.72,
+      "high": 1.04,
+      "scale": "linear",
+      "unit": "dimensionless"
+    },
+    "belt_pressure": {
+      "low": 20,
+      "high": 700,
+      "scale": "linear",
+      "unit": "MPa"
+    },
+    "belt_time": {
+      "low": 1,
+      "high": 300,
+      "scale": "log",
+      "unit": "s"
+    },
+    "belt_temperature": {
+      "low": 20,
+      "high": 140,
+      "scale": "linear",
+      "unit": "degC"
+    },
+    "belt_gap_fraction": {
+      "low": 0.76,
+      "high": 1.02,
+      "scale": "linear",
+      "unit": "dimensionless"
+    }
+  },
+  "designs": [
+    {
+      "seed": 20261202,
+      "unit_sha256": "3b10c55db29457bd28e272d44adf1ed5e75de00c4c20235b23a4d2fc8058cf48",
+      "n": 256,
+      "dimension": 47,
+      "max_1d_quartile_count_error": 0.0
+    },
+    {
+      "seed": 20261203,
+      "unit_sha256": "a83bf4c54f6adc18cd6651a2c1f7e2235da1520337ef29c165730420df6834fe",
+      "n": 256,
+      "dimension": 47,
+      "max_1d_quartile_count_error": 0.0
+    }
+  ],
+  "profile_coupling": "The four profiles reuse each seed's complete Sobol block for paired comparisons.",
+  "tolerances": {
+    "mass_relative": 1e-12,
+    "force_relative": 2e-06,
+    "rate_relative": 0.000101,
+    "paired_state_relative": 0.0002,
+    "paired_state_absolute": 2e-05,
+    "loaded_vs_unloaded_um": 0.01
+  },
+  "n_cases": 2048,
+  "n_completed_stages": 7168,
+  "counts": {
+    "passed": 2048
+  },
+  "groups": {
+    "20261202/three_roll_force": {
+      "passed": 256
+    },
+    "20261202/three_roll_gap": {
+      "passed": 256
+    },
+    "20261202/rolls_belt_pressure": {
+      "passed": 256
+    },
+    "20261202/rolls_belt_gap": {
+      "passed": 256
+    },
+    "20261203/three_roll_force": {
+      "passed": 256
+    },
+    "20261203/three_roll_gap": {
+      "passed": 256
+    },
+    "20261203/rolls_belt_pressure": {
+      "passed": 256
+    },
+    "20261203/rolls_belt_gap": {
+      "passed": 256
+    }
+  },
+  "paired_cases": 128,
+  "max_mass_error": 4.440892098500626e-16,
+  "max_control_relative_error": 2.234036178272447e-09,
+  "max_rate_relative_error": 9.986266030925783e-05,
+  "seconds": 29.845332384109497,
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "limitations": [
+    "Same-model numerical checks do not validate real material accuracy.",
+    "No Sobol sensitivity indices or IID failure-rate confidence intervals are estimated.",
+    "Gap bounds are fractions of inlet thickness; out-of-domain points remain in the denominator.",
+    "Roll/belt nonapplicable outputs (e.g. belt line load) are null in JSON, not solver failures."
+  ],
+  "model_baseline_commit": "bb6ead986d0444edece9743339dff3d2149f904d",
+  "reproduction_source_hashes": {
+    "rollpress_sim/sobol_check.py": "64b241da3fdecbfa4b4168d65698aff9e0be4996a2531e8e203c74e49ee5126b",
+    "rollpress_sim/process.py": "ce8b17ce5d4975f712bc5a776bf5b9316026f5901a39f467c5380327b0e40e69",
+    "rollpress_sim/stack.py": "fdce76cdb08711ac5ed4281d62a247471d27534332bc8917248b5b5e379248d9",
+    "rollpress_sim/params.py": "344f83886cc67ee0562679fdb2f3bb361f99c5f59b9e39b0e4ffccf6c1a5f32e",
+    "rollpress_sim/synthetic.py": "98412b5e719af3fd959699a88ca18dbaaeb6fab5f3ffc91d461c100e72dfbc1e"
+  }
+}
